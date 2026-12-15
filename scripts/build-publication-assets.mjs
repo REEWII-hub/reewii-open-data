@@ -126,6 +126,14 @@ Each row carries a stable id (\`F07\`, \`K03\`, \`A08\`), the inputs it was comp
 | --- | --- | --- | --- |
 ${list.map((d, i) => `| ${i + 1} | ${d.title} | ${d.rows} | \`data/${d.key}.csv\` |`).join('\n')}
 
+## Each table has its own page
+
+The CSV is the data; the page is the explainer, with the field dictionary, a worked example and the source behind every row. Cite the page when you need the reasoning, the CSV when you need the numbers.
+
+| Dataset | Page |
+| --- | --- |
+${list.map((d) => `| ${d.title} | <${d.page}> |`).join('\n')}
+
 ## How rows are sourced
 
 Every row is tagged, and the tag is part of the data rather than a footnote:

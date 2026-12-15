@@ -80,6 +80,29 @@ Each row carries a stable id (`F07`, `K03`, `A08`), the inputs it was computed f
 | 15 | Sideboard Depth | 8 | `data/sideboard-depth.csv` |
 | 16 | Wall Art Hanging Height | 10 | `data/wall-art-height.csv` |
 
+## Each table has its own page
+
+The CSV is the data; the page is the explainer, with the field dictionary, a worked example and the source behind every row. Cite the page when you need the reasoning, the CSV when you need the numbers.
+
+| Dataset | Page |
+| --- | --- |
+| Furniture Clearance & Dimension | <https://reewii.com/pages/furniture-clearance-dimensions> |
+| Mattress Size & Room Fit | <https://reewii.com/pages/mattress-sizes> |
+| Sofa Seat & Room Fit | <https://reewii.com/pages/sofa-sizes> |
+| Dining Table Seat & Room Fit | <https://reewii.com/pages/dining-table-sizes> |
+| Wardrobe & Closet Depth | <https://reewii.com/pages/closet-depth-sizes> |
+| Rug Size & Room Fit | <https://reewii.com/pages/rug-sizes> |
+| Coffee Table Size & Room Fit | <https://reewii.com/pages/coffee-table-sizes> |
+| TV Size & Viewing Distance | <https://reewii.com/pages/tv-size-viewing-distance> |
+| Kitchen Island Aisle | <https://reewii.com/pages/kitchen-island-aisle-width> |
+| Desk & Chair Clearance | <https://reewii.com/pages/desk-chair-clearance> |
+| Bookshelf Depth | <https://reewii.com/pages/bookshelf-depth-sizes> |
+| Curtain Rod & Panel | <https://reewii.com/pages/curtain-rod-length> |
+| Dresser Clearance | <https://reewii.com/pages/dresser-clearance> |
+| Nightstand Height | <https://reewii.com/pages/nightstand-height> |
+| Sideboard Depth | <https://reewii.com/pages/sideboard-depth> |
+| Wall Art Hanging Height | <https://reewii.com/pages/wall-art-hanging-height> |
+
 ## How rows are sourced
 
 Every row is tagged, and the tag is part of the data rather than a footnote:
