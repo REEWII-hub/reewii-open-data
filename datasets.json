@@ -6,9 +6,25 @@
       "version": "1.0.0",
       "name": "ReeWii Furniture Clearance & Dimension Dataset",
       "homepage": "https://reewii.com/pages/furniture-clearance-dimensions",
-      "numeric": ["min_value", "recommended_value", "max_value"],
-      "required": ["id", "item", "dimension_type", "unit", "constraint_condition", "source_type", "source_ref", "last_verified"],
-      "needs_url": ["code", "standard_body"],
+      "numeric": [
+        "min_value",
+        "recommended_value",
+        "max_value"
+      ],
+      "required": [
+        "id",
+        "item",
+        "dimension_type",
+        "unit",
+        "constraint_condition",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "code",
+        "standard_body"
+      ],
       "source_types": {
         "code": "US accessibility code, quoted with section number",
         "standard_body": "US federal regulation, quoted with CFR part",
@@ -21,12 +37,38 @@
       "name": "ReeWii Mattress Size & Room Fit Dataset",
       "homepage": "https://reewii.com/pages/mattress-sizes",
       "numeric": [
-        "width_in", "length_in", "width_cm", "length_cm", "maker_tolerance_in",
-        "frame_rail_in", "headboard_in", "frame_width_in", "frame_length_in",
-        "walkway_side_in", "clearance_foot_in", "room_width_in", "room_length_in"
+        "width_in",
+        "length_in",
+        "width_cm",
+        "length_cm",
+        "maker_tolerance_in",
+        "frame_rail_in",
+        "headboard_in",
+        "frame_width_in",
+        "frame_length_in",
+        "walkway_side_in",
+        "clearance_foot_in",
+        "room_width_in",
+        "room_length_in"
       ],
-      "required": ["id", "size", "size_class", "width_in", "length_in", "frame_width_in", "frame_length_in", "room_width_in", "room_length_in", "source_type", "source_ref", "last_verified"],
-      "needs_url": ["code", "standard_body"],
+      "required": [
+        "id",
+        "size",
+        "size_class",
+        "width_in",
+        "length_in",
+        "frame_width_in",
+        "frame_length_in",
+        "room_width_in",
+        "room_length_in",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "code",
+        "standard_body"
+      ],
       "source_types": {
         "industry_standard": "US retail mattress size, quoted from published size charts. Exact length varies about 0.5 in by maker.",
         "standard_body": "US federal regulation, quoted with CFR part",
@@ -39,12 +81,37 @@
       "name": "ReeWii Sofa Seat & Room Fit Dataset",
       "homepage": "https://reewii.com/pages/sofa-sizes",
       "numeric": [
-        "seats", "width_in", "depth_in", "width_cm", "depth_cm", "end_clear_in", "back_clear_in",
-        "front_walkway_in", "room_width_in", "room_depth_in", "coffee_gap_in",
-        "coffee_table_depth_in", "walkway_past_table_in", "room_depth_coffee_in"
+        "seats",
+        "width_in",
+        "depth_in",
+        "width_cm",
+        "depth_cm",
+        "end_clear_in",
+        "back_clear_in",
+        "front_walkway_in",
+        "room_width_in",
+        "room_depth_in",
+        "coffee_gap_in",
+        "coffee_table_depth_in",
+        "walkway_past_table_in",
+        "room_depth_coffee_in"
       ],
-      "required": ["id", "config", "seats", "width_in", "depth_in", "room_width_in", "room_depth_in", "source_type", "source_ref", "last_verified"],
-      "needs_url": ["code", "standard_body"],
+      "required": [
+        "id",
+        "config",
+        "seats",
+        "width_in",
+        "depth_in",
+        "room_width_in",
+        "room_depth_in",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "code",
+        "standard_body"
+      ],
       "source_types": {
         "industry_standard": "US retail sofa size, quoted from published size guides. Ranges move 4-6 in between makers, so the row uses the common size inside the range.",
         "standard_body": "US federal regulation, quoted with CFR part",
@@ -57,15 +124,77 @@
       "name": "ReeWii Dining Table Seat & Room Fit Dataset",
       "homepage": "https://reewii.com/pages/dining-table-sizes",
       "numeric": [
-        "seats", "seats_max", "length_in", "width_in", "per_seat_in", "pull_out_in",
-        "walkway_behind_in", "room_length_in", "room_width_in", "room_length_walk_in", "room_width_walk_in"
+        "seats",
+        "seats_max",
+        "length_in",
+        "width_in",
+        "per_seat_in",
+        "pull_out_in",
+        "walkway_behind_in",
+        "room_length_in",
+        "room_width_in",
+        "room_length_walk_in",
+        "room_width_walk_in"
       ],
-      "required": ["id", "shape", "size_label", "seats", "length_in", "width_in", "room_length_in", "room_width_in", "source_type", "source_ref", "last_verified"],
-      "needs_url": ["code", "standard_body"],
+      "required": [
+        "id",
+        "shape",
+        "size_label",
+        "seats",
+        "length_in",
+        "width_in",
+        "room_length_in",
+        "room_width_in",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "code",
+        "standard_body"
+      ],
       "source_types": {
         "industry_standard": "US retail dining table size and seat count, quoted from published seating charts.",
         "standard_body": "US federal regulation, quoted with CFR part",
         "reewii_standard": "ReeWii editorial standard. On this dataset it covers the 24 in of edge per seat, the 36 in chair pull-out and the 44 in walkway behind a seated guest."
+      }
+    },
+    {
+      "key": "wardrobe-closet-depth",
+      "version": "1.0.0",
+      "name": "ReeWii Wardrobe & Closet Depth Dataset",
+      "homepage": "https://reewii.com/pages/closet-depth-sizes",
+      "numeric": [
+        "opening_in",
+        "interior_depth_in",
+        "door_zone_in",
+        "swing_in",
+        "footprint_in",
+        "aisle_in",
+        "aisle_effective_in",
+        "opposite_depth_in",
+        "room_depth_in",
+        "rod_height_in",
+        "shelf_depth_in"
+      ],
+      "required": [
+        "id",
+        "config",
+        "closet_type",
+        "door_type",
+        "interior_depth_in",
+        "footprint_in",
+        "room_depth_in",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "industry_standard"
+      ],
+      "source_types": {
+        "industry_standard": "US closet and door sizing, quoted from published builder and closet-industry guides. Door projection varies by hardware, so each row carries the common projection for that door type.",
+        "reewii_standard": "ReeWii editorial standard. On this dataset it covers the drawer-run depth opposite a hang wall, which no published table states for residential closets."
       }
     }
   ]

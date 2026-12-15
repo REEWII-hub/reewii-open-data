@@ -1,17 +1,20 @@
 cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
-title: "ReeWii Furniture Clearance & Dimension Dataset"
+title: "ReeWii Furniture Dimension & Clearance Datasets"
 abstract: >-
-  Furniture spacing and clearance numbers for US homes, each row tagged as US accessibility
-  code, US federal regulation, or a ReeWii editorial standard, with a canonical source link.
+  Five interoperating datasets for US homes: furniture clearances, mattress sizes, sofa seat
+  counts, dining table seats and wardrobe depth. Every row is tagged as an industry figure, US
+  accessibility code, US federal regulation, or a ReeWii editorial standard, with a source link
+  and a date last verified.
 type: dataset
-version: 1.0.0
+version: 1.1.0
 date-released: "2026-12-15"
 license: CC-BY-4.0
 repository-code: "https://github.com/REEWII-hub/reewii-open-data"
-url: "https://reewii.com/pages/furniture-clearance-dimensions"
+url: "https://reewii.com/pages/open-data"
 keywords:
   - furniture dimensions
+  - closet dimensions
   - interior design
   - home decor
   - accessibility

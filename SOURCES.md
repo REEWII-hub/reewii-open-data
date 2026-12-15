@@ -158,6 +158,42 @@ curve and the rectangular formula does not transfer.
 
 ---
 
+# Dataset 5 — wardrobe and closet depth by door type (`data/wardrobe-closet-depth.csv`)
+
+## `industry_standard` — US closet depth, aisle and door projection
+
+**Source:** published US builder and closet-industry guides, cited row by row in `source_url`:
+Advanced Custom Cabinets & Closets (hanging depth, shelf depth), Lily Ann Cabinets (walk-in width
+and rod heights), Bettesworth Construction (reach-in and coat closet depth), Creative Closets
+(hinged-door swing), ClosetBlueprint (door types and what each needs in front), and a Custom Door &
+Mirror bifold specification sheet for panel projection (about 5.5 in per pair, 11 in for a
+four-panel opening).
+
+**Status:** industry usage, not a code requirement. Where guides disagree the row keeps the common
+figure and says so in `source_ref`; the 22 in figure appears as the tightest workable hanging depth,
+not as the standard.
+
+## What is editorial on this dataset
+
+| Constant | Value | Basis |
+| --- | --- | --- |
+| `aisle_in` | 36 in | Planning standard between storage walls; 24 in is the published minimum |
+| `opposite_depth_in` = 18 | 18 in | Editorial: drawer run opposite a hang wall (row C09) |
+| rod heights | 60 in single | Middle of the published 60–68 in range for long garments |
+
+## Arithmetic that is not stored as an opinion
+
+```
+footprint_in       = interior_depth_in + door_zone_in + swing_in
+room_depth_in      = walk_in ? interior_depth_in + aisle_in + opposite_depth_in : footprint_in
+aisle_effective_in = aisle_in − swing_in
+```
+
+`node scripts/build.mjs` writes the JSON; the page build in the site repository refuses to publish
+if any row's stored `footprint_in`, `room_depth_in` or `aisle_effective_in` disagrees with these sums.
+
+---
+
 # Change log
 
 | Version | Date | Change |
@@ -166,3 +202,4 @@ curve and the rectangular formula does not transfer.
 | 1.0.0 | 2026-12-15 | Mattress sizes: first release, 9 rows (8 industry_standard, plus room-fit columns) |
 | 1.0.0 | 2026-12-15 | Sofa seats and room fit: first release, 10 rows (9 industry_standard, 1 reewii_standard for the sectional, plus wall/floor columns) |
 | 1.0.0 | 2026-12-15 | Dining table seats and room fit: first release, 12 rows (12 industry_standard, plus pull-out and walkway columns) |
+| 1.0.0 | 2026-12-15 | Wardrobe and closet depth: first release, 12 rows (11 industry_standard, 1 reewii_standard for the drawer run, plus footprint and aisle columns) |

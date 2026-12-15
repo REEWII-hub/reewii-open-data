@@ -15,6 +15,7 @@ brand guideline. The dataset catalogue page is <https://reewii.com/pages/open-da
 | Mattress sizes & room fit | 9 | <https://reewii.com/pages/mattress-sizes> | `data/mattress-sizes.csv` / `.json` |
 | Sofa seats & room fit | 10 | <https://reewii.com/pages/sofa-sizes> | `data/sofa-seat-room.csv` / `.json` |
 | Dining table seats & room fit | 12 | <https://reewii.com/pages/dining-table-sizes> | `data/dining-table-room.csv` / `.json` |
+| Wardrobe & closet depth | 12 | <https://reewii.com/pages/closet-depth-sizes> | `data/wardrobe-closet-depth.csv` / `.json` |
 
 All four are v1.0.0, last verified 2026-12-15 — 54 rows in total. `datasets.json` is the
 machine-readable index of the repo, and it is what the build and validation scripts read — there is
@@ -139,6 +140,31 @@ room_*_walk_in  = same, with walkway_behind_in instead of pull_out_in
 A 72 × 36 in table seats 6 comfortably (8 if the corners are pressed into service) and needs a
 144 × 108 in room, or 160 × 124 in where people walk behind the chairs. Round tables do not follow
 the seat formula — the edge is a curve — which is why `seats` is stored per row rather than derived.
+
+---
+
+## 5. Wardrobe & closet depth (v1.0.0, 12 rows)
+
+Fifteen inch shelving run through an 84 in two-sided walk-in, grouped by door type — because the
+door is what decides whether a 24 in closet fits the room. Everything a closet chart leaves out:
+the track depth the door eats, the floor the open door needs, and the aisle left standing.
+
+| Column | Value | Meaning |
+| --- | --- | --- |
+| `interior_depth_in` | 24 | Clear inside depth for hanging (22 in is the tightest that works) |
+| `door_zone_in` | 2 | Track depth the door system consumes inside the opening |
+| `swing_in` | 0–32 | Clear floor needed in front when the door is open |
+| `aisle_in` | 36 | Walk-in aisle between storage walls (24 in is the published minimum) |
+
+```
+footprint_in        = interior_depth_in + door_zone_in + swing_in
+room_depth_in       = walk_in ? interior_depth_in + aisle_in + opposite_depth_in : footprint_in
+aisle_effective_in  = aisle_in − swing_in        # what is left while an inswing door is open
+```
+
+A 24 in hanging box is a 26 in footprint with sliding doors, 37 in behind a four-panel bifold and
+54 in behind a 30 in hinged door. A one-sided walk-in is 60 in deep, a two-sided one 84 in, and a
+60 in closet with an inswing 30 in door leaves 6 in of aisle while that door is open.
 
 ---
 
