@@ -48,7 +48,9 @@ try {
   console.log(out.trim());
 } catch (err) {
   const msg = `${err.stdout || ''}${err.stderr || ''}`;
-  if (!/already exists|409/.test(msg)) { console.error(msg.slice(0, 800)); process.exit(1); }
+  // Kaggle words this differently depending on the endpoint: "already exists", "409", or
+  // "requested slug ... is already in use". All three mean: push a version instead.
+  if (!/already exists|already in use|409/i.test(msg)) { console.error(msg.slice(0, 800)); process.exit(1); }
   const notesFile = path.join(SRC, 'version-notes.md');
   fs.writeFileSync(notesFile, 'Adds eight layout datasets: kitchen island aisle, desk clearance, bookshelf depth, curtain rods, dresser clearance, nightstand height, sideboard depth and wall art height. Sixteen datasets, 170 rows.', 'utf8');
   const out = run(['datasets', 'version', '-p', 'dist/kaggle', '-m', 'v2.0.0: eight new datasets, 170 rows', '--dir-mode', 'zip']);

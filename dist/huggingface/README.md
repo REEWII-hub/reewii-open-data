@@ -93,7 +93,7 @@ Every row is tagged, and the tag is part of the data rather than a footnote:
 ```python
 import pandas as pd
 
-df = pd.read_csv("hf://datasets/REEWII/reewii-open-data/data/kitchen-island-aisle.csv")
+df = pd.read_csv("hf://datasets/reewii/reewii-open-data/data/kitchen-island-aisle.csv")
 df[["id", "scenario", "room_span_in", "source_type"]].head()
 ```
 
@@ -108,3 +108,9 @@ Typical questions these tables answer directly:
 Data files are CC BY 4.0. Attribute "ReeWii Open Data, reewii.com". Cite the version you used: ids are stable, links and verification dates move. `CITATION.cff` in the source repository is authoritative.
 
 Source repository: <https://github.com/REEWII-hub/reewii-open-data> · Landing page with field dictionaries: <https://reewii.com/pages/open-data>
+
+Same files, same row ids, elsewhere:
+
+- Archival copy with DOI **10.5281/zenodo.25243604**: <https://doi.org/10.5281/zenodo.25243604>
+- Kaggle mirror: <https://www.kaggle.com/datasets/reewii/reewii-open-data>
+- Source of truth: <https://github.com/REEWII-hub/reewii-open-data>

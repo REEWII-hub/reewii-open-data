@@ -35,4 +35,10 @@ Every row is tagged `published_standard`, `industry_standard`, `code` (ADA 2010,
 
 CC BY 4.0 — attribute "ReeWii Open Data, reewii.com". Landing page with field dictionaries and worked examples: https://reewii.com/pages/open-data
 
+## Same data elsewhere
+
+- Zenodo (archival, DOI 10.5281/zenodo.25243604): https://doi.org/10.5281/zenodo.25243604
+- Hugging Face (one config per table): https://huggingface.co/datasets/reewii/reewii-open-data
+- GitHub (source of truth, validator, changelog): https://github.com/REEWII-hub/reewii-open-data
+
 Source: https://github.com/REEWII-hub/reewii-open-data

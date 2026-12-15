@@ -14,6 +14,11 @@ const VERSION = '2.0.0';
 const REPO = 'https://github.com/REEWII-hub/reewii-open-data';
 const SITE = 'https://reewii.com/pages/open-data';
 const DATE = '2026-12-15';
+// Minted 2026-12-15 by publish-zenodo.mjs (record 25243604) and mirrored on Kaggle and the Hub.
+const DOI = '10.5281/zenodo.25243604';
+const DOI_URL = `https://doi.org/${DOI}`;
+const KAGGLE_URL = 'https://www.kaggle.com/datasets/reewii/reewii-open-data';
+const HF_URL = 'https://huggingface.co/datasets/reewii/reewii-open-data';
 
 // datasets.json carries key/name/homepage, not a display title or a row count, so both are derived.
 const list = index.datasets.map((d) => {
@@ -134,7 +139,7 @@ Every row is tagged, and the tag is part of the data rather than a footnote:
 \`\`\`python
 import pandas as pd
 
-df = pd.read_csv("hf://datasets/REEWII/reewii-open-data/data/kitchen-island-aisle.csv")
+df = pd.read_csv("hf://datasets/reewii/reewii-open-data/data/kitchen-island-aisle.csv")
 df[["id", "scenario", "room_span_in", "source_type"]].head()
 \`\`\`
 
@@ -149,6 +154,12 @@ Typical questions these tables answer directly:
 Data files are CC BY 4.0. Attribute "ReeWii Open Data, reewii.com". Cite the version you used: ids are stable, links and verification dates move. \`CITATION.cff\` in the source repository is authoritative.
 
 Source repository: <${REPO}> · Landing page with field dictionaries: <${SITE}>
+
+Same files, same row ids, elsewhere:
+
+- Archival copy with DOI **${DOI}**: <${DOI_URL}>
+- Kaggle mirror: <${KAGGLE_URL}>
+- Source of truth: <${REPO}>
 `;
 fs.writeFileSync(path.join(DIST, 'huggingface', 'README.md'), hfCard, 'utf8');
 for (const d of list) {
@@ -174,8 +185,14 @@ const kaggle = {
     `\n\n## Columns\n\n` +
     `\`id\` (stable row id), the input dimensions the row was computed from, the result column(s), \`clearance_standard\` (which rule the number comes from), \`source_type\`, \`source_url\`, \`last_verified\`.\n\n` +
     `## Licence\n\n` +
-    `CC BY 4.0 — attribute "ReeWii Open Data, reewii.com". Landing page with field dictionaries and worked examples: ${SITE}`,
-  keywords: ['furniture', 'interior design', 'clearance', 'space planning', 'dimensions', 'home'],
+    `CC BY 4.0 — attribute "ReeWii Open Data, reewii.com". Landing page with field dictionaries and worked examples: ${SITE}\n\n` +
+    `## Same data elsewhere\n\n` +
+    `- Zenodo (archival, DOI ${DOI}): ${DOI_URL}\n` +
+    `- Hugging Face (one config per table): ${HF_URL}\n` +
+    `- GitHub (source of truth, validator, changelog): ${REPO}`,
+  // Kaggle only accepts ids from its own tag vocabulary, and rejects the whole field otherwise,
+  // so tags are added once by hand in the UI rather than guessed here.
+  keywords: [],
 };
 fs.writeFileSync(path.join(DIST, 'kaggle', 'dataset-metadata.json'), JSON.stringify(kaggle, null, 2), 'utf8');
 fs.writeFileSync(
