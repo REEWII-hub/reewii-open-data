@@ -97,9 +97,72 @@ file. Change a constant and every row changes with it — that is the point of p
 
 ---
 
+# Dataset 3 — sofa seats and room fit (`data/sofa-seat-room.csv`)
+
+## `industry_standard` — US retail sofa size
+
+**Source:** published US sofa and loveseat size ranges, e.g.
+<https://roomsketch3d.com/help/dimensions/sofa-and-loveseat-dimensions>, cross-checked against
+retail dimension charts (loveseat 50–64 in wide, 3-seat 78–88 in, sectional 110–130 in). Row-level
+links are in `source_url`.
+
+**Status:** dimensions are facts, not creative expression. What we publish is the footprint per
+configuration, not a copied size table. Depth varies by 2–4 in between makers, which is why
+`depth_in` is one number per configuration rather than a range.
+
+## What is editorial on this dataset
+
+The sofa footprints are not ours. The six constants that turn a sofa into a wall and floor
+requirement are:
+
+| Constant | Value | Basis |
+| --- | --- | --- |
+| `end_clear_in` | 6 in per side | Editorial: enough to reach a lamp or a radiator at the end |
+| `back_clear_in` | 0 / 4 in | 0 against a wall; 4 for a recliner that needs to lean back |
+| `front_walkway_in` | 36 in | Editorial: passing lane in front of a sofa with no table |
+| `coffee_gap_in` | 18 in | Editorial: knee room between sofa and coffee table |
+| `coffee_table_depth_in` | 24 in | Editorial: the depth we assume for a coffee table |
+| `walkway_past_table_in` | 30 in | Editorial: passing lane past the far side of the table |
+
+The L-shaped sectional row is `reewii_standard`, not `industry_standard`: sectional footprints are
+configurable, so the row records one clearly labelled reference configuration rather than pretending
+there is a single retail size.
+
+---
+
+# Dataset 4 — dining table seats and room fit (`data/dining-table-room.csv`)
+
+## `industry_standard` — US retail dining table size and seat count
+
+**Source:** published US seating charts and dining-room guidance, e.g.
+<https://www.westelm.com/m/pages/ideas-and-advice/dining-room-rules-of-thumb/>, cross-checked
+against RoomSketch3D, Chateau Concepts and Cannon's seating charts. Row-level links are in
+`source_url`.
+
+**Status:** table sizes are industry usage; the seat counts are what the charts publish, reconciled
+where they disagree by one seat at the ends (comfortable count in `seats`, the squeeze count in
+`seats_max`).
+
+## What is editorial on this dataset
+
+The table sizes are not ours. The three constants that turn a table into a room requirement are:
+
+| Constant | Value | Basis |
+| --- | --- | --- |
+| `per_seat_in` | 24 in | Middle of the published 22–30 in range: what a US place setting needs |
+| `pull_out_in` | 36 in | Editorial: chair pushed back plus a person standing up |
+| `walkway_behind_in` | 44 in | Editorial: someone walking behind a seated guest |
+
+Round and oval tables store their seat count per row rather than deriving it, because the edge is a
+curve and the rectangular formula does not transfer.
+
+---
+
 # Change log
 
 | Version | Date | Change |
 | --- | --- | --- |
 | 1.0.0 | 2026-12-15 | Furniture clearances: first release, 23 rows (8 code, 2 standard_body, 13 reewii_standard) |
 | 1.0.0 | 2026-12-15 | Mattress sizes: first release, 9 rows (8 industry_standard, plus room-fit columns) |
+| 1.0.0 | 2026-12-15 | Sofa seats and room fit: first release, 10 rows (9 industry_standard, 1 reewii_standard for the sectional, plus wall/floor columns) |
+| 1.0.0 | 2026-12-15 | Dining table seats and room fit: first release, 12 rows (12 industry_standard, plus pull-out and walkway columns) |

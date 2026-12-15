@@ -32,6 +32,41 @@
         "standard_body": "US federal regulation, quoted with CFR part",
         "reewii_standard": "ReeWii editorial standard. On this dataset it covers the frame allowance, the walkway and the foot clearance — the three numbers that turn a mattress size into a room requirement."
       }
+    },
+    {
+      "key": "sofa-seat-room",
+      "version": "1.0.0",
+      "name": "ReeWii Sofa Seat & Room Fit Dataset",
+      "homepage": "https://reewii.com/pages/sofa-sizes",
+      "numeric": [
+        "seats", "width_in", "depth_in", "width_cm", "depth_cm", "end_clear_in", "back_clear_in",
+        "front_walkway_in", "room_width_in", "room_depth_in", "coffee_gap_in",
+        "coffee_table_depth_in", "walkway_past_table_in", "room_depth_coffee_in"
+      ],
+      "required": ["id", "config", "seats", "width_in", "depth_in", "room_width_in", "room_depth_in", "source_type", "source_ref", "last_verified"],
+      "needs_url": ["code", "standard_body"],
+      "source_types": {
+        "industry_standard": "US retail sofa size, quoted from published size guides. Ranges move 4-6 in between makers, so the row uses the common size inside the range.",
+        "standard_body": "US federal regulation, quoted with CFR part",
+        "reewii_standard": "ReeWii editorial standard. On this dataset it covers the end clearance, the walkway, the coffee-table gap and the recliner's back clearance."
+      }
+    },
+    {
+      "key": "dining-table-room",
+      "version": "1.0.0",
+      "name": "ReeWii Dining Table Seat & Room Fit Dataset",
+      "homepage": "https://reewii.com/pages/dining-table-sizes",
+      "numeric": [
+        "seats", "seats_max", "length_in", "width_in", "per_seat_in", "pull_out_in",
+        "walkway_behind_in", "room_length_in", "room_width_in", "room_length_walk_in", "room_width_walk_in"
+      ],
+      "required": ["id", "shape", "size_label", "seats", "length_in", "width_in", "room_length_in", "room_width_in", "source_type", "source_ref", "last_verified"],
+      "needs_url": ["code", "standard_body"],
+      "source_types": {
+        "industry_standard": "US retail dining table size and seat count, quoted from published seating charts.",
+        "standard_body": "US federal regulation, quoted with CFR part",
+        "reewii_standard": "ReeWii editorial standard. On this dataset it covers the 24 in of edge per seat, the 36 in chair pull-out and the 44 in walkway behind a seated guest."
+      }
     }
   ]
 }

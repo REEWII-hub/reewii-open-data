@@ -13,9 +13,12 @@ brand guideline. The dataset catalogue page is <https://reewii.com/pages/open-da
 | --- | --- | --- | --- |
 | Furniture clearance & dimension | 23 | <https://reewii.com/pages/furniture-clearance-dimensions> | `data/furniture-clearances.csv` / `.json` |
 | Mattress sizes & room fit | 9 | <https://reewii.com/pages/mattress-sizes> | `data/mattress-sizes.csv` / `.json` |
+| Sofa seats & room fit | 10 | <https://reewii.com/pages/sofa-sizes> | `data/sofa-seat-room.csv` / `.json` |
+| Dining table seats & room fit | 12 | <https://reewii.com/pages/dining-table-sizes> | `data/dining-table-room.csv` / `.json` |
 
-Both are v1.0.0, last verified 2026-12-15. `datasets.json` is the machine-readable index of the
-repo, and it is what the build and validation scripts read — there is no second list to maintain.
+All four are v1.0.0, last verified 2026-12-15 — 54 rows in total. `datasets.json` is the
+machine-readable index of the repo, and it is what the build and validation scripts read — there is
+no second list to maintain.
 
 ---
 
@@ -86,6 +89,57 @@ If a room is tighter, subtract from `room_width_in` — 24 in walkways instead o
 | `source_type` / `source_ref` / `source_url` | Provenance of the *mattress dimensions* |
 | `last_verified` | Date last checked |
 
+## 3. Sofa seats & room fit (v1.0.0, 10 rows)
+
+Loveseat through L-shaped sectional: what each configuration occupies, and the two different rooms
+it needs. A sofa has a *wall* requirement and a *floor* requirement, and they are not the same
+number — that is the confusion this dataset removes.
+
+| Column | Value | Meaning |
+| --- | --- | --- |
+| `end_clear_in` | 6 | Clear space at each end of the sofa, next to a wall or a lamp table |
+| `back_clear_in` | 0 | Space behind the back — 0 when it sits against a wall, 4 for a recliner |
+| `front_walkway_in` | 36 | Walkway in front of the sofa, no coffee table |
+| `coffee_gap_in` | 18 | Gap between the sofa front and a coffee table |
+| `coffee_table_depth_in` | 24 | Coffee table depth |
+| `walkway_past_table_in` | 30 | Walkway past the far side of the coffee table |
+
+```
+room_width_in        = width_in + 2 × end_clear_in
+room_depth_in        = back_clear_in + depth_in + front_walkway_in
+room_depth_coffee_in = back_clear_in + depth_in + coffee_gap_in
+                       + coffee_table_depth_in + walkway_past_table_in
+```
+
+A standard 3-seat sofa is 84 × 38 in: wall 96 in, floor 74 in, 110 in with a coffee table in front.
+`room_width_in` here is a **wall length**, not a room width — do not add it to `room_depth_in` and
+call the result a room. Nine rows are `industry_standard` (published retail footprints); the
+L-shaped sectional is `reewii_standard`, because no two makers size a sectional the same way.
+
+## 4. Dining table seats & room fit (v1.0.0, 12 rows)
+
+Thirty-six inch round through 96 in rectangular, across round, square, rectangular and oval shapes.
+Two things a table size chart leaves out: how many people actually fit, and how much room the chairs
+need behind them.
+
+| Column | Value | Meaning |
+| --- | --- | --- |
+| `per_seat_in` | 24 | Table edge each diner needs (22 in is tight, 28–30 in is generous) |
+| `pull_out_in` | 36 | From the table edge to the wall, so a chair can be pushed back |
+| `walkway_behind_in` | 44 | From the table edge when someone walks behind a seated guest |
+
+```
+seats           = 2 × floor((length_in − 12) ÷ per_seat_in) + 2   # 12 in = the two unusable corners
+seats_max       = 2 × floor(length_in ÷ per_seat_in) + 2
+room_length_in  = length_in + 2 × pull_out_in
+room_width_in   = width_in  + 2 × pull_out_in
+room_*_walk_in  = same, with walkway_behind_in instead of pull_out_in
+```
+
+A 72 × 36 in table seats 6 comfortably (8 if the corners are pressed into service) and needs a
+144 × 108 in room, or 160 × 124 in where people walk behind the chairs. Round tables do not follow
+the seat formula — the edge is a curve — which is why `seats` is stored per row rather than derived.
+
 ---
 
 ## How it is built
@@ -107,10 +161,16 @@ https://github.com/REEWII-hub/reewii-open-data/data/furniture-clearances.csv
 
 ReeWii. (2026). ReeWii Mattress Size & Room Fit Dataset (v1.0.0) [Data set].
 https://github.com/REEWII-hub/reewii-open-data/data/mattress-sizes.csv
+
+ReeWii. (2026). ReeWii Sofa Seat & Room Fit Dataset (v1.0.0) [Data set].
+https://github.com/REEWII-hub/reewii-open-data/data/sofa-seat-room.csv
+
+ReeWii. (2026). ReeWii Dining Table Seat & Room Fit Dataset (v1.0.0) [Data set].
+https://github.com/REEWII-hub/reewii-open-data/data/dining-table-room.csv
 ```
 
 `CITATION.cff` is included, so GitHub's "Cite this repository" button produces a citation
-automatically. When you quote a single number, name the row id (`C01`, `M05`) and its
+automatically. When you quote a single number, name the row id (`C01`, `M05`, `S03`, `D09`) and its
 `source_type` — that is enough for a reader to reproduce the claim.
 
 ## Scope and limits
