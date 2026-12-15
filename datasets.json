@@ -1,0 +1,37 @@
+{
+  "_note": "数据仓里每个数据集一条。build.mjs / validate.py 都从这里读，新增数据集只改这里 + 放 CSV，不写脚本。",
+  "datasets": [
+    {
+      "key": "furniture-clearances",
+      "version": "1.0.0",
+      "name": "ReeWii Furniture Clearance & Dimension Dataset",
+      "homepage": "https://reewii.com/pages/furniture-clearance-dimensions",
+      "numeric": ["min_value", "recommended_value", "max_value"],
+      "required": ["id", "item", "dimension_type", "unit", "constraint_condition", "source_type", "source_ref", "last_verified"],
+      "needs_url": ["code", "standard_body"],
+      "source_types": {
+        "code": "US accessibility code, quoted with section number",
+        "standard_body": "US federal regulation, quoted with CFR part",
+        "reewii_standard": "ReeWii editorial standard, our own measurement-based rule. Not a code requirement."
+      }
+    },
+    {
+      "key": "mattress-sizes",
+      "version": "1.0.0",
+      "name": "ReeWii Mattress Size & Room Fit Dataset",
+      "homepage": "https://reewii.com/pages/mattress-sizes",
+      "numeric": [
+        "width_in", "length_in", "width_cm", "length_cm", "maker_tolerance_in",
+        "frame_rail_in", "headboard_in", "frame_width_in", "frame_length_in",
+        "walkway_side_in", "clearance_foot_in", "room_width_in", "room_length_in"
+      ],
+      "required": ["id", "size", "size_class", "width_in", "length_in", "frame_width_in", "frame_length_in", "room_width_in", "room_length_in", "source_type", "source_ref", "last_verified"],
+      "needs_url": ["code", "standard_body"],
+      "source_types": {
+        "industry_standard": "US retail mattress size, quoted from published size charts. Exact length varies about 0.5 in by maker.",
+        "standard_body": "US federal regulation, quoted with CFR part",
+        "reewii_standard": "ReeWii editorial standard. On this dataset it covers the frame allowance, the walkway and the foot clearance — the three numbers that turn a mattress size into a room requirement."
+      }
+    }
+  ]
+}

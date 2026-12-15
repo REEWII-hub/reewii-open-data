@@ -1,12 +1,12 @@
-// CSV -> JSON 构建（零依赖）。CSV 是唯一事实源，JSON 是给机器读的镜像。
+// CSV -> JSON 构建（零依赖）。每个数据集一份 CSV，JSON 是给机器读的镜像。
+// 数据集清单在 datasets.json；本脚本不写死任何字段名或文件名。
 // 用法: node scripts/build.mjs
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const CSV = 'data/furniture-clearances.csv';
-const OUT = 'data/furniture-clearances.json';
-const VERSION = '1.0.0';
-
-const raw = readFileSync(CSV, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
+const CONFIG = JSON.parse(readFileSync('datasets.json', 'utf8'));
+const LICENSE = 'CC-BY-4.0';
+const PUBLISHER = { name: 'ReeWii', url: 'https://reewii.com' };
+const REPOSITORY = 'https://github.com/REEWII-hub/reewii-open-data';
 
 // 支持双引号包裹、内含逗号的字段
 function parseCsv(text) {
@@ -27,43 +27,43 @@ function parseCsv(text) {
   return rows;
 }
 
-const rows = parseCsv(raw);
-const header = rows[0];
-const records = rows.slice(1).map((r) => Object.fromEntries(header.map((h, i) => [h, (r[i] ?? '').trim()])));
+let built = 0;
+for (const ds of CONFIG.datasets) {
+  const csvPath = `data/${ds.key}.csv`;
+  const outPath = `data/${ds.key}.json`;
+  const raw = readFileSync(csvPath, 'utf8').replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').trim();
+  const rows = parseCsv(raw);
+  const header = rows[0].map((h) => h.trim());
+  const numeric = new Set(ds.numeric || []);
+  const num = (v) => (v === '' ? null : Number(v));
 
-const num = (v) => (v === '' ? null : Number(v));
-const data = records.map((r) => ({
-  id: r.id,
-  item: r.item,
-  dimension_type: r.dimension_type,
-  min_value: num(r.min_value),
-  recommended_value: num(r.recommended_value),
-  max_value: num(r.max_value),
-  unit: r.unit,
-  constraint_condition: r.constraint_condition,
-  source_type: r.source_type,
-  source_ref: r.source_ref,
-  source_url: r.source_url || null,
-  last_verified: r.last_verified,
-}));
+  // 键序与表头一致：CSV 一眼能对上 JSON，人读两份文件不用来回对照
+  // URL 列为空时输出 null（空串会被下游当成"有链接但指错"）
+  const data = rows.slice(1)
+    .filter((r) => r.some((v) => v.trim() !== ''))
+    .map((r) => Object.fromEntries(header.map((h, i) => {
+      const v = (r[i] ?? '').trim();
+      if (numeric.has(h)) return [h, num(v)];
+      if (v === '' && h.endsWith('_url')) return [h, null];
+      return [h, v];
+    })));
 
-const out = {
-  name: 'ReeWii Furniture Clearance & Dimension Dataset',
-  version: VERSION,
-  license: 'CC-BY-4.0',
-  publisher: { name: 'ReeWii', url: 'https://reewii.com' },
-  homepage: 'https://reewii.com/pages/furniture-clearance-dimensions',
-  repository: 'https://github.com/REEWII-hub/reewii-open-data',
-  generated_at: new Date().toISOString().slice(0, 10),
-  row_count: data.length,
-  fields: header,
-  source_types: {
-    code: 'US accessibility code, quoted with section number',
-    standard_body: 'US federal regulation, quoted with CFR part',
-    reewii_standard: 'ReeWii editorial standard, our own measurement-based rule. Not a code requirement.',
-  },
-  data,
-};
+  const out = {
+    name: ds.name,
+    version: ds.version,
+    license: LICENSE,
+    publisher: PUBLISHER,
+    homepage: ds.homepage,
+    repository: REPOSITORY,
+    generated_at: new Date().toISOString().slice(0, 10),
+    row_count: data.length,
+    fields: header,
+    source_types: ds.source_types,
+    data,
+  };
 
-writeFileSync(OUT, JSON.stringify(out, null, 2) + '\n', 'utf8');
-console.log(`built ${OUT}: ${data.length} rows, version ${VERSION}`);
+  writeFileSync(outPath, JSON.stringify(out, null, 2) + '\n', 'utf8');
+  console.log(`built ${outPath}: ${data.length} rows, version ${ds.version}`);
+  built++;
+}
+console.log(`datasets: ${built}`);

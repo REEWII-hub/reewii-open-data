@@ -26,9 +26,11 @@ jobs:
 
       - name: JSON 是否有未提交的改动（禁止手改产物）
         run: |
-          if [ -n "$(git status --porcelain data/furniture-clearances.json)" ]; then
-            echo "::error::data/furniture-clearances.json 与 CSV 不一致，请本地跑 node scripts/build.mjs 后一并提交"
-            git --no-pager diff --stat data/furniture-clearances.json
+          CHANGED="$(git status --porcelain data/*.json)"
+          if [ -n "$CHANGED" ]; then
+            echo "::error::JSON 镜像与 CSV 不一致，请本地跑 node scripts/build.mjs 后一并提交"
+            echo "$CHANGED"
+            git --no-pager diff --stat data/
             exit 1
           fi
           echo "JSON 镜像与 CSV 一致"
