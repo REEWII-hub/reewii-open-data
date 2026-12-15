@@ -1,0 +1,28 @@
+CC BY 4.0
+
+ReeWii Furniture Clearance & Dimension Dataset
+Copyright (c) 2026 ReeWii (https://reewii.com)
+
+This dataset is licensed under the Creative Commons Attribution 4.0 International License.
+
+You are free to:
+  Share — copy and redistribute the material in any medium or format
+  Adapt — remix, transform, and build upon the material for any purpose, even commercially
+
+Under the following terms:
+  Attribution — You must give appropriate credit, provide a link to the license, and indicate
+  if changes were made. You may do so in any reasonable manner, but not in any way that
+  suggests the licensor endorses you or your use.
+
+  No additional restrictions — You may not apply legal terms or technological measures that
+  legally restrict others from doing anything the license permits.
+
+Suggested attribution:
+  ReeWii. (2026). ReeWii Furniture Clearance & Dimension Dataset (v1.0.0) [Data set].
+  https://github.com/REEWII-hub/reewii-open-data
+
+Full license text: https://creativecommons.org/licenses/by/4.0/legalcode
+
+Note on scope: the CC BY 4.0 grant applies to the compilation and to the rows tagged
+`reewii_standard`. Rows tagged `code` or `standard_body` reproduce numbers from US federal
+material that is in the public domain; they carry no additional restriction from us.

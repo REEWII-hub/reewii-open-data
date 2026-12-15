@@ -1,0 +1,34 @@
+name: validate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  dataset:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 构建 JSON 镜像
+        run: node scripts/build.mjs
+
+      - name: 校验来源可追溯与 CSV/JSON 一致
+        run: python scripts/validate.py
+
+      - name: JSON 是否有未提交的改动（禁止手改产物）
+        run: |
+          if [ -n "$(git status --porcelain data/furniture-clearances.json)" ]; then
+            echo "::error::data/furniture-clearances.json 与 CSV 不一致，请本地跑 node scripts/build.mjs 后一并提交"
+            git --no-pager diff --stat data/furniture-clearances.json
+            exit 1
+          fi
+          echo "JSON 镜像与 CSV 一致"
