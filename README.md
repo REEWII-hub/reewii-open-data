@@ -7,6 +7,19 @@ quote the same number. Maintained by [ReeWii](https://reewii.com). Versioned, li
 Every row carries a stable id and a `source_type`, so a legal requirement is never mistaken for a
 brand guideline. The dataset catalogue page is <https://reewii.com/pages/open-data>.
 
+## Where to get it
+
+Same files, same row ids, four places — take whichever your tooling already reads:
+
+| Mirror | Link | Use it when |
+| --- | --- | --- |
+| Zenodo (archival, DOI) | <https://doi.org/10.5281/zenodo.25243604> | You need a citable persistent identifier for a paper, report or dataset section |
+| Kaggle | <https://www.kaggle.com/datasets/reewii/reewii-open-data> | You work in notebooks or a Kaggle-hosted model and read data by mount path |
+| Hugging Face | <https://huggingface.co/datasets/reewii/reewii-open-data> | You load tables with `datasets` — one config per table, no unzip step |
+| GitHub | <https://github.com/REEWII-hub/reewii-open-data> | You want the source of truth: CSVs, JSON, validator, changelog, issues |
+
+Version 2.0.0 is the current release on all four; the DOI resolves to the Zenodo record for it.
+
 ## Datasets
 
 | Dataset | Rows | Live page | Files |
@@ -27,7 +40,6 @@ brand guideline. The dataset catalogue page is <https://reewii.com/pages/open-da
 | Nightstand height | 9 | <https://reewii.com/pages/nightstand-height> | `data/nightstand-height.csv` / `.json` |
 | Sideboard depth | 8 | <https://reewii.com/pages/sideboard-depth> | `data/sideboard-depth.csv` / `.json` |
 | Wall art hanging height | 10 | <https://reewii.com/pages/wall-art-hanging-height> | `data/wall-art-height.csv` / `.json` |
-| TV size & viewing distance | 8 | <https://reewii.com/pages/tv-size-viewing-distance> | `data/tv-viewing-distance.csv` / `.json` |
 
 All sixteen are v1.0.0, last verified 2026-12-15 — 170 rows in total. `datasets.json` is the
 machine-readable index of the repo, and it is what the build and validation scripts read — there is

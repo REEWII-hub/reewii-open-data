@@ -35,6 +35,14 @@ const run = (sub) => {
   return execFileSync(kaggle[0], [...kaggle[1], ...sub], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
 };
 
+// Kaggle creates CLI uploads as private unless the metadata says otherwise, and a private
+// dataset is invisible to search, to notebooks and to the API, so pin it here every run.
+meta.isPrivate = false;
+fs.writeFileSync(path.join(SRC, 'dataset-metadata.json'), JSON.stringify(meta, null, 2) + '\n', 'utf8');
+// The CLI writes per-file upload state into $TEMP/.kaggle-uploads and does not create the folder
+// on Windows; without it every file fails with ENOENT.
+fs.mkdirSync(path.join(os.tmpdir(), '.kaggle-uploads'), { recursive: true });
+
 try {
   const out = run(['datasets', 'create', '-p', 'dist/kaggle', '--dir-mode', 'zip']);
   console.log(out.trim());
