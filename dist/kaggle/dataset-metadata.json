@@ -3,10 +3,3017 @@
   "id": "reewii/reewii-open-data",
   "licenses": [
     {
-      "name": "CC-BY-4.0"
+      "name": "Attribution 4.0 International (CC BY 4.0)"
     }
   ],
   "subtitle": "170 rows, 16 tables of US furniture dimensions and the floor each one needs",
   "description": "# What this is\n\n16 tables and 170 rows covering US furniture dimensions and the clearance each piece needs once it is used, not just when it is closed.\n\n## Why it is different\n\nMost furniture size charts stop at the product. These tables carry the consequence: the drawer that opens, the chair that pulls out, the island that needs an aisle on both sides. Inputs and results are separate columns, so the arithmetic can be re-run.\n\nEvery row is tagged `published_standard`, `industry_standard`, `code` (ADA 2010, Fair Housing Act), or `reewii_standard` — our own constants, labelled as ours.\n\n## Tables\n\n| Dataset | Rows | Blurb |\n| --- | --- | --- |\n| Furniture Clearance & Dimension | 23 | Wall, walkway and door clearances for the twenty-three furniture types that appear in US floor plans. |\n| Mattress Size & Room Fit | 9 | Mattress dimensions by size, the frame each needs, and the floor a bed actually takes. |\n| Sofa Seat & Room Fit | 10 | Sofa length by seat count, with the wall and floor each one consumes. |\n| Dining Table Seat & Room Fit | 12 | Table size by seating, plus the chair pull-out and passage behind it. |\n| Wardrobe & Closet Depth | 12 | Closet depth by what hangs inside it, with the aisle outside. |\n| Rug Size & Room Fit | 14 | Rug sizes by room, and the reveal each leaves at the wall. |\n| Coffee Table Size & Room Fit | 10 | Coffee table length and height relative to the sofa, and the walkway around it. |\n| TV Size & Viewing Distance | 8 | Screen size to viewing distance and mounting height. |\n| Kitchen Island Aisle | 10 | How much kitchen width an island costs, including seating overhang and open appliance doors. |\n| Desk & Chair Clearance | 8 | The floor a desk costs once the chair pulls out and someone walks behind. |\n| Bookshelf Depth | 10 | Shelf depth by what stands on the shelf, and the depth nobody uses. |\n| Curtain Rod & Panel | 9 | Rod length and panel width by window width, with the ceiling check. |\n| Dresser Clearance | 8 | Dresser footprint with the drawer open, not closed. |\n| Nightstand Height | 9 | Nightstand height as a band against the mattress surface, by bed and mattress type. |\n| Sideboard Depth | 8 | A sixteen-inch case and the eighty-eight inches of floor it needs. |\n| Wall Art Hanging Height | 10 | Hanging height from two rules at once: the museum centre and the furniture gap. |\n\n## Columns\n\n`id` (stable row id), the input dimensions the row was computed from, the result column(s), `clearance_standard` (which rule the number comes from), `source_type`, `source_url`, `last_verified`.\n\n## Licence\n\nCC BY 4.0 — attribute \"ReeWii Open Data, reewii.com\". Landing page with field dictionaries and worked examples: https://reewii.com/pages/open-data\n\n## Same data elsewhere\n\n- Zenodo (archival, DOI 10.5281/zenodo.25243604): https://doi.org/10.5281/zenodo.25243604\n- Hugging Face (one config per table): https://huggingface.co/datasets/reewii/reewii-open-data\n- GitHub (source of truth, validator, changelog): https://github.com/REEWII-hub/reewii-open-data",
-  "keywords": []
+  "keywords": [],
+  "expectedUpdateFrequency": "monthly",
+  "resources": [
+    {
+      "path": "README.md",
+      "description": "Card for the whole collection: what each of the 16 tables answers, how rows are sourced and tagged, licence and citation, and where the same data lives on Zenodo (DOI), Hugging Face and GitHub."
+    },
+    {
+      "path": "bookshelf-depth.csv",
+      "description": "Shelf depth by book class: how much of the shelf a real book uses, how much depth is wasted, and the aisle needed to read a spine.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "shelf_type",
+            "type": "string",
+            "description": "Shelf type being described."
+          },
+          {
+            "name": "book_class",
+            "type": "string",
+            "description": "Book size class the shelf is meant for."
+          },
+          {
+            "name": "interior_depth_in",
+            "type": "number",
+            "description": "Shelf depth from front edge to back panel."
+          },
+          {
+            "name": "deepest_item_in",
+            "type": "number",
+            "description": "Deepest item the shelf is expected to hold."
+          },
+          {
+            "name": "used_depth_in",
+            "type": "number",
+            "description": "Shelf depth the item actually uses."
+          },
+          {
+            "name": "depth_waste_in",
+            "type": "number",
+            "description": "Depth left unused behind the item."
+          },
+          {
+            "name": "back_clearance_in",
+            "type": "number",
+            "description": "Clearance needed behind the shelf."
+          },
+          {
+            "name": "aisle_in",
+            "type": "number",
+            "description": "Aisle needed in front of the shelf."
+          },
+          {
+            "name": "aisle_kind",
+            "type": "number",
+            "description": "What the aisle is for: browsing, reading, passing."
+          },
+          {
+            "name": "room_depth_in",
+            "type": "number",
+            "description": "Room depth required by this arrangement."
+          },
+          {
+            "name": "where",
+            "type": "string",
+            "description": "Where the shelf sits in the room."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "coffee-table-room.csv",
+      "description": "Coffee table length and depth matched to sofa width and seat count, with the sofa-to-table gap and the walkway that has to survive on the far side.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "layout",
+            "type": "string",
+            "description": "Island and run arrangement."
+          },
+          {
+            "name": "seats",
+            "type": "integer",
+            "description": "Seats the configuration provides."
+          },
+          {
+            "name": "sofa_width_in",
+            "type": "number",
+            "description": "Sofa width the table is matched to."
+          },
+          {
+            "name": "sofa_depth_in",
+            "type": "number",
+            "description": "Sofa depth in the arrangement."
+          },
+          {
+            "name": "seat_height_in",
+            "type": "number",
+            "description": "Seat height, which sets the usable table height range."
+          },
+          {
+            "name": "table_length_min_in",
+            "type": "number",
+            "description": "Shortest table that still serves the sofa."
+          },
+          {
+            "name": "table_length_max_in",
+            "type": "number",
+            "description": "Longest table that still leaves the sofa ends clear."
+          },
+          {
+            "name": "table_depth_in",
+            "type": "number",
+            "description": "Coffee table depth in inches."
+          },
+          {
+            "name": "table_height_in",
+            "type": "number",
+            "description": "Coffee table height in inches."
+          },
+          {
+            "name": "gap_in",
+            "type": "number",
+            "description": "Gap between furniture top and the bottom of the art."
+          },
+          {
+            "name": "walkway_in",
+            "type": "number",
+            "description": "Walkway left around the table."
+          },
+          {
+            "name": "room_depth_in",
+            "type": "number",
+            "description": "Room depth required by this arrangement."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "curtain-rod-length.csv",
+      "description": "Rod length and panel width for a given window: side extension, stack-back when the curtains are open, height above the frame and the ceiling room left over.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "window_width_in",
+            "type": "number",
+            "description": "Window width, frame to frame."
+          },
+          {
+            "name": "window_height_in",
+            "type": "number",
+            "description": "Window height, frame to floor or frame to top."
+          },
+          {
+            "name": "rod_length_in",
+            "type": "number",
+            "description": "Rod length produced by the side extension rule."
+          },
+          {
+            "name": "extension_per_side_in",
+            "type": "number",
+            "description": "Extension beyond the frame on each side."
+          },
+          {
+            "name": "panel_pair_width_in",
+            "type": "number",
+            "description": "Combined width of the two panels before gathering."
+          },
+          {
+            "name": "panel_each_in",
+            "type": "number",
+            "description": "Width of each panel."
+          },
+          {
+            "name": "stack_back_each_in",
+            "type": "number",
+            "description": "Width each panel takes when pushed open."
+          },
+          {
+            "name": "rod_above_frame_in",
+            "type": "number",
+            "description": "Distance the rod sits above the window frame."
+          },
+          {
+            "name": "rod_height_in",
+            "type": "number",
+            "description": "Height of the hanging rod above the floor."
+          },
+          {
+            "name": "ceiling_height_in",
+            "type": "number",
+            "description": "Ceiling height, which caps how high the rod can go."
+          },
+          {
+            "name": "ceiling_left_in",
+            "type": "number",
+            "description": "Room left between the rod and the ceiling."
+          },
+          {
+            "name": "room",
+            "type": "string",
+            "description": "Room the pairing applies to."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "desk-chair-clearance.csv",
+      "description": "Desk size by type and seat count with chair pull-out, knee depth and walkway, and the room depth the combination consumes.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "desk_type",
+            "type": "string",
+            "description": "Desk type: writing, computer, standing, corner."
+          },
+          {
+            "name": "width_in",
+            "type": "number",
+            "description": "Desk width in inches."
+          },
+          {
+            "name": "depth_in",
+            "type": "number",
+            "description": "Sofa depth in inches."
+          },
+          {
+            "name": "height_in",
+            "type": "number",
+            "description": "Desk height in inches."
+          },
+          {
+            "name": "people",
+            "type": "integer",
+            "description": "Number of people the desk is sized for."
+          },
+          {
+            "name": "width_per_person_in",
+            "type": "number",
+            "description": "Linear inches allowed per person."
+          },
+          {
+            "name": "chair_pull_in",
+            "type": "number",
+            "description": "Space the chair needs to pull out and stand up."
+          },
+          {
+            "name": "walkway_in",
+            "type": "number",
+            "description": "Walkway left around the table."
+          },
+          {
+            "name": "room_depth_in",
+            "type": "number",
+            "description": "Room depth required by this arrangement."
+          },
+          {
+            "name": "knee_depth_in",
+            "type": "number",
+            "description": "Knee clearance depth under the desk."
+          },
+          {
+            "name": "use_case",
+            "type": "string",
+            "description": "The use the row assumes."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "dining-table-room.csv",
+      "description": "Dining tables by shape and seat count: table length and width, inches per seat, pull-out distance, and the room length and width needed to walk behind seated diners.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "shape",
+            "type": "string",
+            "description": "Table shape: rectangular, round, oval, square."
+          },
+          {
+            "name": "size_label",
+            "type": "string",
+            "description": "Retail size label for the table."
+          },
+          {
+            "name": "seats",
+            "type": "integer",
+            "description": "Seats the configuration provides."
+          },
+          {
+            "name": "seats_max",
+            "type": "integer",
+            "description": "Maximum seats the table holds with the table ends used."
+          },
+          {
+            "name": "length_in",
+            "type": "number",
+            "description": "Mattress length in inches."
+          },
+          {
+            "name": "width_in",
+            "type": "number",
+            "description": "Desk width in inches."
+          },
+          {
+            "name": "per_seat_in",
+            "type": "number",
+            "description": "Linear inches of table edge allowed per seated person."
+          },
+          {
+            "name": "pull_out_in",
+            "type": "number",
+            "description": "Space a seated diner needs behind the chair when getting up."
+          },
+          {
+            "name": "walkway_behind_in",
+            "type": "number",
+            "description": "Walkway left behind seated diners."
+          },
+          {
+            "name": "room_length_in",
+            "type": "number",
+            "description": "Room length the table needs."
+          },
+          {
+            "name": "room_width_in",
+            "type": "number",
+            "description": "Room width the table needs."
+          },
+          {
+            "name": "room_length_walk_in",
+            "type": "number",
+            "description": "Room length once a walkway behind diners is added."
+          },
+          {
+            "name": "room_width_walk_in",
+            "type": "number",
+            "description": "Room width once a walkway behind diners is added."
+          },
+          {
+            "name": "typical_room",
+            "type": "string",
+            "description": "Room size class the arrangement normally appears in."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "dresser-clearance.csv",
+      "description": "Dresser width, depth and drawer pull distance, with the side and walkway clearance a bedroom needs to open every drawer.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "dresser_type",
+            "type": "string",
+            "description": "Dresser type: standard, tall, wide."
+          },
+          {
+            "name": "width_in",
+            "type": "number",
+            "description": "Desk width in inches."
+          },
+          {
+            "name": "depth_in",
+            "type": "number",
+            "description": "Sofa depth in inches."
+          },
+          {
+            "name": "height_in",
+            "type": "number",
+            "description": "Desk height in inches."
+          },
+          {
+            "name": "drawers",
+            "type": "integer",
+            "description": "Number of drawers."
+          },
+          {
+            "name": "drawer_depth_in",
+            "type": "number",
+            "description": "Depth of a drawer box."
+          },
+          {
+            "name": "drawer_pull_in",
+            "type": "number",
+            "description": "Distance a drawer projects when fully open."
+          },
+          {
+            "name": "side_clearance_in",
+            "type": "number",
+            "description": "Clearance left beside the dresser."
+          },
+          {
+            "name": "walkway_in",
+            "type": "number",
+            "description": "Walkway left around the table."
+          },
+          {
+            "name": "room_depth_in",
+            "type": "number",
+            "description": "Room depth required by this arrangement."
+          },
+          {
+            "name": "room_width_in",
+            "type": "number",
+            "description": "Room width the table needs."
+          },
+          {
+            "name": "use_case",
+            "type": "string",
+            "description": "The use the row assumes."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "furniture-clearances.csv",
+      "description": "One row per furniture type by dimension type: the minimum, recommended and maximum figure, the unit, and the condition it applies under. The index table — start here when you do not know which per-type table you need.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "item",
+            "type": "string",
+            "description": "Furniture type the row describes."
+          },
+          {
+            "name": "dimension_type",
+            "type": "string",
+            "description": "Which measurement the row gives: width, depth, height or clearance."
+          },
+          {
+            "name": "min_value",
+            "type": "number",
+            "description": "Lowest figure that still works in the cited condition."
+          },
+          {
+            "name": "recommended_value",
+            "type": "number",
+            "description": "Figure ReeWii recommends when the room allows it."
+          },
+          {
+            "name": "max_value",
+            "type": "number",
+            "description": "Upper bound beyond which the piece stops fitting the stated condition."
+          },
+          {
+            "name": "unit",
+            "type": "string",
+            "description": "Unit the min, recommended and max values are expressed in (in, or degrees where noted)."
+          },
+          {
+            "name": "constraint_condition",
+            "type": "string",
+            "description": "The situation the figure applies to, for example \"drawer fully open\" or \"two people passing\"."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "kitchen-island-aisle.csv",
+      "description": "Kitchen island aisle widths by scenario: work aisle, secondary aisle, seating overhang and the passage behind stools, plus appliance clearance.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "scenario",
+            "type": "string",
+            "description": "Seating and work situation being described."
+          },
+          {
+            "name": "layout",
+            "type": "string",
+            "description": "Island and run arrangement."
+          },
+          {
+            "name": "aisle_work_in",
+            "type": "number",
+            "description": "Work aisle between island and the facing run."
+          },
+          {
+            "name": "aisle_other_in",
+            "type": "number",
+            "description": "Secondary aisle width."
+          },
+          {
+            "name": "overhang_in",
+            "type": "number",
+            "description": "Counter overhang for seating."
+          },
+          {
+            "name": "seat_zone_in",
+            "type": "number",
+            "description": "Depth of the seating zone behind the counter."
+          },
+          {
+            "name": "passage_behind_stools_in",
+            "type": "number",
+            "description": "Passage left behind occupied stools."
+          },
+          {
+            "name": "appliance_clear_in",
+            "type": "number",
+            "description": "Clearance in front of an open appliance door."
+          },
+          {
+            "name": "appliance_zone_in",
+            "type": "number",
+            "description": "Zone the appliance door needs when open."
+          },
+          {
+            "name": "island_depth_in",
+            "type": "number",
+            "description": "Island depth including overhang."
+          },
+          {
+            "name": "room_span_in",
+            "type": "number",
+            "description": "Wall span the sideboard and its clearances need."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "mattress-sizes.csv",
+      "description": "Mattress sizes in inches and centimetres with the frame, headboard and maker tolerance each one implies, then the walkway and foot clearance a bed needs in a real room.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "size",
+            "type": "string",
+            "description": "Mattress size label as sold in the US (Twin, Full, Queen, King, California King)."
+          },
+          {
+            "name": "size_class",
+            "type": "string",
+            "description": "Grouping used by frame and bedding makers."
+          },
+          {
+            "name": "width_in",
+            "type": "number",
+            "description": "Desk width in inches."
+          },
+          {
+            "name": "length_in",
+            "type": "number",
+            "description": "Mattress length in inches."
+          },
+          {
+            "name": "width_cm",
+            "type": "number",
+            "description": "Overall width converted to centimetres."
+          },
+          {
+            "name": "length_cm",
+            "type": "number",
+            "description": "Mattress length converted to centimetres."
+          },
+          {
+            "name": "maker_tolerance_in",
+            "type": "number",
+            "description": "Selling tolerance between nominal and actual mattress size."
+          },
+          {
+            "name": "frame_rail_in",
+            "type": "number",
+            "description": "Width the bed frame rail adds on each side."
+          },
+          {
+            "name": "headboard_in",
+            "type": "number",
+            "description": "Depth the headboard occupies."
+          },
+          {
+            "name": "frame_width_in",
+            "type": "number",
+            "description": "Overall frame width once rails are included."
+          },
+          {
+            "name": "frame_length_in",
+            "type": "number",
+            "description": "Overall frame length once the headboard is included."
+          },
+          {
+            "name": "walkway_side_in",
+            "type": "number",
+            "description": "Walkway left beside the bed."
+          },
+          {
+            "name": "clearance_foot_in",
+            "type": "number",
+            "description": "Floor left at the foot of the bed for dressing and drawers."
+          },
+          {
+            "name": "room_width_in",
+            "type": "number",
+            "description": "Room width the table needs."
+          },
+          {
+            "name": "room_length_in",
+            "type": "number",
+            "description": "Room length the table needs."
+          },
+          {
+            "name": "typical_sleepers",
+            "type": "integer",
+            "description": "How many adults the size is normally bought for."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "nightstand-height.csv",
+      "description": "Nightstand height relative to the mattress top, with top width and depth, the gap to the bed, and the pair width for two nightstands.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "bed_size",
+            "type": "string",
+            "description": "Bed size the nightstand is paired with."
+          },
+          {
+            "name": "mattress_thickness_in",
+            "type": "number",
+            "description": "Mattress thickness, which sets the top height."
+          },
+          {
+            "name": "bed_base_height_in",
+            "type": "number",
+            "description": "Height of the bed base or frame."
+          },
+          {
+            "name": "mattress_top_in",
+            "type": "number",
+            "description": "Height of the mattress top above the floor."
+          },
+          {
+            "name": "nightstand_h_min_in",
+            "type": "number",
+            "description": "Lowest nightstand height that still works."
+          },
+          {
+            "name": "nightstand_h_max_in",
+            "type": "number",
+            "description": "Highest nightstand height that still works."
+          },
+          {
+            "name": "nightstand_w_in",
+            "type": "number",
+            "description": "Nightstand width."
+          },
+          {
+            "name": "nightstand_d_in",
+            "type": "number",
+            "description": "Nightstand depth."
+          },
+          {
+            "name": "gap_to_bed_in",
+            "type": "number",
+            "description": "Gap between nightstand and bed."
+          },
+          {
+            "name": "reach_zone_in",
+            "type": "number",
+            "description": "Distance a person can reach from lying down."
+          },
+          {
+            "name": "pair_width_in",
+            "type": "number",
+            "description": "Wall width two nightstands and the bed need."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "rug-size-room.csv",
+      "description": "Rug size per furniture and room pairing: the clearance rule being applied, the resulting minimum rug, and the nearest standard size that satisfies it.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "furniture",
+            "type": "string",
+            "description": "Furniture grouping the rug is sized for."
+          },
+          {
+            "name": "room",
+            "type": "string",
+            "description": "Room the pairing applies to."
+          },
+          {
+            "name": "rule",
+            "type": "string",
+            "description": "The clearance rule applied: front legs on, all legs on, or full furniture clearance."
+          },
+          {
+            "name": "furniture_width_in",
+            "type": "number",
+            "description": "Width of the furniture the art relates to."
+          },
+          {
+            "name": "furniture_depth_in",
+            "type": "number",
+            "description": "Depth of the furniture group."
+          },
+          {
+            "name": "side_clearance_in",
+            "type": "number",
+            "description": "Clearance left beside the dresser."
+          },
+          {
+            "name": "front_clearance_in",
+            "type": "number",
+            "description": "Rug extension in front of the furniture."
+          },
+          {
+            "name": "back_clearance_in",
+            "type": "number",
+            "description": "Clearance needed behind the shelf."
+          },
+          {
+            "name": "rug_min_width_in",
+            "type": "number",
+            "description": "Minimum rug width the rule produces."
+          },
+          {
+            "name": "rug_min_depth_in",
+            "type": "number",
+            "description": "Minimum rug depth the rule produces."
+          },
+          {
+            "name": "nearest_standard",
+            "type": "string",
+            "description": "Nearest standard retail rug size that satisfies the minimum."
+          },
+          {
+            "name": "standard_width_in",
+            "type": "number",
+            "description": "Width of that standard size."
+          },
+          {
+            "name": "standard_depth_in",
+            "type": "number",
+            "description": "Depth of that standard size."
+          },
+          {
+            "name": "orientation",
+            "type": "string",
+            "description": "How the standard size should be turned to fit the room."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "sideboard-depth.csv",
+      "description": "Sideboard length, depth and height with the service zone in front, the walkway behind it and the top surface area available for serving.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "sideboard_type",
+            "type": "string",
+            "description": "Sideboard type: dining, media, entry."
+          },
+          {
+            "name": "length_in",
+            "type": "number",
+            "description": "Mattress length in inches."
+          },
+          {
+            "name": "depth_in",
+            "type": "number",
+            "description": "Sofa depth in inches."
+          },
+          {
+            "name": "height_in",
+            "type": "number",
+            "description": "Desk height in inches."
+          },
+          {
+            "name": "service_zone_in",
+            "type": "number",
+            "description": "Zone kept clear in front for serving."
+          },
+          {
+            "name": "walkway_in",
+            "type": "number",
+            "description": "Walkway left around the table."
+          },
+          {
+            "name": "room_span_in",
+            "type": "number",
+            "description": "Wall span the sideboard and its clearances need."
+          },
+          {
+            "name": "top_area_sq_in",
+            "type": "number",
+            "description": "Usable top surface area in square inches."
+          },
+          {
+            "name": "use_case",
+            "type": "string",
+            "description": "The use the row assumes."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "sofa-seat-room.csv",
+      "description": "Seating capacity by sofa configuration: overall width and depth, end and back clearance, front walkway, and the room depth once a coffee table is added.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "config",
+            "type": "string",
+            "description": "Sofa configuration: loveseat, three-seat, sectional and so on."
+          },
+          {
+            "name": "seats",
+            "type": "integer",
+            "description": "Seats the configuration provides."
+          },
+          {
+            "name": "width_in",
+            "type": "number",
+            "description": "Desk width in inches."
+          },
+          {
+            "name": "depth_in",
+            "type": "number",
+            "description": "Sofa depth in inches."
+          },
+          {
+            "name": "width_cm",
+            "type": "number",
+            "description": "Overall width converted to centimetres."
+          },
+          {
+            "name": "depth_cm",
+            "type": "number",
+            "description": "Overall depth converted to centimetres."
+          },
+          {
+            "name": "end_clear_in",
+            "type": "number",
+            "description": "Clearance left at each end of the sofa."
+          },
+          {
+            "name": "back_clear_in",
+            "type": "number",
+            "description": "Gap needed behind the sofa, for example for a recliner."
+          },
+          {
+            "name": "front_walkway_in",
+            "type": "number",
+            "description": "Walkway between the sofa front and the next obstacle."
+          },
+          {
+            "name": "room_width_in",
+            "type": "number",
+            "description": "Room width the table needs."
+          },
+          {
+            "name": "room_depth_in",
+            "type": "number",
+            "description": "Room depth required by this arrangement."
+          },
+          {
+            "name": "coffee_gap_in",
+            "type": "number",
+            "description": "Gap between sofa front and coffee table."
+          },
+          {
+            "name": "coffee_table_depth_in",
+            "type": "number",
+            "description": "Depth of the coffee table in the pairing."
+          },
+          {
+            "name": "walkway_past_table_in",
+            "type": "number",
+            "description": "Walkway left past the coffee table."
+          },
+          {
+            "name": "room_depth_coffee_in",
+            "type": "number",
+            "description": "Room depth once the coffee table is included."
+          },
+          {
+            "name": "typical_room",
+            "type": "string",
+            "description": "Room size class the arrangement normally appears in."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "tv-viewing-distance.csv",
+      "description": "Screen size to viewing distance at 40, 30 and 20 degree viewing angles, plus the room depth once the sofa and the walkway behind it are counted.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "screen_size_in",
+            "type": "number",
+            "description": "Diagonal screen size in inches."
+          },
+          {
+            "name": "aspect",
+            "type": "string",
+            "description": "Screen aspect ratio assumed for the width and height conversion."
+          },
+          {
+            "name": "screen_w_in",
+            "type": "number",
+            "description": "Screen width implied by size and aspect."
+          },
+          {
+            "name": "screen_h_in",
+            "type": "number",
+            "description": "Screen height implied by size and aspect."
+          },
+          {
+            "name": "frame_w_in",
+            "type": "number",
+            "description": "Overall width including the bezel."
+          },
+          {
+            "name": "frame_h_in",
+            "type": "number",
+            "description": "Overall height including the bezel."
+          },
+          {
+            "name": "dist_immersive_40_in",
+            "type": "number",
+            "description": "Viewing distance at a 40 degree viewing angle (immersive)."
+          },
+          {
+            "name": "dist_recommended_30_in",
+            "type": "number",
+            "description": "Viewing distance at a 30 degree viewing angle (mixed use)."
+          },
+          {
+            "name": "dist_relaxed_20_in",
+            "type": "number",
+            "description": "Viewing distance at a 20 degree viewing angle (relaxed)."
+          },
+          {
+            "name": "sofa_depth_in",
+            "type": "number",
+            "description": "Sofa depth in the arrangement."
+          },
+          {
+            "name": "walkway_in",
+            "type": "number",
+            "description": "Walkway left around the table."
+          },
+          {
+            "name": "room_depth_in",
+            "type": "number",
+            "description": "Room depth required by this arrangement."
+          },
+          {
+            "name": "mount_center_in",
+            "type": "number",
+            "description": "Height of the screen centre above the floor."
+          },
+          {
+            "name": "use_case",
+            "type": "string",
+            "description": "The use the row assumes."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "wall-art-height.csv",
+      "description": "Hanging height by context: the rule that binds, the furniture top it relates to, the resulting centre height, and how far that drifts from museum centre.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "context",
+            "type": "string",
+            "description": "Where the art hangs: above sofa, above bed, gallery wall, hallway."
+          },
+          {
+            "name": "binding_rule",
+            "type": "string",
+            "description": "The rule that decides the height in this context."
+          },
+          {
+            "name": "furniture_width_in",
+            "type": "number",
+            "description": "Width of the furniture the art relates to."
+          },
+          {
+            "name": "furniture_top_in",
+            "type": "number",
+            "description": "Height of that furniture top above the floor."
+          },
+          {
+            "name": "art_height_in",
+            "type": "number",
+            "description": "Height of the piece being hung."
+          },
+          {
+            "name": "gap_in",
+            "type": "number",
+            "description": "Gap between furniture top and the bottom of the art."
+          },
+          {
+            "name": "center_height_in",
+            "type": "number",
+            "description": "Resulting centre height of the art above the floor."
+          },
+          {
+            "name": "drift_from_museum_in",
+            "type": "number",
+            "description": "How far that centre sits from museum standard centre height."
+          },
+          {
+            "name": "art_w_min_in",
+            "type": "number",
+            "description": "Narrowest art width that still looks right at this scale."
+          },
+          {
+            "name": "art_w_max_in",
+            "type": "number",
+            "description": "Widest art width that still looks right at this scale."
+          },
+          {
+            "name": "museum_center_in",
+            "type": "number",
+            "description": "Museum standard centre height used as the reference."
+          },
+          {
+            "name": "piece_class",
+            "type": "string",
+            "description": "Size class of the piece being hung."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    },
+    {
+      "path": "wardrobe-closet-depth.csv",
+      "description": "Closet interior depth by door type: what the door and its swing take, the usable interior, rod and shelf depth, and the aisle needed in front.",
+      "schema": {
+        "fields": [
+          {
+            "name": "id",
+            "type": "string",
+            "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+          },
+          {
+            "name": "config",
+            "type": "string",
+            "description": "Sofa configuration: loveseat, three-seat, sectional and so on."
+          },
+          {
+            "name": "closet_type",
+            "type": "string",
+            "description": "Closet type: reach-in, walk-in, wardrobe."
+          },
+          {
+            "name": "door_type",
+            "type": "string",
+            "description": "Door type: hinged, sliding, bifold, open."
+          },
+          {
+            "name": "opening_in",
+            "type": "number",
+            "description": "Door opening width."
+          },
+          {
+            "name": "interior_depth_in",
+            "type": "number",
+            "description": "Shelf depth from front edge to back panel."
+          },
+          {
+            "name": "door_zone_in",
+            "type": "number",
+            "description": "Depth the door and its hardware take out of the closet interior."
+          },
+          {
+            "name": "swing_in",
+            "type": "number",
+            "description": "Depth a hinged door adds to the footprint when open."
+          },
+          {
+            "name": "footprint_in",
+            "type": "number",
+            "description": "Total floor depth the closet occupies with its door."
+          },
+          {
+            "name": "aisle_in",
+            "type": "number",
+            "description": "Aisle needed in front of the shelf."
+          },
+          {
+            "name": "aisle_effective_in",
+            "type": "number",
+            "description": "Aisle width left usable after the door is open."
+          },
+          {
+            "name": "opposite_depth_in",
+            "type": "number",
+            "description": "Depth of whatever faces the closet across the aisle."
+          },
+          {
+            "name": "room_depth_in",
+            "type": "number",
+            "description": "Room depth required by this arrangement."
+          },
+          {
+            "name": "rod_height_in",
+            "type": "number",
+            "description": "Height of the hanging rod above the floor."
+          },
+          {
+            "name": "shelf_depth_in",
+            "type": "number",
+            "description": "Depth of the shelf above the rod."
+          },
+          {
+            "name": "typical_use",
+            "type": "string",
+            "description": "The storage use the configuration is normally bought for."
+          },
+          {
+            "name": "source_type",
+            "type": "string",
+            "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+          },
+          {
+            "name": "source_ref",
+            "type": "string",
+            "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+          },
+          {
+            "name": "source_url",
+            "type": "string",
+            "description": "Link to the source behind source_ref."
+          },
+          {
+            "name": "last_verified",
+            "type": "string",
+            "description": "Date the source was last checked against this row."
+          }
+        ]
+      }
+    }
+  ],
+  "data": [
+    {
+      "name": "README.md",
+      "description": "Card for the whole collection: what each of the 16 tables answers, how rows are sourced and tagged, licence and citation, and where the same data lives on Zenodo (DOI), Hugging Face and GitHub."
+    },
+    {
+      "name": "bookshelf-depth.csv",
+      "description": "Shelf depth by book class: how much of the shelf a real book uses, how much depth is wasted, and the aisle needed to read a spine.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "shelf_type",
+          "type": "string",
+          "description": "Shelf type being described."
+        },
+        {
+          "name": "book_class",
+          "type": "string",
+          "description": "Book size class the shelf is meant for."
+        },
+        {
+          "name": "interior_depth_in",
+          "type": "number",
+          "description": "Shelf depth from front edge to back panel."
+        },
+        {
+          "name": "deepest_item_in",
+          "type": "number",
+          "description": "Deepest item the shelf is expected to hold."
+        },
+        {
+          "name": "used_depth_in",
+          "type": "number",
+          "description": "Shelf depth the item actually uses."
+        },
+        {
+          "name": "depth_waste_in",
+          "type": "number",
+          "description": "Depth left unused behind the item."
+        },
+        {
+          "name": "back_clearance_in",
+          "type": "number",
+          "description": "Clearance needed behind the shelf."
+        },
+        {
+          "name": "aisle_in",
+          "type": "number",
+          "description": "Aisle needed in front of the shelf."
+        },
+        {
+          "name": "aisle_kind",
+          "type": "number",
+          "description": "What the aisle is for: browsing, reading, passing."
+        },
+        {
+          "name": "room_depth_in",
+          "type": "number",
+          "description": "Room depth required by this arrangement."
+        },
+        {
+          "name": "where",
+          "type": "string",
+          "description": "Where the shelf sits in the room."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "coffee-table-room.csv",
+      "description": "Coffee table length and depth matched to sofa width and seat count, with the sofa-to-table gap and the walkway that has to survive on the far side.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "layout",
+          "type": "string",
+          "description": "Island and run arrangement."
+        },
+        {
+          "name": "seats",
+          "type": "integer",
+          "description": "Seats the configuration provides."
+        },
+        {
+          "name": "sofa_width_in",
+          "type": "number",
+          "description": "Sofa width the table is matched to."
+        },
+        {
+          "name": "sofa_depth_in",
+          "type": "number",
+          "description": "Sofa depth in the arrangement."
+        },
+        {
+          "name": "seat_height_in",
+          "type": "number",
+          "description": "Seat height, which sets the usable table height range."
+        },
+        {
+          "name": "table_length_min_in",
+          "type": "number",
+          "description": "Shortest table that still serves the sofa."
+        },
+        {
+          "name": "table_length_max_in",
+          "type": "number",
+          "description": "Longest table that still leaves the sofa ends clear."
+        },
+        {
+          "name": "table_depth_in",
+          "type": "number",
+          "description": "Coffee table depth in inches."
+        },
+        {
+          "name": "table_height_in",
+          "type": "number",
+          "description": "Coffee table height in inches."
+        },
+        {
+          "name": "gap_in",
+          "type": "number",
+          "description": "Gap between furniture top and the bottom of the art."
+        },
+        {
+          "name": "walkway_in",
+          "type": "number",
+          "description": "Walkway left around the table."
+        },
+        {
+          "name": "room_depth_in",
+          "type": "number",
+          "description": "Room depth required by this arrangement."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "curtain-rod-length.csv",
+      "description": "Rod length and panel width for a given window: side extension, stack-back when the curtains are open, height above the frame and the ceiling room left over.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "window_width_in",
+          "type": "number",
+          "description": "Window width, frame to frame."
+        },
+        {
+          "name": "window_height_in",
+          "type": "number",
+          "description": "Window height, frame to floor or frame to top."
+        },
+        {
+          "name": "rod_length_in",
+          "type": "number",
+          "description": "Rod length produced by the side extension rule."
+        },
+        {
+          "name": "extension_per_side_in",
+          "type": "number",
+          "description": "Extension beyond the frame on each side."
+        },
+        {
+          "name": "panel_pair_width_in",
+          "type": "number",
+          "description": "Combined width of the two panels before gathering."
+        },
+        {
+          "name": "panel_each_in",
+          "type": "number",
+          "description": "Width of each panel."
+        },
+        {
+          "name": "stack_back_each_in",
+          "type": "number",
+          "description": "Width each panel takes when pushed open."
+        },
+        {
+          "name": "rod_above_frame_in",
+          "type": "number",
+          "description": "Distance the rod sits above the window frame."
+        },
+        {
+          "name": "rod_height_in",
+          "type": "number",
+          "description": "Height of the hanging rod above the floor."
+        },
+        {
+          "name": "ceiling_height_in",
+          "type": "number",
+          "description": "Ceiling height, which caps how high the rod can go."
+        },
+        {
+          "name": "ceiling_left_in",
+          "type": "number",
+          "description": "Room left between the rod and the ceiling."
+        },
+        {
+          "name": "room",
+          "type": "string",
+          "description": "Room the pairing applies to."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "desk-chair-clearance.csv",
+      "description": "Desk size by type and seat count with chair pull-out, knee depth and walkway, and the room depth the combination consumes.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "desk_type",
+          "type": "string",
+          "description": "Desk type: writing, computer, standing, corner."
+        },
+        {
+          "name": "width_in",
+          "type": "number",
+          "description": "Desk width in inches."
+        },
+        {
+          "name": "depth_in",
+          "type": "number",
+          "description": "Sofa depth in inches."
+        },
+        {
+          "name": "height_in",
+          "type": "number",
+          "description": "Desk height in inches."
+        },
+        {
+          "name": "people",
+          "type": "integer",
+          "description": "Number of people the desk is sized for."
+        },
+        {
+          "name": "width_per_person_in",
+          "type": "number",
+          "description": "Linear inches allowed per person."
+        },
+        {
+          "name": "chair_pull_in",
+          "type": "number",
+          "description": "Space the chair needs to pull out and stand up."
+        },
+        {
+          "name": "walkway_in",
+          "type": "number",
+          "description": "Walkway left around the table."
+        },
+        {
+          "name": "room_depth_in",
+          "type": "number",
+          "description": "Room depth required by this arrangement."
+        },
+        {
+          "name": "knee_depth_in",
+          "type": "number",
+          "description": "Knee clearance depth under the desk."
+        },
+        {
+          "name": "use_case",
+          "type": "string",
+          "description": "The use the row assumes."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "dining-table-room.csv",
+      "description": "Dining tables by shape and seat count: table length and width, inches per seat, pull-out distance, and the room length and width needed to walk behind seated diners.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "shape",
+          "type": "string",
+          "description": "Table shape: rectangular, round, oval, square."
+        },
+        {
+          "name": "size_label",
+          "type": "string",
+          "description": "Retail size label for the table."
+        },
+        {
+          "name": "seats",
+          "type": "integer",
+          "description": "Seats the configuration provides."
+        },
+        {
+          "name": "seats_max",
+          "type": "integer",
+          "description": "Maximum seats the table holds with the table ends used."
+        },
+        {
+          "name": "length_in",
+          "type": "number",
+          "description": "Mattress length in inches."
+        },
+        {
+          "name": "width_in",
+          "type": "number",
+          "description": "Desk width in inches."
+        },
+        {
+          "name": "per_seat_in",
+          "type": "number",
+          "description": "Linear inches of table edge allowed per seated person."
+        },
+        {
+          "name": "pull_out_in",
+          "type": "number",
+          "description": "Space a seated diner needs behind the chair when getting up."
+        },
+        {
+          "name": "walkway_behind_in",
+          "type": "number",
+          "description": "Walkway left behind seated diners."
+        },
+        {
+          "name": "room_length_in",
+          "type": "number",
+          "description": "Room length the table needs."
+        },
+        {
+          "name": "room_width_in",
+          "type": "number",
+          "description": "Room width the table needs."
+        },
+        {
+          "name": "room_length_walk_in",
+          "type": "number",
+          "description": "Room length once a walkway behind diners is added."
+        },
+        {
+          "name": "room_width_walk_in",
+          "type": "number",
+          "description": "Room width once a walkway behind diners is added."
+        },
+        {
+          "name": "typical_room",
+          "type": "string",
+          "description": "Room size class the arrangement normally appears in."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "dresser-clearance.csv",
+      "description": "Dresser width, depth and drawer pull distance, with the side and walkway clearance a bedroom needs to open every drawer.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "dresser_type",
+          "type": "string",
+          "description": "Dresser type: standard, tall, wide."
+        },
+        {
+          "name": "width_in",
+          "type": "number",
+          "description": "Desk width in inches."
+        },
+        {
+          "name": "depth_in",
+          "type": "number",
+          "description": "Sofa depth in inches."
+        },
+        {
+          "name": "height_in",
+          "type": "number",
+          "description": "Desk height in inches."
+        },
+        {
+          "name": "drawers",
+          "type": "integer",
+          "description": "Number of drawers."
+        },
+        {
+          "name": "drawer_depth_in",
+          "type": "number",
+          "description": "Depth of a drawer box."
+        },
+        {
+          "name": "drawer_pull_in",
+          "type": "number",
+          "description": "Distance a drawer projects when fully open."
+        },
+        {
+          "name": "side_clearance_in",
+          "type": "number",
+          "description": "Clearance left beside the dresser."
+        },
+        {
+          "name": "walkway_in",
+          "type": "number",
+          "description": "Walkway left around the table."
+        },
+        {
+          "name": "room_depth_in",
+          "type": "number",
+          "description": "Room depth required by this arrangement."
+        },
+        {
+          "name": "room_width_in",
+          "type": "number",
+          "description": "Room width the table needs."
+        },
+        {
+          "name": "use_case",
+          "type": "string",
+          "description": "The use the row assumes."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "furniture-clearances.csv",
+      "description": "One row per furniture type by dimension type: the minimum, recommended and maximum figure, the unit, and the condition it applies under. The index table — start here when you do not know which per-type table you need.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "item",
+          "type": "string",
+          "description": "Furniture type the row describes."
+        },
+        {
+          "name": "dimension_type",
+          "type": "string",
+          "description": "Which measurement the row gives: width, depth, height or clearance."
+        },
+        {
+          "name": "min_value",
+          "type": "number",
+          "description": "Lowest figure that still works in the cited condition."
+        },
+        {
+          "name": "recommended_value",
+          "type": "number",
+          "description": "Figure ReeWii recommends when the room allows it."
+        },
+        {
+          "name": "max_value",
+          "type": "number",
+          "description": "Upper bound beyond which the piece stops fitting the stated condition."
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "description": "Unit the min, recommended and max values are expressed in (in, or degrees where noted)."
+        },
+        {
+          "name": "constraint_condition",
+          "type": "string",
+          "description": "The situation the figure applies to, for example \"drawer fully open\" or \"two people passing\"."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "kitchen-island-aisle.csv",
+      "description": "Kitchen island aisle widths by scenario: work aisle, secondary aisle, seating overhang and the passage behind stools, plus appliance clearance.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "scenario",
+          "type": "string",
+          "description": "Seating and work situation being described."
+        },
+        {
+          "name": "layout",
+          "type": "string",
+          "description": "Island and run arrangement."
+        },
+        {
+          "name": "aisle_work_in",
+          "type": "number",
+          "description": "Work aisle between island and the facing run."
+        },
+        {
+          "name": "aisle_other_in",
+          "type": "number",
+          "description": "Secondary aisle width."
+        },
+        {
+          "name": "overhang_in",
+          "type": "number",
+          "description": "Counter overhang for seating."
+        },
+        {
+          "name": "seat_zone_in",
+          "type": "number",
+          "description": "Depth of the seating zone behind the counter."
+        },
+        {
+          "name": "passage_behind_stools_in",
+          "type": "number",
+          "description": "Passage left behind occupied stools."
+        },
+        {
+          "name": "appliance_clear_in",
+          "type": "number",
+          "description": "Clearance in front of an open appliance door."
+        },
+        {
+          "name": "appliance_zone_in",
+          "type": "number",
+          "description": "Zone the appliance door needs when open."
+        },
+        {
+          "name": "island_depth_in",
+          "type": "number",
+          "description": "Island depth including overhang."
+        },
+        {
+          "name": "room_span_in",
+          "type": "number",
+          "description": "Wall span the sideboard and its clearances need."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "mattress-sizes.csv",
+      "description": "Mattress sizes in inches and centimetres with the frame, headboard and maker tolerance each one implies, then the walkway and foot clearance a bed needs in a real room.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "size",
+          "type": "string",
+          "description": "Mattress size label as sold in the US (Twin, Full, Queen, King, California King)."
+        },
+        {
+          "name": "size_class",
+          "type": "string",
+          "description": "Grouping used by frame and bedding makers."
+        },
+        {
+          "name": "width_in",
+          "type": "number",
+          "description": "Desk width in inches."
+        },
+        {
+          "name": "length_in",
+          "type": "number",
+          "description": "Mattress length in inches."
+        },
+        {
+          "name": "width_cm",
+          "type": "number",
+          "description": "Overall width converted to centimetres."
+        },
+        {
+          "name": "length_cm",
+          "type": "number",
+          "description": "Mattress length converted to centimetres."
+        },
+        {
+          "name": "maker_tolerance_in",
+          "type": "number",
+          "description": "Selling tolerance between nominal and actual mattress size."
+        },
+        {
+          "name": "frame_rail_in",
+          "type": "number",
+          "description": "Width the bed frame rail adds on each side."
+        },
+        {
+          "name": "headboard_in",
+          "type": "number",
+          "description": "Depth the headboard occupies."
+        },
+        {
+          "name": "frame_width_in",
+          "type": "number",
+          "description": "Overall frame width once rails are included."
+        },
+        {
+          "name": "frame_length_in",
+          "type": "number",
+          "description": "Overall frame length once the headboard is included."
+        },
+        {
+          "name": "walkway_side_in",
+          "type": "number",
+          "description": "Walkway left beside the bed."
+        },
+        {
+          "name": "clearance_foot_in",
+          "type": "number",
+          "description": "Floor left at the foot of the bed for dressing and drawers."
+        },
+        {
+          "name": "room_width_in",
+          "type": "number",
+          "description": "Room width the table needs."
+        },
+        {
+          "name": "room_length_in",
+          "type": "number",
+          "description": "Room length the table needs."
+        },
+        {
+          "name": "typical_sleepers",
+          "type": "integer",
+          "description": "How many adults the size is normally bought for."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "nightstand-height.csv",
+      "description": "Nightstand height relative to the mattress top, with top width and depth, the gap to the bed, and the pair width for two nightstands.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "bed_size",
+          "type": "string",
+          "description": "Bed size the nightstand is paired with."
+        },
+        {
+          "name": "mattress_thickness_in",
+          "type": "number",
+          "description": "Mattress thickness, which sets the top height."
+        },
+        {
+          "name": "bed_base_height_in",
+          "type": "number",
+          "description": "Height of the bed base or frame."
+        },
+        {
+          "name": "mattress_top_in",
+          "type": "number",
+          "description": "Height of the mattress top above the floor."
+        },
+        {
+          "name": "nightstand_h_min_in",
+          "type": "number",
+          "description": "Lowest nightstand height that still works."
+        },
+        {
+          "name": "nightstand_h_max_in",
+          "type": "number",
+          "description": "Highest nightstand height that still works."
+        },
+        {
+          "name": "nightstand_w_in",
+          "type": "number",
+          "description": "Nightstand width."
+        },
+        {
+          "name": "nightstand_d_in",
+          "type": "number",
+          "description": "Nightstand depth."
+        },
+        {
+          "name": "gap_to_bed_in",
+          "type": "number",
+          "description": "Gap between nightstand and bed."
+        },
+        {
+          "name": "reach_zone_in",
+          "type": "number",
+          "description": "Distance a person can reach from lying down."
+        },
+        {
+          "name": "pair_width_in",
+          "type": "number",
+          "description": "Wall width two nightstands and the bed need."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "rug-size-room.csv",
+      "description": "Rug size per furniture and room pairing: the clearance rule being applied, the resulting minimum rug, and the nearest standard size that satisfies it.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "furniture",
+          "type": "string",
+          "description": "Furniture grouping the rug is sized for."
+        },
+        {
+          "name": "room",
+          "type": "string",
+          "description": "Room the pairing applies to."
+        },
+        {
+          "name": "rule",
+          "type": "string",
+          "description": "The clearance rule applied: front legs on, all legs on, or full furniture clearance."
+        },
+        {
+          "name": "furniture_width_in",
+          "type": "number",
+          "description": "Width of the furniture the art relates to."
+        },
+        {
+          "name": "furniture_depth_in",
+          "type": "number",
+          "description": "Depth of the furniture group."
+        },
+        {
+          "name": "side_clearance_in",
+          "type": "number",
+          "description": "Clearance left beside the dresser."
+        },
+        {
+          "name": "front_clearance_in",
+          "type": "number",
+          "description": "Rug extension in front of the furniture."
+        },
+        {
+          "name": "back_clearance_in",
+          "type": "number",
+          "description": "Clearance needed behind the shelf."
+        },
+        {
+          "name": "rug_min_width_in",
+          "type": "number",
+          "description": "Minimum rug width the rule produces."
+        },
+        {
+          "name": "rug_min_depth_in",
+          "type": "number",
+          "description": "Minimum rug depth the rule produces."
+        },
+        {
+          "name": "nearest_standard",
+          "type": "string",
+          "description": "Nearest standard retail rug size that satisfies the minimum."
+        },
+        {
+          "name": "standard_width_in",
+          "type": "number",
+          "description": "Width of that standard size."
+        },
+        {
+          "name": "standard_depth_in",
+          "type": "number",
+          "description": "Depth of that standard size."
+        },
+        {
+          "name": "orientation",
+          "type": "string",
+          "description": "How the standard size should be turned to fit the room."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "sideboard-depth.csv",
+      "description": "Sideboard length, depth and height with the service zone in front, the walkway behind it and the top surface area available for serving.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "sideboard_type",
+          "type": "string",
+          "description": "Sideboard type: dining, media, entry."
+        },
+        {
+          "name": "length_in",
+          "type": "number",
+          "description": "Mattress length in inches."
+        },
+        {
+          "name": "depth_in",
+          "type": "number",
+          "description": "Sofa depth in inches."
+        },
+        {
+          "name": "height_in",
+          "type": "number",
+          "description": "Desk height in inches."
+        },
+        {
+          "name": "service_zone_in",
+          "type": "number",
+          "description": "Zone kept clear in front for serving."
+        },
+        {
+          "name": "walkway_in",
+          "type": "number",
+          "description": "Walkway left around the table."
+        },
+        {
+          "name": "room_span_in",
+          "type": "number",
+          "description": "Wall span the sideboard and its clearances need."
+        },
+        {
+          "name": "top_area_sq_in",
+          "type": "number",
+          "description": "Usable top surface area in square inches."
+        },
+        {
+          "name": "use_case",
+          "type": "string",
+          "description": "The use the row assumes."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "sofa-seat-room.csv",
+      "description": "Seating capacity by sofa configuration: overall width and depth, end and back clearance, front walkway, and the room depth once a coffee table is added.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "config",
+          "type": "string",
+          "description": "Sofa configuration: loveseat, three-seat, sectional and so on."
+        },
+        {
+          "name": "seats",
+          "type": "integer",
+          "description": "Seats the configuration provides."
+        },
+        {
+          "name": "width_in",
+          "type": "number",
+          "description": "Desk width in inches."
+        },
+        {
+          "name": "depth_in",
+          "type": "number",
+          "description": "Sofa depth in inches."
+        },
+        {
+          "name": "width_cm",
+          "type": "number",
+          "description": "Overall width converted to centimetres."
+        },
+        {
+          "name": "depth_cm",
+          "type": "number",
+          "description": "Overall depth converted to centimetres."
+        },
+        {
+          "name": "end_clear_in",
+          "type": "number",
+          "description": "Clearance left at each end of the sofa."
+        },
+        {
+          "name": "back_clear_in",
+          "type": "number",
+          "description": "Gap needed behind the sofa, for example for a recliner."
+        },
+        {
+          "name": "front_walkway_in",
+          "type": "number",
+          "description": "Walkway between the sofa front and the next obstacle."
+        },
+        {
+          "name": "room_width_in",
+          "type": "number",
+          "description": "Room width the table needs."
+        },
+        {
+          "name": "room_depth_in",
+          "type": "number",
+          "description": "Room depth required by this arrangement."
+        },
+        {
+          "name": "coffee_gap_in",
+          "type": "number",
+          "description": "Gap between sofa front and coffee table."
+        },
+        {
+          "name": "coffee_table_depth_in",
+          "type": "number",
+          "description": "Depth of the coffee table in the pairing."
+        },
+        {
+          "name": "walkway_past_table_in",
+          "type": "number",
+          "description": "Walkway left past the coffee table."
+        },
+        {
+          "name": "room_depth_coffee_in",
+          "type": "number",
+          "description": "Room depth once the coffee table is included."
+        },
+        {
+          "name": "typical_room",
+          "type": "string",
+          "description": "Room size class the arrangement normally appears in."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "tv-viewing-distance.csv",
+      "description": "Screen size to viewing distance at 40, 30 and 20 degree viewing angles, plus the room depth once the sofa and the walkway behind it are counted.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "screen_size_in",
+          "type": "number",
+          "description": "Diagonal screen size in inches."
+        },
+        {
+          "name": "aspect",
+          "type": "string",
+          "description": "Screen aspect ratio assumed for the width and height conversion."
+        },
+        {
+          "name": "screen_w_in",
+          "type": "number",
+          "description": "Screen width implied by size and aspect."
+        },
+        {
+          "name": "screen_h_in",
+          "type": "number",
+          "description": "Screen height implied by size and aspect."
+        },
+        {
+          "name": "frame_w_in",
+          "type": "number",
+          "description": "Overall width including the bezel."
+        },
+        {
+          "name": "frame_h_in",
+          "type": "number",
+          "description": "Overall height including the bezel."
+        },
+        {
+          "name": "dist_immersive_40_in",
+          "type": "number",
+          "description": "Viewing distance at a 40 degree viewing angle (immersive)."
+        },
+        {
+          "name": "dist_recommended_30_in",
+          "type": "number",
+          "description": "Viewing distance at a 30 degree viewing angle (mixed use)."
+        },
+        {
+          "name": "dist_relaxed_20_in",
+          "type": "number",
+          "description": "Viewing distance at a 20 degree viewing angle (relaxed)."
+        },
+        {
+          "name": "sofa_depth_in",
+          "type": "number",
+          "description": "Sofa depth in the arrangement."
+        },
+        {
+          "name": "walkway_in",
+          "type": "number",
+          "description": "Walkway left around the table."
+        },
+        {
+          "name": "room_depth_in",
+          "type": "number",
+          "description": "Room depth required by this arrangement."
+        },
+        {
+          "name": "mount_center_in",
+          "type": "number",
+          "description": "Height of the screen centre above the floor."
+        },
+        {
+          "name": "use_case",
+          "type": "string",
+          "description": "The use the row assumes."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "wall-art-height.csv",
+      "description": "Hanging height by context: the rule that binds, the furniture top it relates to, the resulting centre height, and how far that drifts from museum centre.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "context",
+          "type": "string",
+          "description": "Where the art hangs: above sofa, above bed, gallery wall, hallway."
+        },
+        {
+          "name": "binding_rule",
+          "type": "string",
+          "description": "The rule that decides the height in this context."
+        },
+        {
+          "name": "furniture_width_in",
+          "type": "number",
+          "description": "Width of the furniture the art relates to."
+        },
+        {
+          "name": "furniture_top_in",
+          "type": "number",
+          "description": "Height of that furniture top above the floor."
+        },
+        {
+          "name": "art_height_in",
+          "type": "number",
+          "description": "Height of the piece being hung."
+        },
+        {
+          "name": "gap_in",
+          "type": "number",
+          "description": "Gap between furniture top and the bottom of the art."
+        },
+        {
+          "name": "center_height_in",
+          "type": "number",
+          "description": "Resulting centre height of the art above the floor."
+        },
+        {
+          "name": "drift_from_museum_in",
+          "type": "number",
+          "description": "How far that centre sits from museum standard centre height."
+        },
+        {
+          "name": "art_w_min_in",
+          "type": "number",
+          "description": "Narrowest art width that still looks right at this scale."
+        },
+        {
+          "name": "art_w_max_in",
+          "type": "number",
+          "description": "Widest art width that still looks right at this scale."
+        },
+        {
+          "name": "museum_center_in",
+          "type": "number",
+          "description": "Museum standard centre height used as the reference."
+        },
+        {
+          "name": "piece_class",
+          "type": "string",
+          "description": "Size class of the piece being hung."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    },
+    {
+      "name": "wardrobe-closet-depth.csv",
+      "description": "Closet interior depth by door type: what the door and its swing take, the usable interior, rod and shelf depth, and the aisle needed in front.",
+      "columns": [
+        {
+          "name": "id",
+          "type": "string",
+          "description": "Stable row id, unique inside this table and unchanged between versions (for example F07, Q03)."
+        },
+        {
+          "name": "config",
+          "type": "string",
+          "description": "Sofa configuration: loveseat, three-seat, sectional and so on."
+        },
+        {
+          "name": "closet_type",
+          "type": "string",
+          "description": "Closet type: reach-in, walk-in, wardrobe."
+        },
+        {
+          "name": "door_type",
+          "type": "string",
+          "description": "Door type: hinged, sliding, bifold, open."
+        },
+        {
+          "name": "opening_in",
+          "type": "number",
+          "description": "Door opening width."
+        },
+        {
+          "name": "interior_depth_in",
+          "type": "number",
+          "description": "Shelf depth from front edge to back panel."
+        },
+        {
+          "name": "door_zone_in",
+          "type": "number",
+          "description": "Depth the door and its hardware take out of the closet interior."
+        },
+        {
+          "name": "swing_in",
+          "type": "number",
+          "description": "Depth a hinged door adds to the footprint when open."
+        },
+        {
+          "name": "footprint_in",
+          "type": "number",
+          "description": "Total floor depth the closet occupies with its door."
+        },
+        {
+          "name": "aisle_in",
+          "type": "number",
+          "description": "Aisle needed in front of the shelf."
+        },
+        {
+          "name": "aisle_effective_in",
+          "type": "number",
+          "description": "Aisle width left usable after the door is open."
+        },
+        {
+          "name": "opposite_depth_in",
+          "type": "number",
+          "description": "Depth of whatever faces the closet across the aisle."
+        },
+        {
+          "name": "room_depth_in",
+          "type": "number",
+          "description": "Room depth required by this arrangement."
+        },
+        {
+          "name": "rod_height_in",
+          "type": "number",
+          "description": "Height of the hanging rod above the floor."
+        },
+        {
+          "name": "shelf_depth_in",
+          "type": "number",
+          "description": "Depth of the shelf above the rod."
+        },
+        {
+          "name": "typical_use",
+          "type": "string",
+          "description": "The storage use the configuration is normally bought for."
+        },
+        {
+          "name": "source_type",
+          "type": "string",
+          "description": "What the figure rests on: published_standard, industry_standard, published_guidance, code, or reewii_standard. reewii_standard marks our own constant, never a code requirement."
+        },
+        {
+          "name": "source_ref",
+          "type": "string",
+          "description": "Short citation for the figure: the standard with its clause, or the manufacturer spec sheet."
+        },
+        {
+          "name": "source_url",
+          "type": "string",
+          "description": "Link to the source behind source_ref."
+        },
+        {
+          "name": "last_verified",
+          "type": "string",
+          "description": "Date the source was last checked against this row."
+        }
+      ]
+    }
+  ]
 }
