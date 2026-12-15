@@ -1,0 +1,110 @@
+---
+license: cc-by-4.0
+language:
+  - en
+pretty_name: ReeWii Open Data - furniture sizing and clearance
+version: 2.0.0
+size_categories:
+  - n<1K
+task_categories:
+  - table-question-answering
+tags:
+  - furniture
+  - interior-design
+  - space-planning
+  - dimensions
+  - clearance
+  - tabular
+  - csv
+configs:
+  - config_name: furniture-clearances
+    data_files: data/furniture-clearances.csv
+  - config_name: mattress-sizes
+    data_files: data/mattress-sizes.csv
+  - config_name: sofa-seat-room
+    data_files: data/sofa-seat-room.csv
+  - config_name: dining-table-room
+    data_files: data/dining-table-room.csv
+  - config_name: wardrobe-closet-depth
+    data_files: data/wardrobe-closet-depth.csv
+  - config_name: rug-size-room
+    data_files: data/rug-size-room.csv
+  - config_name: coffee-table-room
+    data_files: data/coffee-table-room.csv
+  - config_name: tv-viewing-distance
+    data_files: data/tv-viewing-distance.csv
+  - config_name: kitchen-island-aisle
+    data_files: data/kitchen-island-aisle.csv
+  - config_name: desk-chair-clearance
+    data_files: data/desk-chair-clearance.csv
+  - config_name: bookshelf-depth
+    data_files: data/bookshelf-depth.csv
+  - config_name: curtain-rod-length
+    data_files: data/curtain-rod-length.csv
+  - config_name: dresser-clearance
+    data_files: data/dresser-clearance.csv
+  - config_name: nightstand-height
+    data_files: data/nightstand-height.csv
+  - config_name: sideboard-depth
+    data_files: data/sideboard-depth.csv
+  - config_name: wall-art-height
+    data_files: data/wall-art-height.csv
+---
+
+# ReeWii Open Data — 16 US furniture sizing and clearance datasets
+
+170 rows across 16 tables, for the two questions a room plan has to answer: how big is the piece, and how much floor does it cost once somebody uses it.
+
+Each row carries a stable id (`F07`, `K03`, `A08`), the inputs it was computed from, the result, and a named clearance standard. Inputs and results sit in separate columns, so the arithmetic can be re-run instead of copied.
+
+## Tables
+
+| # | Dataset | Rows | File |
+| --- | --- | --- | --- |
+| 1 | Furniture Clearance & Dimension | 23 | `data/furniture-clearances.csv` |
+| 2 | Mattress Size & Room Fit | 9 | `data/mattress-sizes.csv` |
+| 3 | Sofa Seat & Room Fit | 10 | `data/sofa-seat-room.csv` |
+| 4 | Dining Table Seat & Room Fit | 12 | `data/dining-table-room.csv` |
+| 5 | Wardrobe & Closet Depth | 12 | `data/wardrobe-closet-depth.csv` |
+| 6 | Rug Size & Room Fit | 14 | `data/rug-size-room.csv` |
+| 7 | Coffee Table Size & Room Fit | 10 | `data/coffee-table-room.csv` |
+| 8 | TV Size & Viewing Distance | 8 | `data/tv-viewing-distance.csv` |
+| 9 | Kitchen Island Aisle | 10 | `data/kitchen-island-aisle.csv` |
+| 10 | Desk & Chair Clearance | 8 | `data/desk-chair-clearance.csv` |
+| 11 | Bookshelf Depth | 10 | `data/bookshelf-depth.csv` |
+| 12 | Curtain Rod & Panel | 9 | `data/curtain-rod-length.csv` |
+| 13 | Dresser Clearance | 8 | `data/dresser-clearance.csv` |
+| 14 | Nightstand Height | 9 | `data/nightstand-height.csv` |
+| 15 | Sideboard Depth | 8 | `data/sideboard-depth.csv` |
+| 16 | Wall Art Hanging Height | 10 | `data/wall-art-height.csv` |
+
+## How rows are sourced
+
+Every row is tagged, and the tag is part of the data rather than a footnote:
+
+- `published_standard`, `industry_standard`, `published_guidance` — figures from published planning guidance such as NKBA kitchen aisles, ergonomic desk depth, or gallery hanging height.
+- `code` — US accessibility code (ADA 2010 Standards 403.5.1, 304.3, 305.3) or a US federal regulation (Fair Housing Act 24 CFR 100.205).
+- `reewii_standard` — constants we added and label as ours, such as six inches of hand clearance in front of an open drawer.
+
+`SOURCES.md` lists the link behind each file; `datasets.json` carries the per-file metadata and row count.
+
+## Usage
+
+```python
+import pandas as pd
+
+df = pd.read_csv("hf://datasets/REEWII/reewii-open-data/data/kitchen-island-aisle.csv")
+df[["id", "scenario", "room_span_in", "source_type"]].head()
+```
+
+Typical questions these tables answer directly:
+
+- "How much wall does a 60-inch dresser need?" — `dresser-clearance`, row `S03`.
+- "What aisle do I need around a kitchen island that seats three?" — `kitchen-island-aisle`, row `Q07`.
+- "How wide should curtain panels be for a 60-inch window?" — `curtain-rod-length`, row `R04`.
+
+## Licence and citation
+
+Data files are CC BY 4.0. Attribute "ReeWii Open Data, reewii.com". Cite the version you used: ids are stable, links and verification dates move. `CITATION.cff` in the source repository is authoritative.
+
+Source repository: <https://github.com/REEWII-hub/reewii-open-data> · Landing page with field dictionaries: <https://reewii.com/pages/open-data>

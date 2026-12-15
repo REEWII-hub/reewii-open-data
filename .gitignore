@@ -1,0 +1,4 @@
+.venv-*/
+dist/*.zip
+dist/zenodo-stage/
+__pycache__/
