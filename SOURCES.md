@@ -275,6 +275,52 @@ from the seat height.
 
 ---
 
+# Dataset 8 — TV size and viewing distance (`data/tv-viewing-distance.csv`)
+
+## `published_standard` — 16:9 geometry and the viewing angles (T01–T08)
+
+**Source:** screen geometry plus the two published viewing-angle conventions, quoted once in
+`source_url` for every row because the same rule produces all eight:
+
+| Rule | Angle | Meaning |
+| --- | --- | --- |
+| SMPTE EG-18 | 30 deg horizontal field of view | mixed viewing; the tier the room chain uses |
+| THX | 40 deg horizontal field of view | immersive, cinema-style |
+| same formula, 20 deg | 20 deg | relaxed tier for long rooms and second rows |
+
+**Status:** published rules, not code. Screen width and height come from the 16:9 diagonal; all three
+distances come from the width, so any row can be recomputed with a calculator from its own columns.
+
+## `reewii_standard` — the room chain and the mount height
+
+**Source:** ReeWii editorial standard v1.0. Three constants, all labelled as ours and all stored as
+columns rather than baked into the distances:
+
+| Constant | Value | Basis |
+| --- | --- | --- |
+| `sofa_depth_in` | 38 in | standard three-seat sofa depth, the seating the screen is aimed at |
+| `walkway_in` | 24 in | floor behind the sofa for passing; 18 in is the published minimum |
+| `mount_center_in` | 42 in | screen centre at seated eye level |
+
+No row is tagged `reewii_standard`, because the headline number on every row — the viewing
+distance — is a published rule. The editorial figures live in their own columns, so a different sofa
+depth does not invalidate the row.
+
+## Arithmetic that is not stored as an opinion
+
+```
+screen_w_in   = screen_size_in * 16 / sqrt(337)
+screen_h_in   = screen_size_in *  9 / sqrt(337)
+frame_w_in    = screen_w_in + 0.8
+dist_X_in     = screen_w_in / (2 * tan(X / 2))     X = 40, 30, 20
+room_depth_in = dist_recommended_30_in + sofa_depth_in + walkway_in
+```
+
+The page build refuses to publish if a row's aspect ratio drifts from 16:9, if the distance tiers
+fall out of order, or if `room_depth_in` stops equalling the sum.
+
+---
+
 # Change log
 
 | Version | Date | Change |
@@ -286,3 +332,4 @@ from the seat height.
 | 1.0.0 | 2026-12-15 | Wardrobe and closet depth: first release, 12 rows (11 industry_standard, 1 reewii_standard for the drawer run, plus footprint and aisle columns) |
 | 1.0.0 | 2026-12-15 | Rug size by room: first release, 14 rows across four clearance rules (4 living, 4 dining, 4 bedroom, 2 hallway), with minimum rectangle and chosen standard size derived per row |
 | 1.0.0 | 2026-12-15 | Coffee table size by seating: first release, 10 rows (6 furniture_guidance, 4 reewii_standard for deep seating), with length range, height band and floor cost derived per row |
+| 1.0.0 | 2026-12-15 | TV size and viewing distance: first release, 8 rows (8 published_standard), with frame width, three viewing-angle distances, room depth and mount height derived per row |

@@ -18,8 +18,9 @@ brand guideline. The dataset catalogue page is <https://reewii.com/pages/open-da
 | Wardrobe & closet depth | 12 | <https://reewii.com/pages/closet-depth-sizes> | `data/wardrobe-closet-depth.csv` / `.json` |
 | Rug size & room fit | 14 | <https://reewii.com/pages/rug-sizes> | `data/rug-size-room.csv` / `.json` |
 | Coffee table size & room fit | 10 | <https://reewii.com/pages/coffee-table-sizes> | `data/coffee-table-room.csv` / `.json` |
+| TV size & viewing distance | 8 | <https://reewii.com/pages/tv-size-viewing-distance> | `data/tv-viewing-distance.csv` / `.json` |
 
-All seven are v1.0.0, last verified 2026-12-15 — 90 rows in total. `datasets.json` is the
+All eight are v1.0.0, last verified 2026-12-15 — 98 rows in total. `datasets.json` is the
 machine-readable index of the repo, and it is what the build and validation scripts read — there is
 no second list to maintain.
 
@@ -222,6 +223,31 @@ room_depth_in      = sofa_depth_in + gap_in + table_depth_in + walkway_in
 sofa, because 18 in of walking gap and 24 in of walkway sit on either side of it. A 120 × 96 in
 sectional pushes a row to 168 in. Depth is 24 in up to 40 in of sofa depth and 30 in beyond, which is
 the one editorial tier in the set.
+
+---
+
+## 8. TV size & viewing distance (v1.0.0, 8 rows)
+
+How far the seat should be from a screen of each size, at three published viewing angles, and how
+deep the room has to be to hold the recommended one.
+
+| `source_type` | Meaning | Count |
+| --- | --- | --- |
+| `published_standard` | 16:9 geometry, 30 deg SMPTE EG-18 mixed-use angle, 40 deg THX immersive angle | 8 |
+| `reewii_standard` | Room chain (sofa depth + walkway) and the 42 in mount height — our figures, held in their own columns | — |
+
+```
+screen_w_in     = screen_size_in * 16 / sqrt(337)
+screen_h_in     = screen_size_in *  9 / sqrt(337)
+frame_w_in      = screen_w_in + 0.8            (0.4 in bezel per side)
+dist_X_in       = screen_w_in / (2 * tan(X / 2))   X = 40, 30, 20 degrees
+room_depth_in   = dist_recommended_30_in + sofa_depth_in + walkway_in
+```
+
+A 65 in screen is 106 in from the seat at 30 degrees, 78 in at 40, and 161 in at 20 — the same
+television, three published answers, a spread of 83 in. Because the room also holds a 38 in sofa and
+a 24 in walkway, that set costs 168 in of room depth. The 30 degree tier is the default because it is
+the one most US living rooms can actually hold.
 
 ---
 
