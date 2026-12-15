@@ -196,6 +196,51 @@
         "industry_standard": "US closet and door sizing, quoted from published builder and closet-industry guides. Door projection varies by hardware, so each row carries the common projection for that door type.",
         "reewii_standard": "ReeWii editorial standard. On this dataset it covers the drawer-run depth opposite a hang wall, which no published table states for residential closets."
       }
+    },
+    {
+      "key": "rug-size-room",
+      "version": "1.0.0",
+      "name": "ReeWii Rug Size & Room Fit Dataset",
+      "homepage": "https://reewii.com/pages/rug-sizes",
+      "numeric": [
+        "furniture_width_in",
+        "furniture_depth_in",
+        "side_clearance_in",
+        "front_clearance_in",
+        "back_clearance_in",
+        "rug_min_width_in",
+        "rug_min_depth_in",
+        "standard_width_in",
+        "standard_depth_in"
+      ],
+      "required": [
+        "id",
+        "furniture",
+        "room",
+        "rule",
+        "furniture_width_in",
+        "furniture_depth_in",
+        "rug_min_width_in",
+        "rug_min_depth_in",
+        "nearest_standard",
+        "orientation",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "living_room_guidance",
+        "dining_room_guidance",
+        "bedroom_guidance",
+        "hallway_guidance"
+      ],
+      "source_types": {
+        "living_room_guidance": "Living-room rug sizing rules of thumb as published by shelter magazines: rug runs about 8 in past each sofa end and at least 18 in in front of the seat.",
+        "dining_room_guidance": "Dining-room rug sizing rules of thumb as published by shelter magazines: 24 in of rug beyond every table edge so a pulled-out chair stays on the rug.",
+        "bedroom_guidance": "Bedroom rug sizing rules of thumb as published by home-care and shelter guides: 18 in on each side of the bed and 24 in past the foot.",
+        "hallway_guidance": "Runner sizing rules of thumb as published by home guides: 6 in of bare floor on each side of a runner.",
+        "reewii_standard": "ReeWii editorial standard. On this dataset it covers the minimum rug rectangle per scenario, the smallest standard size that fits it in either orientation, and the orientation label, none of which any published table states together."
+      }
     }
   ]
 }

@@ -16,8 +16,9 @@ brand guideline. The dataset catalogue page is <https://reewii.com/pages/open-da
 | Sofa seats & room fit | 10 | <https://reewii.com/pages/sofa-sizes> | `data/sofa-seat-room.csv` / `.json` |
 | Dining table seats & room fit | 12 | <https://reewii.com/pages/dining-table-sizes> | `data/dining-table-room.csv` / `.json` |
 | Wardrobe & closet depth | 12 | <https://reewii.com/pages/closet-depth-sizes> | `data/wardrobe-closet-depth.csv` / `.json` |
+| Rug size & room fit | 14 | <https://reewii.com/pages/rug-sizes> | `data/rug-size-room.csv` / `.json` |
 
-All four are v1.0.0, last verified 2026-12-15 — 54 rows in total. `datasets.json` is the
+All six are v1.0.0, last verified 2026-12-15 — 80 rows in total. `datasets.json` is the
 machine-readable index of the repo, and it is what the build and validation scripts read — there is
 no second list to maintain.
 
@@ -168,6 +169,37 @@ A 24 in hanging box is a 26 in footprint with sliding doors, 37 in behind a four
 
 ---
 
+## 6. Rug size & room fit (v1.0.0, 14 rows)
+
+What size rug each layout actually needs. The minimum rug rectangle is derived per row from the
+furniture and the clearance its use requires; the standard size is then the smallest nominal size
+that covers that rectangle, in either orientation.
+
+| `source_type` | Meaning | Count |
+| --- | --- | --- |
+| `living_room_guidance` | 8 in past each sofa end, 18 in in front of the seat | 4 |
+| `dining_room_guidance` | 24 in beyond every table edge (the chair pull-out) | 4 |
+| `bedroom_guidance` | 18 in each side of the bed, 24 in past the foot | 4 |
+| `hallway_guidance` | 6 in of bare floor on each side of a runner | 2 |
+
+```
+rug_min_width_in = runner_gap ? hallway_width − 2 × side : furniture_width + 2 × side
+rug_min_depth_in = runner_gap ? run_length            : furniture_depth + front + back
+```
+
+The four rules pull in opposite directions, which is the useful part: in a living room, dining room
+or bedroom the furniture is fixed and the rug grows to cover the clearance; in a hallway the room is
+fixed and the runner shrinks to leave it. A three-seat sofa needs 100 × 56 in and gets there with a
+6 × 9 turned long-side-along; a queen bed needs 96 × 104 in and takes an 8 × 10 as laid; a table for
+eight needs 144 × 88 in and takes a 9 × 12 turned; a 36 in hallway takes a 24 in runner and nothing
+wider.
+
+`orientation` is the column that keeps this honest: a standard size that only works turned is never
+reported as a straight fit, and `nearest_standard` is the smallest size by area that covers the
+rectangle — not the next one up.
+
+---
+
 ## How it is built
 
 The CSV files are the only data edited by hand. The JSON mirrors are generated:
@@ -193,11 +225,17 @@ https://github.com/REEWII-hub/reewii-open-data/data/sofa-seat-room.csv
 
 ReeWii. (2026). ReeWii Dining Table Seat & Room Fit Dataset (v1.0.0) [Data set].
 https://github.com/REEWII-hub/reewii-open-data/data/dining-table-room.csv
+
+ReeWii. (2026). ReeWii Wardrobe & Closet Depth Dataset (v1.0.0) [Data set].
+https://github.com/REEWII-hub/reewii-open-data/data/wardrobe-closet-depth.csv
+
+ReeWii. (2026). ReeWii Rug Size & Room Fit Dataset (v1.0.0) [Data set].
+https://github.com/REEWII-hub/reewii-open-data/data/rug-size-room.csv
 ```
 
 `CITATION.cff` is included, so GitHub's "Cite this repository" button produces a citation
-automatically. When you quote a single number, name the row id (`C01`, `M05`, `S03`, `D09`) and its
-`source_type` — that is enough for a reader to reproduce the claim.
+automatically. When you quote a single number, name the row id (`C01`, `M05`, `S03`, `D09`, `B03`)
+and its `source_type` — that is enough for a reader to reproduce the claim.
 
 ## Scope and limits
 

@@ -194,6 +194,51 @@ if any row's stored `footprint_in`, `room_depth_in` or `aisle_effective_in` disa
 
 ---
 
+# Dataset 6 — rug size by room (`data/rug-size-room.csv`)
+
+## Four clearance rules, four published sources
+
+**Living room (`living_room_guidance`, rows L01–L04) —** about 8 in of rug past each sofa end and at
+least 18 in in front of the seat, so the front legs stand on the rug and the back legs stay on the
+floor. Quoted from shelter-magazine sizing guides, cited row by row in `source_url`.
+
+**Dining room (`dining_room_guidance`, rows D01–D04) —** 24 in of rug beyond every table edge, the
+distance a chair travels when it is pulled out and someone stands up. The most repeated figure in
+dining-room guidance, and the largest of the four clearances.
+
+**Bedroom (`bedroom_guidance`, rows B01–B04) —** 18 in of rug beside the bed and 24 in past the
+foot, so the first step out of bed lands on rug.
+
+**Hallway (`hallway_guidance`, rows H01–H02) —** 6 in of bare floor on each side of a runner, so the
+runner reads as a path rather than as fitted carpet.
+
+**Status:** all four are published rules of thumb, not code. Each is stored as a single figure rather
+than a range, because a single figure can be checked against a tape measure.
+
+## What is editorial on this dataset
+
+| Constant | Value | Basis |
+| --- | --- | --- |
+| `rug_min_*` | derived | The minimum rectangle is arithmetic on the row, not a stored opinion |
+| `nearest_standard` | by area | Smallest of ten common nominal sizes that covers the rectangle in either orientation |
+| `orientation` | `as_laid` / `rotated` / `lengthwise` | Editorial: a standard size that only works turned is labelled as such, never as a straight fit |
+
+The ten nominal sizes are 2 × 3, 2 × 6, 2 × 8, 2.5 × 8 runner, 3 × 5, 4 × 6, 5 × 8, 6 × 9, 8 × 10,
+9 × 12, 10 × 14 and 12 × 15 — the range sold in US retail. Actual pieces run a little under nominal.
+
+## Arithmetic that is not stored as an opinion
+
+```
+rug_min_width_in = runner_gap ? hallway_width − 2 × side : furniture_width + 2 × side
+rug_min_depth_in = runner_gap ? run_length            : furniture_depth + front + back
+```
+
+`node scripts/build.mjs` writes the JSON; the page build in the site repository refuses to publish if
+a stored `rug_min_width_in` or `rug_min_depth_in` disagrees with these sums, or if the chosen standard
+size does not actually cover the minimum in its stated orientation.
+
+---
+
 # Change log
 
 | Version | Date | Change |
@@ -203,3 +248,4 @@ if any row's stored `footprint_in`, `room_depth_in` or `aisle_effective_in` disa
 | 1.0.0 | 2026-12-15 | Sofa seats and room fit: first release, 10 rows (9 industry_standard, 1 reewii_standard for the sectional, plus wall/floor columns) |
 | 1.0.0 | 2026-12-15 | Dining table seats and room fit: first release, 12 rows (12 industry_standard, plus pull-out and walkway columns) |
 | 1.0.0 | 2026-12-15 | Wardrobe and closet depth: first release, 12 rows (11 industry_standard, 1 reewii_standard for the drawer run, plus footprint and aisle columns) |
+| 1.0.0 | 2026-12-15 | Rug size by room: first release, 14 rows across four clearance rules (4 living, 4 dining, 4 bedroom, 2 hallway), with minimum rectangle and chosen standard size derived per row |
