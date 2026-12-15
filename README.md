@@ -17,8 +17,9 @@ brand guideline. The dataset catalogue page is <https://reewii.com/pages/open-da
 | Dining table seats & room fit | 12 | <https://reewii.com/pages/dining-table-sizes> | `data/dining-table-room.csv` / `.json` |
 | Wardrobe & closet depth | 12 | <https://reewii.com/pages/closet-depth-sizes> | `data/wardrobe-closet-depth.csv` / `.json` |
 | Rug size & room fit | 14 | <https://reewii.com/pages/rug-sizes> | `data/rug-size-room.csv` / `.json` |
+| Coffee table size & room fit | 10 | <https://reewii.com/pages/coffee-table-sizes> | `data/coffee-table-room.csv` / `.json` |
 
-All six are v1.0.0, last verified 2026-12-15 — 80 rows in total. `datasets.json` is the
+All seven are v1.0.0, last verified 2026-12-15 — 90 rows in total. `datasets.json` is the
 machine-readable index of the repo, and it is what the build and validation scripts read — there is
 no second list to maintain.
 
@@ -200,6 +201,30 @@ rectangle — not the next one up.
 
 ---
 
+## 7. Coffee table size & room fit (v1.0.0, 10 rows)
+
+How long and how deep a coffee table should be for a given sofa, and — the number nobody publishes —
+how much floor it actually takes.
+
+| `source_type` | Meaning | Count |
+| --- | --- | --- |
+| `furniture_guidance` | Length half to two-thirds of the seating width, top within 4 in of the seat, 18 in gap | 6 |
+| `reewii_standard` | 30 in depth tier for seating deeper than 40 in; 24 in walkway | 4 |
+
+```
+table_length_min_in = sofa_width_in / 2
+table_length_max_in = sofa_width_in * 2 / 3
+table_height_in    = seat_height_in − 2          (inside the published 4 in band)
+room_depth_in      = sofa_depth_in + gap_in + table_depth_in + walkway_in
+```
+
+`room_depth_in` is the whole point: a 24 in table costs 104 in of floor in front of a three-seat
+sofa, because 18 in of walking gap and 24 in of walkway sit on either side of it. A 120 × 96 in
+sectional pushes a row to 168 in. Depth is 24 in up to 40 in of sofa depth and 30 in beyond, which is
+the one editorial tier in the set.
+
+---
+
 ## How it is built
 
 The CSV files are the only data edited by hand. The JSON mirrors are generated:
@@ -231,6 +256,9 @@ https://github.com/REEWII-hub/reewii-open-data/data/wardrobe-closet-depth.csv
 
 ReeWii. (2026). ReeWii Rug Size & Room Fit Dataset (v1.0.0) [Data set].
 https://github.com/REEWII-hub/reewii-open-data/data/rug-size-room.csv
+
+ReeWii. (2026). ReeWii Coffee Table Size & Room Fit Dataset (v1.0.0) [Data set].
+https://github.com/REEWII-hub/reewii-open-data/data/coffee-table-room.csv
 ```
 
 `CITATION.cff` is included, so GitHub's "Cite this repository" button produces a citation

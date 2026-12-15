@@ -239,6 +239,42 @@ size does not actually cover the minimum in its stated orientation.
 
 ---
 
+# Dataset 7 — coffee table size by seating (`data/coffee-table-room.csv`)
+
+## `furniture_guidance` — published coffee-table sizing (rows C01–C04, C09, C10)
+
+**Source:** shelter and furniture-retail sizing guides, quoted row by row in `source_url`. The rules
+are consistent across them: a table about half to two-thirds of the seating width, a top within 4 in
+of the seat height, roughly 18 in of walking gap in front of the seat, and a 24 in standard depth.
+
+**Status:** published rules of thumb, not code. Stored as single figures where the guides disagree
+only in wording (the length is stored as a derived range instead, because that is what the rule
+produces).
+
+## `reewii_standard` — the deep-seat tier and the walkway (rows C05–C08)
+
+**Source:** ReeWii editorial standard v1.0. Two constants, both labelled as ours:
+
+| Constant | Value | Basis |
+| --- | --- | --- |
+| `table_depth_in` | 30 in above 40 in of sofa depth | Below that, 24 in; a 24 in table stops reading as a table in front of deep seating |
+| `walkway_in` | 24 in in front of the table | 18 in is the published minimum; 24 in is what lets one person pass without the room reading as blocked |
+
+## Arithmetic that is not stored as an opinion
+
+```
+table_length_min_in = sofa_width_in / 2
+table_length_max_in = sofa_width_in * 2 / 3
+table_height_in    = seat_height_in − 2
+room_depth_in      = sofa_depth_in + gap_in + table_depth_in + walkway_in
+```
+
+`room_depth_in` is the floor the table costs, not the table depth. The page build refuses to publish
+if any of these four disagree with the stored columns, or if the table height drifts more than 4 in
+from the seat height.
+
+---
+
 # Change log
 
 | Version | Date | Change |
@@ -249,3 +285,4 @@ size does not actually cover the minimum in its stated orientation.
 | 1.0.0 | 2026-12-15 | Dining table seats and room fit: first release, 12 rows (12 industry_standard, plus pull-out and walkway columns) |
 | 1.0.0 | 2026-12-15 | Wardrobe and closet depth: first release, 12 rows (11 industry_standard, 1 reewii_standard for the drawer run, plus footprint and aisle columns) |
 | 1.0.0 | 2026-12-15 | Rug size by room: first release, 14 rows across four clearance rules (4 living, 4 dining, 4 bedroom, 2 hallway), with minimum rectangle and chosen standard size derived per row |
+| 1.0.0 | 2026-12-15 | Coffee table size by seating: first release, 10 rows (6 furniture_guidance, 4 reewii_standard for deep seating), with length range, height band and floor cost derived per row |

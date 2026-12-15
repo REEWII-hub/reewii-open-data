@@ -241,6 +241,49 @@
         "hallway_guidance": "Runner sizing rules of thumb as published by home guides: 6 in of bare floor on each side of a runner.",
         "reewii_standard": "ReeWii editorial standard. On this dataset it covers the minimum rug rectangle per scenario, the smallest standard size that fits it in either orientation, and the orientation label, none of which any published table states together."
       }
+    },
+    {
+      "key": "coffee-table-room",
+      "version": "1.0.0",
+      "name": "ReeWii Coffee Table Size & Room Fit Dataset",
+      "homepage": "https://reewii.com/pages/coffee-table-sizes",
+      "numeric": [
+        "seats",
+        "sofa_width_in",
+        "sofa_depth_in",
+        "seat_height_in",
+        "table_length_min_in",
+        "table_length_max_in",
+        "table_depth_in",
+        "table_height_in",
+        "gap_in",
+        "walkway_in",
+        "room_depth_in"
+      ],
+      "required": [
+        "id",
+        "layout",
+        "seats",
+        "sofa_width_in",
+        "sofa_depth_in",
+        "table_length_min_in",
+        "table_length_max_in",
+        "table_depth_in",
+        "table_height_in",
+        "gap_in",
+        "room_depth_in",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "furniture_guidance",
+        "reewii_standard"
+      ],
+      "source_types": {
+        "furniture_guidance": "Published coffee-table sizing rules: length about half to two-thirds of the sofa length, top within 4 in of the seat height, 18 in of walking gap between sofa and table.",
+        "reewii_standard": "ReeWii editorial standard. On this dataset it is the depth tier: sofas deeper than 40 in take a 30 in table instead of 24 in, and the 24 in walkway in front of the table is our planning figure rather than a published one."
+      }
     }
   ]
 }
