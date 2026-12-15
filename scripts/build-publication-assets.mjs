@@ -114,6 +114,8 @@ ${list.filter((d) => d.key !== 'furniture-clearances').map((d) => `  - config_na
 
 # ReeWii Open Data — ${list.length} US furniture sizing and clearance datasets
 
+![ReeWii Open Data](assets/reewii-cover-1128x568.jpg)
+
 ${TOTAL_ROWS} rows across ${list.length} tables, for the two questions a room plan has to answer: how big is the piece, and how much floor does it cost once somebody uses it.
 
 Each row carries a stable id (\`F07\`, \`K03\`, \`A08\`), the inputs it was computed from, the result, and a named clearance standard. Inputs and results sit in separate columns, so the arithmetic can be re-run instead of copied.
@@ -166,6 +168,12 @@ for (const d of list) {
   fs.copyFileSync(path.join(ROOT, 'data', `${d.key}.csv`), path.join(DIST, 'huggingface', 'data', `${d.key}.csv`));
 }
 fs.copyFileSync(path.join(ROOT, 'CITATION.cff'), path.join(DIST, 'huggingface', 'CITATION.cff'));
+// Brand assets the dataset card references; kept small so the card stays a quick page.
+const HF_ASSETS = path.join(DIST, 'huggingface', 'assets');
+fs.mkdirSync(HF_ASSETS, { recursive: true });
+for (const f of ['reewii-cover-1128x568.jpg', 'reewii-mark-512.png']) {
+  fs.copyFileSync(path.join(ROOT, 'assets', f), path.join(HF_ASSETS, f));
+}
 
 // ---------------------------------------------------------------- Kaggle
 const kaggle = {
