@@ -69,4 +69,17 @@ CI runs both on every push. A JSON file edited by hand fails the parity check on
 
 ## Related
 
+- Live reference page (human-readable table, column dictionary, citation block): <https://reewii.com/pages/furniture-clearance-dimensions>
 - Playbook for how this dataset is turned into citable pages: [`reewii-seo/docs/GEO-GITHUB-PLAYBOOK.md`](https://github.com/REEWII-hub/reewii-seo/blob/main/docs/GEO-GITHUB-PLAYBOOK.md)
+
+## Machine readability
+
+The live page carries a `schema.org/Dataset` block (JSON-LD) describing this dataset: license,
+`distribution` for both the CSV and the JSON files, `variableMeasured` for each measured column,
+`dateModified`, and a `citation` string. If you are building a retrieval pipeline, that block is the
+intended entry point — it points back to the raw files in this repository.
+
+Page structure is generated from `data/furniture-clearances.csv` on every build, so the table on the
+page and the file in this repo cannot drift apart silently. A daily check fetches the live page and
+fails if the `Dataset` block stops parsing or loses a required field.
+
