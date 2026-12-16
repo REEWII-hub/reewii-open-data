@@ -1,4 +1,4 @@
-Twenty datasets, 220 rows. This release adds four datasets covering the questions that come before and around a purchase: whether the piece gets through the door, what seat height the counter wants, how much room the bed really needs, and what a swinging bathroom door takes back. The previous sixteen sit unchanged underneath.
+Twenty-four datasets, 275 rows. This release completes the series at 24: the sixteen layout datasets, four opening-and-placement datasets, and four room-planning datasets covering the questions a shopper asks before and after choosing a size. Every earlier dataset keeps its row ids, version and verification date.
 
 | # | Dataset | Page | Rows |
 | --- | --- | --- | --- |
@@ -6,22 +6,26 @@ Twenty datasets, 220 rows. This release adds four datasets covering the question
 | 18 | Bar stool & counter height | https://reewii.com/pages/bar-stool-height | 13 |
 | 19 | Bedroom circulation | https://reewii.com/pages/bedroom-circulation | 15 |
 | 20 | Bathroom vanity clearance | https://reewii.com/pages/bathroom-vanity-clearance | 10 |
+| 21 | Crib placement & clearance | https://reewii.com/pages/crib-clearance | 13 |
+| 22 | Dining chair pull-out | https://reewii.com/pages/dining-chair-pullout | 14 |
+| 23 | Closet aisle width | https://reewii.com/pages/closet-aisle | 15 |
+| 24 | Laundry appliance clearance | https://reewii.com/pages/laundry-clearance | 13 |
 
 ## What is new in the data
 
-Two of the four carry a dimension the usual clearance table leaves out. Doorway clearance has a height column: an 84 in wardrobe clears a 32 in door on width at 24 in of depth and then fails against the 80 in door height, and a width-only table would have called that move a success (row D08). Vanity clearance subtracts the door swing from the front space, because a 30 in door swing turns a 75 in front space into 45 in, which is short of the 48 in clear floor requirement (rows V01-V03).
+Each of the eight new datasets carries at least one number the usual clearance table omits, and most of them carry the failure case rather than only the correct one.
 
-Bar stool height ships three deliberately wrong pairs (B11-B13) next to the ten correct ones: a 26 in stool under a 42 in bar leaves 16 in of gap, a 30 in stool under a 36 in counter leaves 6 in. The failure case is in the data so a reader can check their own stool against it, not only against the correct row.
+Doorway clearance has a height column: an 84 in wardrobe clears a 32 in door on width and fails against the 80 in door height (D08). Vanity clearance subtracts the door swing, so a 5 x 8 ft bath comes up 3 in short despite measuring fine (V01-V03). Bar stool height ships three deliberately wrong pairs next to the ten correct ones (B11-B13). Crib clearance carries the 2-9 in entrapment band as a band, inclusive at 9, plus four hazards that no tape measure sees - window cords, a radiator, wall decor and a door swing (C02, C03, C07-C10).
 
-Bedroom circulation carries a binding dimension per row, and two rows where the answer is no: a king in a 10 x 10 ft room is 4 in short on width and a queen with 36 in aisles is 12 in short (R13, R14), while a full in the same 10 x 10 ft room fits with 24 in aisles at 18 in to spare (R15). The failure case is in the data, not only in the prose.
+Dining chair pull-out separates sitting from passing: 30 in to pull the chair out, 66 in to satisfy a 36 in route behind it, with the 60 in figure everyone quotes landing in between as walkable (P09, P14). Closet aisle width measures between the garments rather than between the walls, which is why a 72 in closet cannot take two rails (K14). Laundry clearance carries the 6 in hose box separately from the working floor, so a 66 in deep alcove is visibly 6 in short rather than mysteriously unusable (L04, L07). Bedroom circulation adds two failure rows and a positive control in the same 10 x 10 ft room (R13-R15).
 
 ## Breaking changes
 
-None. No row id was reused or renumbered, and the sixteen earlier datasets keep their row ids, versions and verification dates.
+None. No row id was reused or renumbered across the eight new datasets or the sixteen earlier ones.
 
 ## How to cite
 
-`CITATION.cff` is at 2.1.0. Cite the version you used: the row ids are stable, but the source links and verification dates move.
+`CITATION.cff` is at 2.2.0. Cite the version you used: the row ids are stable, but the source links and verification dates move.
 
 ## Licence
 

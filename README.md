@@ -44,8 +44,12 @@ Version 2.0.0 is the current release on all four; the DOI resolves to the Zenodo
 | Bar stool & counter height | 13 | <https://reewii.com/pages/bar-stool-height> | `data/bar-stool-height.csv` / `.json` |
 | Bedroom circulation & aisles | 15 | <https://reewii.com/pages/bedroom-circulation> | `data/bedroom-circulation.csv` / `.json` |
 | Bathroom vanity clearance | 10 | <https://reewii.com/pages/bathroom-vanity-clearance> | `data/bathroom-vanity-clearance.csv` / `.json` |
+| Crib placement & clearance | 13 | <https://reewii.com/pages/crib-clearance> | `data/crib-clearance.csv` / `.json` |
+| Dining chair pull-out | 14 | <https://reewii.com/pages/dining-chair-pullout> | `data/dining-chair-pullout.csv` / `.json` |
+| Closet aisle width | 15 | <https://reewii.com/pages/closet-aisle> | `data/closet-aisle.csv` / `.json` |
+| Laundry appliance clearance | 13 | <https://reewii.com/pages/laundry-clearance> | `data/laundry-clearance.csv` / `.json` |
 
-All twenty are v1.0.0, last verified 2026-12-16 — 220 rows in total. `datasets.json` is the
+All twenty-four are v1.0.0, last verified 2026-12-16 — 275 rows in total. `datasets.json` is the
 machine-readable index of the repo, and it is what the build and validation scripts read — there is
 no second list to maintain.
 

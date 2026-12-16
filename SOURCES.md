@@ -590,6 +590,113 @@ Knee clearance is reported so a row can be checked against ADA even where the ro
 
 ---
 
+# Dataset 21 — Crib placement and clearance (`data/crib-clearance.csv`)
+
+## `published_standard` — the entrapment band and the hazard list (9 rows)
+
+**Source:** CPSC crib safety guidance (16 CFR 1219/1220): the clearance between a crib and an adjacent wall or furniture must not fall in the 2-9 in band, where a child's head passes and the shoulders do not (<https://www.cpsc.gov/Safety-Education/Safety-Education-Centers/Crib-Safety-Information-Center>). AAP safe sleep guidance keeps a crib away from window cords, radiators and wall decor (<https://www.healthychildren.org/English/ages-stages/baby/sleep/Pages/A-Parents-Guide-to-Safe-Sleep.aspx>).
+
+## `reewii_standard` — the adult aisle and the pull-out case (4 rows)
+
+Ours: 36 in of standing space at the crib side, 24 in where the room is tight, and the 18 in pull-out distance that clears the entrapment band and creates a fall hazard instead.
+
+## Arithmetic
+
+```
+gap_band       = flush (0) / under_2 / in_2_9 / over_9
+entrapment     = gap_band == in_2_9
+need_room_w_in = crib_w_in + wall_gap_in + side_aisle_in
+need_room_l_in = crib_l_in + 36
+verdict        = unsafe if entrapment or hazard_class != none
+                 else does_not_fit if either slack < 0
+                 else tight if side_aisle_in < 36 else safe
+```
+
+The band is inclusive at 9 in, which is the detail most placements miss: 9 in is still entrapment, 10 in is not. A safe row carrying a hazard label (window cords, radiator, wall decor, door swing) fails the build, so the dataset cannot grade a dangerous spot safe on arithmetic alone.
+
+---
+
+# Dataset 22 — Dining chair pull-out (`data/dining-chair-pullout.csv`)
+
+## `published_standard` — the route behind the chair (2 rows)
+
+**Source:** ADA 2010 Standards 305.3, a 36 in clear accessible route, used as the width a person needs behind a seated diner.
+
+## `reewii_standard` — pull-out and the seating-plus-passing figure (12 rows)
+
+Ours: 30 in of pull-out to clear the table edge and sit, 24 in as the point where one person can still edge past, and 60 in from table edge to wall as the figure that gives both seating and passing.
+
+## Arithmetic
+
+```
+clear_behind_chair_in = table_edge_to_wall_in − 30
+verdict = no_pullout        if clear < 0
+        = tight_seat        if no pass needed and clear < 20
+        = seats_comfortably if no pass needed and clear >= 20
+        = blocks_the_pass   if pass needed and clear < 24
+        = walkable          if 24 <= clear < 36
+        = passes            if clear >= 36
+gap_to_full_60_in = table_edge_to_wall_in − 60
+```
+
+The two needs are sequential, not shared, so they add: 30 in of chair plus 36 in of route is 66 in, and the 60 in figure everyone quotes leaves 30 in behind the chair - walkable, not accessible.
+
+---
+
+# Dataset 23 — Closet aisle width (`data/closet-aisle.csv`)
+
+## `published_standard` — route and hang depth (11 rows)
+
+**Source:** ADA 2010 Standards 305.3 (36 in clear route) plus closet industry hang depths: 24 in for suits and long garments, 18 in for shirts, 12 in for a sloped shoe shelf.
+
+## `reewii_standard` — the facing-rail rule and the floor (4 rows)
+
+Ours: 42 in between facing rails as the point where a person can bend down, 30 in as the floor where one person uses the closet and nobody passes.
+
+## Arithmetic
+
+```
+need_width_in  = hang_left_in + hang_right_in + aisle_in
+slack_in       = room_width_in − need_width_in
+aisle_required = 42 if both sides hang, else 36
+verdict = does_not_fit if slack < 0
+        = works        if aisle >= aisle_required
+        = tight        if aisle >= 30
+        = blocked      if aisle < 30
+```
+
+The clothes hang into the room, so the aisle is measured between garments, not between walls: two 24 in rails plus a 42 in aisle is 90 in of wall, and a 72 in closet cannot take two rails at all.
+
+---
+
+# Dataset 24 — Laundry appliance clearance (`data/laundry-clearance.csv`)
+
+## `published_standard` — installation clearances (10 rows)
+
+**Source:** front-load washer and dryer installation guidance: 27 in width, 30 in depth, 6 in of rear clearance for supply and drain connections, 1 in of side clearance, 36 in of front space for the door. ADA 2010 Standards 305.3 for the 36 in route where the room is accessible.
+
+## `reewii_standard` — the working floor thresholds (3 rows)
+
+Ours: 24 in of front space as the working floor where the door swings flat against the wall, and 30 in where a person must squat to load without stepping back.
+
+## Arithmetic
+
+```
+need_w_in = units × unit_w_in + side_gap_in × (units + 1)
+need_d_in = unit_d_in + rear_gap_in + front_space_in
+slack_w_in = alcove_w_in − need_w_in
+slack_d_in = alcove_d_in − need_d_in
+verdict = too_narrow / too_shallow / both       by the sign of the slacks
+        = no_working_floor if front_space_in < 24
+        = tight_front      if front_space_in < 36
+        = fits             otherwise
+door_clear_in = front_space_in − 24
+```
+
+Depth is the dimension that fails in practice: a 66 in alcove is 6 in short of the 72 in a front-load pair needs, and no amount of extra width fixes it.
+
+---
+
 # Change log
 
 | Version | Date | Change |
@@ -614,3 +721,7 @@ Knee clearance is reported so a row can be checked against ADA even where the ro
 | 1.0.0 | 2026-12-16 | Bar stool and counter height: first release, 13 rows (8 published_standard for surface heights and gaps, 5 reewii_standard including three mismatched pairs) |
 | 1.0.0 | 2026-12-16 | Bedroom circulation: first release, 12 rows (12 published_standard: mattress sizes plus the 36 in route and 24 in residential passage) |
 | 1.0.0 | 2026-12-16 | Bathroom vanity clearance: first release, 10 rows (7 published_standard, 3 reewii_standard for the residential floor and the door swing) |
+| 1.0.0 | 2026-12-16 | Crib placement and clearance: first release, 13 rows (9 published_standard for the 2-9 in entrapment band and the hazard list, 4 reewii_standard for the adult aisle and the pull-out case) |
+| 1.0.0 | 2026-12-16 | Dining chair pull-out: first release, 14 rows (2 published_standard for the 36 in route, 12 reewii_standard for the 30 in pull-out and the 60 in seating-plus-passing figure) |
+| 1.0.0 | 2026-12-16 | Closet aisle width: first release, 15 rows (11 published_standard for the route and hang depths, 4 reewii_standard for the 42 in facing-rail rule) |
+| 1.0.0 | 2026-12-16 | Laundry appliance clearance: first release, 13 rows (10 published_standard for installation clearances, 3 reewii_standard for the working-floor thresholds) |

@@ -787,6 +787,162 @@
         "published_standard": "ADA 2010 Standards: 305.3 clear floor space 30 x 48 in, 304.3.1 turning space of a 60 in diameter circle, 604.6 knee and toe clearance 27 in high, 606.3 lavatory rim 34 in maximum.",
         "reewii_standard": "ReeWii editorial standard. Where a room is not on an accessible route the 24 in residential passage is used as the floor, while the 30 x 48 in clear space is still reported so the same row can be checked against ADA."
       }
+    },
+    {
+      "key": "crib-clearance",
+      "version": "1.0.0",
+      "name": "ReeWii Crib Placement and Clearance Dataset",
+      "homepage": "https://reewii.com/pages/crib-clearance",
+      "numeric": [
+        "crib_w_in",
+        "crib_l_in",
+        "wall_gap_in",
+        "side_aisle_in",
+        "need_room_w_in",
+        "need_room_l_in",
+        "room_w_in",
+        "room_l_in",
+        "slack_w_in",
+        "slack_l_in"
+      ],
+      "required": [
+        "id",
+        "context",
+        "crib_w_in",
+        "crib_l_in",
+        "wall_gap_in",
+        "side_aisle_in",
+        "gap_band",
+        "hazard_class",
+        "verdict",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "published_standard",
+        "reewii_standard"
+      ],
+      "source_types": {
+        "published_standard": "CPSC crib safety guidance (16 CFR 1219/1220) with the entrapment rule that a 2-9 in gap between a crib and a wall or furniture is unsafe, and AAP safe-sleep guidance keeping the crib away from window cords, radiators and wall decor.",
+        "reewii_standard": "ReeWii editorial standard. Used where guidance states a principle but not a number: the 36 in adult standing aisle at the crib side, the 24 in tight-room floor, and the 18 in pull-out distance that turns a safe gap into a fall hazard."
+      }
+    },
+    {
+      "key": "dining-chair-pullout",
+      "version": "1.0.0",
+      "name": "ReeWii Dining Chair Pull-Out Dataset",
+      "homepage": "https://reewii.com/pages/dining-chair-pullout",
+      "numeric": [
+        "table_edge_to_wall_in",
+        "chair_pullout_in",
+        "clear_behind_chair_in",
+        "walkway_required_in",
+        "seats_on_this_side",
+        "gap_to_full_60_in"
+      ],
+      "required": [
+        "id",
+        "context",
+        "table_edge_to_wall_in",
+        "chair_pullout_in",
+        "clear_behind_chair_in",
+        "verdict",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "published_standard",
+        "reewii_standard"
+      ],
+      "source_types": {
+        "published_standard": "ADA 2010 Standards 305.3 (36 in clear accessible route) used as the width a person needs to pass behind a seated diner.",
+        "reewii_standard": "ReeWii editorial standard. Used where dining guidance gives a rule of thumb rather than a number: 30 in of pull-out to clear the table edge, 24 in as the point where one person can still edge past, and 60 in from table edge to wall as the seating-plus-passing figure."
+      }
+    },
+    {
+      "key": "laundry-clearance",
+      "version": "1.0.0",
+      "name": "ReeWii Laundry Appliance Clearance Dataset",
+      "homepage": "https://reewii.com/pages/laundry-clearance",
+      "numeric": [
+        "unit_w_in",
+        "unit_d_in",
+        "side_gap_in",
+        "rear_gap_in",
+        "front_space_in",
+        "need_w_in",
+        "need_d_in",
+        "alcove_w_in",
+        "alcove_d_in",
+        "slack_w_in",
+        "slack_d_in",
+        "door_clear_in"
+      ],
+      "required": [
+        "id",
+        "context",
+        "machine_class",
+        "unit_w_in",
+        "unit_d_in",
+        "side_gap_in",
+        "rear_gap_in",
+        "front_space_in",
+        "need_w_in",
+        "need_d_in",
+        "alcove_w_in",
+        "alcove_d_in",
+        "verdict",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "published_standard",
+        "reewii_standard"
+      ],
+      "source_types": {
+        "published_standard": "Appliance installation guidance for front-load washers and dryers (27 x 30 in, 6 in rear clearance for hoses, 1 in side clearance, 36 in front for the door) plus ADA 2010 Standards 305.3 for the 36 in route where the room is accessible.",
+        "reewii_standard": "ReeWii editorial standard: 24 in of front space as the working floor where the door opens flat against the wall, and 30 in where a person has to squat to load without stepping back."
+      }
+    },
+    {
+      "key": "closet-aisle",
+      "version": "1.0.0",
+      "name": "ReeWii Closet Aisle Width Dataset",
+      "homepage": "https://reewii.com/pages/closet-aisle",
+      "numeric": [
+        "hang_left_in",
+        "hang_right_in",
+        "aisle_in",
+        "need_width_in",
+        "room_width_in",
+        "slack_in",
+        "aisle_required_in"
+      ],
+      "required": [
+        "id",
+        "context",
+        "layout",
+        "hang_left_in",
+        "hang_right_in",
+        "aisle_in",
+        "need_width_in",
+        "room_width_in",
+        "verdict",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "published_standard",
+        "reewii_standard"
+      ],
+      "source_types": {
+        "published_standard": "ADA 2010 Standards 305.3 (36 in clear accessible route) plus closet industry hang depths of 24 in for suits, 18 in for shirts and 12 in for shoes.",
+        "reewii_standard": "ReeWii editorial standard: 42 in between facing rails as the threshold where a person can bend down, and 30 in as the minimum single-rod aisle where nobody has to pass."
+      }
     }
   ]
 }
