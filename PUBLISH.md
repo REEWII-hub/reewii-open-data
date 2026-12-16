@@ -55,7 +55,7 @@ First run creates `reewii/reewii-open-data`; later runs push a new version. File
 | Platform | URL | State |
 | --- | --- | --- |
 | Zenodo | <https://doi.org/10.5281/zenodo.25243604> | Published, 61 198 B zip, concept DOI |
-| Kaggle | <https://www.kaggle.com/datasets/reewii/reewii-open-data> | Public, 16 CSVs, CC-BY-4.0 |
+| Kaggle | <https://www.kaggle.com/datasets/reewiishop/reewii-open-data> | Public, 16 CSVs, CC-BY-4.0 |
 | Hugging Face | <https://huggingface.co/datasets/reewii/reewii-open-data> | Public, 16 configs, 19 files |
 | GitHub | <https://github.com/REEWII-hub/reewii-open-data> | Source of truth, release v2.0.0 |
 

@@ -10,7 +10,7 @@ Every row carries a source type (`code`, `published_standard`, `industry_standar
 
 - Licence: CC BY 4.0
 - Cite as: *ReeWii Open Data*, doi:10.5281/zenodo.25243604
-- Mirrors: [Zenodo](https://zenodo.org/records/25243604) · [Kaggle](https://www.kaggle.com/datasets/reewii/reewii-open-data) · [Hugging Face](https://huggingface.co/datasets/reewii/reewii-open-data)
+- Mirrors: [Zenodo](https://zenodo.org/records/25243604) · [Kaggle](https://www.kaggle.com/datasets/reewiishop/reewii-open-data) · [Hugging Face](https://huggingface.co/datasets/reewii/reewii-open-data)
 
 ## Where the data is explained
 

@@ -14,7 +14,7 @@ Same files, same row ids, four places — take whichever your tooling already re
 | Mirror | Link | Use it when |
 | --- | --- | --- |
 | Zenodo (archival, DOI) | <https://doi.org/10.5281/zenodo.25243604> | You need a citable persistent identifier for a paper, report or dataset section |
-| Kaggle | <https://www.kaggle.com/datasets/reewii/reewii-open-data> | You work in notebooks or a Kaggle-hosted model and read data by mount path |
+| Kaggle | <https://www.kaggle.com/datasets/reewiishop/reewii-open-data> | You work in notebooks or a Kaggle-hosted model and read data by mount path |
 | Hugging Face | <https://huggingface.co/datasets/reewii/reewii-open-data> | You load tables with `datasets` — one config per table, no unzip step |
 | GitHub | <https://github.com/REEWII-hub/reewii-open-data> | You want the source of truth: CSVs, JSON, validator, changelog, issues |
 

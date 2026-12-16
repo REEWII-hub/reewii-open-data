@@ -17,7 +17,7 @@ const DATE = '2026-12-15';
 // Minted 2026-12-15 by publish-zenodo.mjs (record 25243604) and mirrored on Kaggle and the Hub.
 const DOI = '10.5281/zenodo.25243604';
 const DOI_URL = `https://doi.org/${DOI}`;
-const KAGGLE_URL = 'https://www.kaggle.com/datasets/reewii/reewii-open-data';
+const KAGGLE_URL = 'https://www.kaggle.com/datasets/reewiishop/reewii-open-data';
 const HF_URL = 'https://huggingface.co/datasets/reewii/reewii-open-data';
 
 // datasets.json carries key/name/homepage, not a display title or a row count, so both are derived.

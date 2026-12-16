@@ -137,5 +137,5 @@ Source repository: <https://github.com/REEWII-hub/reewii-open-data> · Landing p
 Same files, same row ids, elsewhere:
 
 - Archival copy with DOI **10.5281/zenodo.25243604**: <https://doi.org/10.5281/zenodo.25243604>
-- Kaggle mirror: <https://www.kaggle.com/datasets/reewii/reewii-open-data>
+- Kaggle mirror: <https://www.kaggle.com/datasets/reewiishop/reewii-open-data>
 - Source of truth: <https://github.com/REEWII-hub/reewii-open-data>
