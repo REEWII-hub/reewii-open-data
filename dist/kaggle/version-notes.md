@@ -1,0 +1,1 @@
+﻿v2.2.0: 24 datasets, 275 rows. Adds doorway and stair clearance, bar stool height, bedroom circulation, bathroom vanity clearance, crib placement, dining chair pull-out, closet aisle width and laundry appliance clearance, each with the failure rows and the numbers the usual clearance table leaves out.

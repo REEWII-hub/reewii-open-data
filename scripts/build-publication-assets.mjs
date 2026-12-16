@@ -10,12 +10,12 @@ fs.mkdirSync(path.join(DIST, 'huggingface', 'data'), { recursive: true });
 fs.mkdirSync(path.join(DIST, 'kaggle'), { recursive: true });
 
 const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'datasets.json'), 'utf8'));
-const VERSION = '2.0.0';
+const VERSION = '2.2.0';
 const REPO = 'https://github.com/REEWII-hub/reewii-open-data';
 const SITE = 'https://reewii.com/pages/open-data';
 const DATE = '2026-12-15';
 // Minted 2026-12-15 by publish-zenodo.mjs (record 25243604) and mirrored on Kaggle and the Hub.
-const DOI = '10.5281/zenodo.25243604';
+const DOI = '10.5281/zenodo.25243603';
 const DOI_URL = `https://doi.org/${DOI}`;
 const KAGGLE_URL = 'https://www.kaggle.com/datasets/reewiishop/reewii-open-data';
 const HF_URL = 'https://huggingface.co/datasets/reewii/reewii-open-data';
@@ -50,6 +50,14 @@ const BLURB = {
   'nightstand-height': 'Nightstand height as a band against the mattress surface, by bed and mattress type.',
   'sideboard-depth': 'A sixteen-inch case and the eighty-eight inches of floor it needs.',
   'wall-art-height': 'Hanging height from two rules at once: the museum centre and the furniture gap.',
+  'doorway-stair-clearance': 'Door, stair and corridor clearances, including whether a rolled mattress actually passes the door.',
+  'bar-stool-height': 'Seat height against counter height, with the mismatched pairs that leave a stool unusable.',
+  'bedroom-circulation': 'The walkway a bedroom keeps once the bed, dresser and closet doors are all in use.',
+  'bathroom-vanity-clearance': 'Vanity, door swing and toilet in one small bathroom, and the inches left over.',
+  'crib-clearance': 'Crib placement against walls and furniture, with the CPSC gap band that turns a fix into a fall hazard.',
+  'dining-chair-pullout': 'The pull-out behind a dining chair and the passage left once someone sits down.',
+  'closet-aisle': 'The aisle a closet needs in front of it, by door type and depth of what hangs inside.',
+  'laundry-clearance': 'Washer and dryer doors, the working floor in front of them, and closets too shallow to take both.',
 };
 
 const table = list
@@ -194,14 +202,14 @@ const kaggle = {
     `${list.length} tables and ${TOTAL_ROWS} rows covering US furniture dimensions and the clearance each piece needs once it is used, not just when it is closed.\n\n` +
     `## Why it is different\n\n` +
     `Most furniture size charts stop at the product. These tables carry the consequence: the drawer that opens, the chair that pulls out, the island that needs an aisle on both sides. Inputs and results are separate columns, so the arithmetic can be re-run.\n\n` +
-    `Every row is tagged \`published_standard\`, \`industry_standard\`, \`code\` (ADA 2010, Fair Housing Act), or \`reewii_standard\` — our own constants, labelled as ours.\n\n` +
+    `Every row is tagged \`published_standard\`, \`industry_standard\`, \`code\` (ADA 2010, Fair Housing Act), or \`reewii_standard\` - our own constants, labelled as ours.\n\n` +
     `## Tables\n\n` +
     `| Dataset | Rows | Blurb |\n| --- | --- | --- |\n` +
     list.map((d) => `| ${d.title} | ${d.rows} | ${BLURB[d.key] || ''} |`).join('\n') +
     `\n\n## Columns\n\n` +
     `\`id\` (stable row id), the input dimensions the row was computed from, the result column(s), \`clearance_standard\` (which rule the number comes from), \`source_type\`, \`source_url\`, \`last_verified\`.\n\n` +
     `## Licence\n\n` +
-    `CC BY 4.0 — attribute "ReeWii Open Data, reewii.com". Landing page with field dictionaries and worked examples: ${SITE}\n\n` +
+    `CC BY 4.0 - attribute "ReeWii Open Data, reewii.com". Landing page with field dictionaries and worked examples: ${SITE}\n\n` +
     `## Same data elsewhere\n\n` +
     `- Zenodo (archival, DOI ${DOI}): ${DOI_URL}\n` +
     `- Hugging Face (one config per table): ${HF_URL}\n` +

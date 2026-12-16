@@ -3,7 +3,7 @@ license: cc-by-4.0
 language:
   - en
 pretty_name: ReeWii Open Data - furniture sizing and clearance
-version: 2.0.0
+version: 2.2.0
 size_categories:
   - n<1K
 task_categories:
@@ -49,13 +49,29 @@ configs:
     data_files: data/sideboard-depth.csv
   - config_name: wall-art-height
     data_files: data/wall-art-height.csv
+  - config_name: doorway-stair-clearance
+    data_files: data/doorway-stair-clearance.csv
+  - config_name: bar-stool-height
+    data_files: data/bar-stool-height.csv
+  - config_name: bedroom-circulation
+    data_files: data/bedroom-circulation.csv
+  - config_name: bathroom-vanity-clearance
+    data_files: data/bathroom-vanity-clearance.csv
+  - config_name: crib-clearance
+    data_files: data/crib-clearance.csv
+  - config_name: dining-chair-pullout
+    data_files: data/dining-chair-pullout.csv
+  - config_name: laundry-clearance
+    data_files: data/laundry-clearance.csv
+  - config_name: closet-aisle
+    data_files: data/closet-aisle.csv
 ---
 
-# ReeWii Open Data — 16 US furniture sizing and clearance datasets
+# ReeWii Open Data — 24 US furniture sizing and clearance datasets
 
 ![ReeWii Open Data](assets/reewii-cover-1128x568.jpg)
 
-170 rows across 16 tables, for the two questions a room plan has to answer: how big is the piece, and how much floor does it cost once somebody uses it.
+275 rows across 24 tables, for the two questions a room plan has to answer: how big is the piece, and how much floor does it cost once somebody uses it.
 
 Each row carries a stable id (`F07`, `K03`, `A08`), the inputs it was computed from, the result, and a named clearance standard. Inputs and results sit in separate columns, so the arithmetic can be re-run instead of copied.
 
@@ -79,6 +95,14 @@ Each row carries a stable id (`F07`, `K03`, `A08`), the inputs it was computed f
 | 14 | Nightstand Height | 9 | `data/nightstand-height.csv` |
 | 15 | Sideboard Depth | 8 | `data/sideboard-depth.csv` |
 | 16 | Wall Art Hanging Height | 10 | `data/wall-art-height.csv` |
+| 17 | Doorway, Stair & Corridor Clearance | 12 | `data/doorway-stair-clearance.csv` |
+| 18 | Bar Stool & Counter Height | 13 | `data/bar-stool-height.csv` |
+| 19 | Bedroom Circulation & Aisle | 15 | `data/bedroom-circulation.csv` |
+| 20 | Bathroom Vanity Clearance | 10 | `data/bathroom-vanity-clearance.csv` |
+| 21 | Crib Placement and Clearance | 13 | `data/crib-clearance.csv` |
+| 22 | Dining Chair Pull-Out | 14 | `data/dining-chair-pullout.csv` |
+| 23 | Laundry Appliance Clearance | 13 | `data/laundry-clearance.csv` |
+| 24 | Closet Aisle Width | 15 | `data/closet-aisle.csv` |
 
 ## Each table has its own page
 
@@ -102,6 +126,14 @@ The CSV is the data; the page is the explainer, with the field dictionary, a wor
 | Nightstand Height | <https://reewii.com/pages/nightstand-height> |
 | Sideboard Depth | <https://reewii.com/pages/sideboard-depth> |
 | Wall Art Hanging Height | <https://reewii.com/pages/wall-art-hanging-height> |
+| Doorway, Stair & Corridor Clearance | <https://reewii.com/pages/doorway-stair-clearance> |
+| Bar Stool & Counter Height | <https://reewii.com/pages/bar-stool-height> |
+| Bedroom Circulation & Aisle | <https://reewii.com/pages/bedroom-circulation> |
+| Bathroom Vanity Clearance | <https://reewii.com/pages/bathroom-vanity-clearance> |
+| Crib Placement and Clearance | <https://reewii.com/pages/crib-clearance> |
+| Dining Chair Pull-Out | <https://reewii.com/pages/dining-chair-pullout> |
+| Laundry Appliance Clearance | <https://reewii.com/pages/laundry-clearance> |
+| Closet Aisle Width | <https://reewii.com/pages/closet-aisle> |
 
 ## How rows are sourced
 
@@ -136,6 +168,6 @@ Source repository: <https://github.com/REEWII-hub/reewii-open-data> · Landing p
 
 Same files, same row ids, elsewhere:
 
-- Archival copy with DOI **10.5281/zenodo.25243604**: <https://doi.org/10.5281/zenodo.25243604>
+- Archival copy with DOI **10.5281/zenodo.25243603**: <https://doi.org/10.5281/zenodo.25243603>
 - Kaggle mirror: <https://www.kaggle.com/datasets/reewiishop/reewii-open-data>
 - Source of truth: <https://github.com/REEWII-hub/reewii-open-data>

@@ -9,8 +9,8 @@ ReeWii is a US home-furniture retailer that publishes its sizing research as ope
 Every row carries a source type (`code`, `published_standard`, `industry_standard`, `published_guidance`, `reewii_standard`), a source reference and a URL, so a figure can be traced back to what it rests on. Row ids are stable across versions.
 
 - Licence: CC BY 4.0
-- Cite as: *ReeWii Open Data*, doi:10.5281/zenodo.25243604
-- Mirrors: [Zenodo](https://zenodo.org/records/25243604) · [Kaggle](https://www.kaggle.com/datasets/reewiishop/reewii-open-data) · [Hugging Face](https://huggingface.co/datasets/reewii/reewii-open-data)
+- Cite as: *ReeWii Open Data*, doi:10.5281/zenodo.25243603
+- Mirrors: [Zenodo](https://zenodo.org/records/25290889) · [Kaggle](https://www.kaggle.com/datasets/reewiishop/reewii-open-data) · [Hugging Face](https://huggingface.co/datasets/reewii/reewii-open-data)
 
 ## Where the data is explained
 
