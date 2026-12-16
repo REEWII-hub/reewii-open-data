@@ -1,0 +1,43 @@
+{
+  "name": "reewii-open-data",
+  "version": "2.2.0",
+  "description": "US furniture dimensions and clearance data - 24 tables, 275 rows, inches. Both the closed size and the clearance each piece needs in use.",
+  "keywords": [
+    "furniture",
+    "dimensions",
+    "clearance",
+    "interior-design",
+    "home",
+    "sofa",
+    "rug",
+    "mattress",
+    "room-planning",
+    "dataset",
+    "open-data"
+  ],
+  "homepage": "https://reewii.com/pages/open-data",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/REEWII-hub/reewii-open-data.git"
+  },
+  "bugs": {
+    "url": "https://github.com/REEWII-hub/reewii-open-data/issues"
+  },
+  "license": "CC-BY-4.0",
+  "author": "ReeWii",
+  "main": "index.js",
+  "types": "index.d.ts",
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "data/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=14"
+  },
+  "scripts": {
+    "test": "node test.js"
+  }
+}

@@ -2,3 +2,12 @@
 dist/*.zip
 dist/zenodo-stage/
 __pycache__/
+
+# package build artifacts (regenerated from data/)
+_upload_stage/
+*.zip
+packages/npm/*.tgz
+packages/npm/node_modules/
+packages/pypi/build/
+packages/pypi/dist/
+packages/pypi/*.egg-info/
