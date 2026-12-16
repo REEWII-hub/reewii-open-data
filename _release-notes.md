@@ -1,25 +1,27 @@
-Sixteen datasets, 170 rows. This release doubles the repository: the original eight datasets stay unchanged, and eight new ones cover the layout questions that come right after a size is chosen.
+Twenty datasets, 217 rows. This release adds four datasets covering the questions that come before and around a purchase: whether the piece gets through the door, what seat height the counter wants, how much room the bed really needs, and what a swinging bathroom door takes back. The previous sixteen sit unchanged underneath.
 
 | # | Dataset | Page | Rows |
 | --- | --- | --- | --- |
-| 9 | Kitchen island aisle | https://reewii.com/pages/kitchen-island-aisle-width | 10 |
-| 10 | Desk & chair clearance | https://reewii.com/pages/desk-chair-clearance | 8 |
-| 11 | Bookshelf depth | https://reewii.com/pages/bookshelf-depth-sizes | 10 |
-| 12 | Curtain rod & panel | https://reewii.com/pages/curtain-rod-length | 9 |
-| 13 | Dresser clearance | https://reewii.com/pages/dresser-clearance | 8 |
-| 14 | Nightstand height | https://reewii.com/pages/nightstand-height | 9 |
-| 15 | Sideboard depth | https://reewii.com/pages/sideboard-depth | 8 |
-| 16 | Wall art hanging height | https://reewii.com/pages/wall-art-hanging-height | 10 |
+| 17 | Doorway, stair & corridor clearance | https://reewii.com/pages/doorway-stair-clearance | 12 |
+| 18 | Bar stool & counter height | https://reewii.com/pages/bar-stool-height | 13 |
+| 19 | Bedroom circulation | https://reewii.com/pages/bedroom-circulation | 12 |
+| 20 | Bathroom vanity clearance | https://reewii.com/pages/bathroom-vanity-clearance | 10 |
 
 ## What is new in the data
 
-Each dataset carries a stable row id (`K03`, `D05`, `B07`, `R02`, `S04`, `N06`, `C03`, `A08`), the inputs it was computed from, the result, and a named clearance standard. Inputs and results are in separate columns so the arithmetic can be re-run, not just the answer copied.
+Two of the four carry a dimension the usual clearance table leaves out. Doorway clearance has a height column: an 84 in wardrobe clears a 32 in door on width at 24 in of depth and then fails against the 80 in door height, and a width-only table would have called that move a success (row D08). Vanity clearance subtracts the door swing from the front space, because a 30 in door swing turns a 75 in front space into 45 in, which is short of the 48 in clear floor requirement (rows V01-V03).
 
-The eight new sets extend the tagging scheme to kitchen planning, desk ergonomics and gallery hanging: `published_standard` covers NKBA aisle figures, published desk depth, book trim widths, curtain sizing, bedroom passage, mattress thickness, dining-room guidance and hanging height; `reewii_standard` labels every constant we added ourselves (seat depth behind an overhang, hand clearance in front of an open drawer, the 2 in nightstand band).
+Bar stool height ships three deliberately wrong pairs (B11-B13) next to the ten correct ones: a 26 in stool under a 42 in bar leaves 16 in of gap, a 30 in stool under a 36 in counter leaves 6 in. The failure case is in the data so a reader can check their own stool against it, not only against the correct row.
+
+Bedroom circulation carries a binding dimension per row: a 10 x 10 ft room fails a queen on width before it fails on length, and that is the column that tells you which wall to move.
+
+## Breaking changes
+
+None. No row id was reused or renumbered, and the sixteen earlier datasets keep their row ids, versions and verification dates.
 
 ## How to cite
 
-`CITATION.cff` is at 2.0.0. Cite the version you used: the row ids are stable, but the source links and verification dates move.
+`CITATION.cff` is at 2.1.0. Cite the version you used: the row ids are stable, but the source links and verification dates move.
 
 ## Licence
 

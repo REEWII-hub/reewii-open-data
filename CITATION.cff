@@ -2,15 +2,16 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 title: "ReeWii Furniture Dimension & Clearance Datasets"
 abstract: >-
-  Sixteen interoperating datasets for US home furnishing and layout: furniture clearances, mattress
+  Twenty interoperating datasets for US home furnishing and layout: furniture clearances, mattress
   sizes, sofa seats, dining tables, closet depth, rug sizes, coffee tables, TV viewing distance,
   kitchen island aisles, desk clearance, bookshelf depth, curtain rods, dresser clearance, nightstand
-  height, sideboard depth and wall art height. Every row is tagged as an industry figure, US
+  height, sideboard depth, wall art height, doorway and stair clearance, bar stool height, bedroom
+  circulation and bathroom vanity clearance. Every row is tagged as an industry figure, US
   accessibility code, US federal regulation, a published rule, or a ReeWii editorial standard, with a
   source link and a date last verified.
 type: dataset
-version: 2.0.0
-date-released: "2026-12-15"
+version: 2.1.0
+date-released: "2026-12-16"
 license: CC-BY-4.0
 repository-code: "https://github.com/REEWII-hub/reewii-open-data"
 url: "https://reewii.com/pages/open-data"

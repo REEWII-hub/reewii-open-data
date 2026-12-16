@@ -499,6 +499,98 @@ Every row says which rule binds. The drift column exists so a reader can see how
 
 ---
 
+# Dataset 17 — Doorway, stair and corridor clearance (`data/doorway-stair-clearance.csv`)
+
+## `published_standard` — openings and runs (12 rows)
+
+**Source:** ADA 2010 Standards for Accessible Design: a 32 in minimum clear door opening and a 36 in accessible route (<https://www.ada.gov/law-and-regs/design-standards/>). International Residential Code: R311.2 requires a 32 in clear egress opening, R311.6 a 36 in hallway, R311.7.1 a 36 in stair width. The 80 in door height is the standard interior door.
+
+## Arithmetic
+
+```
+passable_width_in  = min(item_w_in, item_d_in)   (upright: item_w, sideways: item_d, rolled: coil diameter)
+passable_height_in = the remaining dimension
+width_margin_in    = passable_width_in  − opening_width_in
+height_margin_in   = passable_height_in − opening_height_in
+turn_margin_in     = corridor_width_in  − item_d_in        (stair rows only)
+blocked_by         = width / height / both / none, from the sign of the two margins
+verdict            = blocked if either margin is negative; tight if either margin is 0; else passes
+```
+
+The carry mode decides which section of the item meets the frame, and that is the whole point of the dataset: a sofa turned on its side presents its depth, a rolled mattress presents its coil diameter. A margin of exactly 0 in is graded `tight` rather than `passes`, because it means the item touches both stops. The generator asserts the passable dimension really is the smaller of the two candidates and that the verdict agrees with the margins.
+
+---
+
+# Dataset 18 — Bar stool and counter height (`data/bar-stool-height.csv`)
+
+## `published_standard` — surface heights and seat gaps (8 rows)
+
+**Source:** standard millwork heights in US residential practice: 30 in dining table, 36 in kitchen counter, 42 in bar counter, with the seat 10-12 in below the surface it serves and a footrest 8-10 in below the seat.
+
+## `reewii_standard` — the tie-breaker and the mismatched rows (5 rows)
+
+Ours: the 11 in midpoint of the 10-12 in gap is used where a row could go either way, the footrest is fixed at 9 in below the seat so rows stay comparable, and three rows deliberately pair a stool with the wrong surface (B11, B12, B13) so the failure mode is in the data rather than only in prose.
+
+## Arithmetic
+
+```
+actual_gap_in      = counter_height_in − seat_height_in
+verdict            = correct if 10 ≤ gap ≤ 12; seat_too_low if gap > 12; seat_too_high if gap < 10
+footrest_height_in = seat_height_in − 9
+knee_clearance_in  = counter_height_in − 4        (countertop thickness)
+```
+
+Rows B11-B13 are real purchase errors: a 26 in stool under a 42 in bar leaves 16 in, a 30 in stool under a 36 in counter leaves 6 in. They exist so a reader can check their own stool against the failure case, not only against the correct one.
+
+---
+
+# Dataset 19 — Bedroom circulation (`data/bedroom-circulation.csv`)
+
+## `published_standard` — mattress sizes and aisles (12 rows)
+
+**Source:** US bedding sizes (twin 38x75, full 54x75, queen 60x80, king 76x80, cal king 72x84 in) and accessible-route guidance: ADA 2010 Standards 305.3 requires a 36 in route where the room is on an accessible route, while residential practice accepts a 24 in passage where it is not.
+
+## Arithmetic
+
+```
+need_room_w_in = bed_w_in + 2 × side_aisle_in      (one aisle dropped where the bed stands against a wall)
+need_room_l_in = bed_l_in + foot_aisle_in
+slack_w_in     = room_w_in − need_room_w_in
+slack_l_in     = room_l_in − need_room_l_in
+binding_dimension = the axis with the smaller slack
+verdict        = fits if both slacks ≥ 0; else the axis that runs out
+```
+
+The binding dimension is the column worth reading: a 10 x 10 ft room fails a queen on width before it fails on length, and widening the room is the only fix that works.
+
+---
+
+# Dataset 20 — Bathroom vanity clearance (`data/bathroom-vanity-clearance.csv`)
+
+## `published_standard` — clear floor, turning circle, knee room (7 rows)
+
+**Source:** ADA 2010 Standards: 305.3 clear floor space of 30 x 48 in, 304.3.1 a turning space of a 60 in diameter circle, 604.6 knee and toe clearance 27 in above the floor, 606.3 lavatory rim at 34 in maximum.
+
+## `reewii_standard` — the residential floor and the door swing (3 rows)
+
+Ours: the 24 in residential passage is the floor where the bathroom is not on an accessible route, and the door swing is subtracted from the front space rather than ignored, because that is the number that decides whether the room works.
+
+## Arithmetic
+
+```
+front_space_in     = room_d_in − vanity_d_in
+front_clear_in     = front_space_in − door_swing_in
+turning_diameter_in = min(room_w_in, room_d_in) − vanity_d_in
+knee_height_in     = 34 − 7                       (rim height less the apron)
+verdict            = works if front_clear ≥ 48 and turning ≥ 60
+                     works_without_turning_circle if front_clear ≥ 48 only
+                     blocked_by_door_swing if front_clear < 48
+```
+
+Knee clearance is reported so a row can be checked against ADA even where the room is not on an accessible route: the clear floor space and the knee height are separate requirements and a vanity can pass one while failing the other.
+
+---
+
 # Change log
 
 | Version | Date | Change |
@@ -519,3 +611,7 @@ Every row says which rule binds. The drift column exists so a reader can see how
 | 1.0.0 | 2026-12-15 | Nightstand height: first release, 6 rows |
 | 1.0.0 | 2026-12-15 | Sideboard depth: first release, 6 rows |
 | 1.0.0 | 2026-12-15 | Wall art hanging height: first release, 6 rows |
+| 1.0.0 | 2026-12-16 | Doorway, stair and corridor clearance: first release, 12 rows (12 published_standard for the opening, with the carry-mode rule as an editorial column) |
+| 1.0.0 | 2026-12-16 | Bar stool and counter height: first release, 13 rows (8 published_standard for surface heights and gaps, 5 reewii_standard including three mismatched pairs) |
+| 1.0.0 | 2026-12-16 | Bedroom circulation: first release, 12 rows (12 published_standard: mattress sizes plus the 36 in route and 24 in residential passage) |
+| 1.0.0 | 2026-12-16 | Bathroom vanity clearance: first release, 10 rows (7 published_standard, 3 reewii_standard for the residential floor and the door swing) |
