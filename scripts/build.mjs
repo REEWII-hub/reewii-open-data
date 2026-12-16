@@ -48,6 +48,20 @@ for (const ds of CONFIG.datasets) {
       return [h, v];
     })));
 
+  // generated_at 取 CSV 里最大的 last_verified，而不是跑脚本的当天：
+  // 否则每天重建都会改动 16 个 JSON，CI 的"产物必须与源一致"检查必然报红。
+  // 没有 last_verified 列时退回 SOURCE_DATE_EPOCH，再退回当天。
+  const verifiedDates = data
+    .map((r) => r.last_verified)
+    .filter((v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v))
+    .sort();
+  const epoch = process.env.SOURCE_DATE_EPOCH
+    ? new Date(Number(process.env.SOURCE_DATE_EPOCH) * 1000).toISOString().slice(0, 10)
+    : null;
+  const generatedAt = verifiedDates.length
+    ? verifiedDates[verifiedDates.length - 1]
+    : (epoch || new Date().toISOString().slice(0, 10));
+
   const out = {
     name: ds.name,
     version: ds.version,
@@ -55,7 +69,7 @@ for (const ds of CONFIG.datasets) {
     publisher: PUBLISHER,
     homepage: ds.homepage,
     repository: REPOSITORY,
-    generated_at: new Date().toISOString().slice(0, 10),
+    generated_at: generatedAt,
     row_count: data.length,
     fields: header,
     source_types: ds.source_types,
