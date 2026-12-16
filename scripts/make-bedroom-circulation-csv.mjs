@@ -38,6 +38,9 @@ const ROWS = [
   ['R10', 'Full in a 10 x 12 ft room', 54, 75, AISLE_SECONDARY, AISLE_SECONDARY, 120, 144, 'secondary', BED],
   ['R11', 'Queen in a 12 x 12 ft room', 60, 80, AISLE_SECONDARY, AISLE_SECONDARY, 144, 144, 'secondary', BED],
   ['R12', 'King in a 12 x 14 ft room', 76, 80, AISLE_SECONDARY, AISLE_SECONDARY, 144, 168, 'secondary', BED],
+  ['R13', 'King in a 10 x 10 ft room', 76, 80, AISLE_SECONDARY, AISLE_SECONDARY, 120, 120, 'secondary', BED],
+  ['R14', 'Queen in a 10 x 10 ft room, 36 in aisles', 60, 80, AISLE_PRIMARY, AISLE_PRIMARY, 120, 120, 'accessible', ADA],
+  ['R15', 'Full in a 10 x 10 ft room, 24 in aisles', 54, 75, AISLE_SECONDARY, AISLE_SECONDARY, 120, 120, 'secondary', BED],
 ];
 
 const calc = (r) => {

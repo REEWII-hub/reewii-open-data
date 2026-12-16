@@ -42,10 +42,10 @@ Version 2.0.0 is the current release on all four; the DOI resolves to the Zenodo
 | Wall art hanging height | 10 | <https://reewii.com/pages/wall-art-hanging-height> | `data/wall-art-height.csv` / `.json` |
 | Doorway, stair & corridor clearance | 12 | <https://reewii.com/pages/doorway-stair-clearance> | `data/doorway-stair-clearance.csv` / `.json` |
 | Bar stool & counter height | 13 | <https://reewii.com/pages/bar-stool-height> | `data/bar-stool-height.csv` / `.json` |
-| Bedroom circulation & aisles | 12 | <https://reewii.com/pages/bedroom-circulation> | `data/bedroom-circulation.csv` / `.json` |
+| Bedroom circulation & aisles | 15 | <https://reewii.com/pages/bedroom-circulation> | `data/bedroom-circulation.csv` / `.json` |
 | Bathroom vanity clearance | 10 | <https://reewii.com/pages/bathroom-vanity-clearance> | `data/bathroom-vanity-clearance.csv` / `.json` |
 
-All twenty are v1.0.0, last verified 2026-12-16 — 217 rows in total. `datasets.json` is the
+All twenty are v1.0.0, last verified 2026-12-16 — 220 rows in total. `datasets.json` is the
 machine-readable index of the repo, and it is what the build and validation scripts read — there is
 no second list to maintain.
 

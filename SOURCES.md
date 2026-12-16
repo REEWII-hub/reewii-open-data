@@ -545,8 +545,7 @@ Rows B11-B13 are real purchase errors: a 26 in stool under a 42 in bar leaves 16
 ---
 
 # Dataset 19 — Bedroom circulation (`data/bedroom-circulation.csv`)
-
-## `published_standard` — mattress sizes and aisles (12 rows)
+## `published_standard` — mattress sizes and aisles (15 rows)
 
 **Source:** US bedding sizes (twin 38x75, full 54x75, queen 60x80, king 76x80, cal king 72x84 in) and accessible-route guidance: ADA 2010 Standards 305.3 requires a 36 in route where the room is on an accessible route, while residential practice accepts a 24 in passage where it is not.
 
