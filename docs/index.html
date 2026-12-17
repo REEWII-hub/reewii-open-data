@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ReeWii Open Data Explorer - furniture dimensions and clearance</title>
+<meta name="description" content="Browse 24 open tables of US furniture dimensions and the clearance each piece needs: wall, walkway, door and aisle. CC BY 4.0, sourced row by row.">
+<style>
+  :root { --paper:#f3eee6; --ink:#241f1a; --muted:#6d635a; --line:#d9d0c4; --accent:#3f5c4a; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink);
+         font:15px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; }
+  header { padding:48px 24px 28px; max-width:1180px; margin:0 auto; }
+  h1 { font-size:34px; line-height:1.15; margin:0 0 12px; letter-spacing:-.5px; }
+  .lede { max-width:720px; color:var(--muted); margin:0 0 18px; }
+  .facts { display:flex; gap:28px; flex-wrap:wrap; margin:22px 0 0; padding:0; list-style:none; }
+  .facts li { color:var(--muted); font-size:13px; }
+  .facts b { display:block; color:var(--ink); font-size:20px; font-weight:600; }
+  main { max-width:1180px; margin:0 auto; padding:0 24px 80px;
+         display:grid; grid-template-columns:300px 1fr; gap:28px; align-items:start; }
+  nav { background:#fff; border:1px solid var(--line); border-radius:10px; padding:10px; position:sticky; top:24px; }
+  nav button { display:block; width:100%; text-align:left; background:none; border:0; border-radius:6px;
+               padding:8px 10px; font:inherit; color:var(--ink); cursor:pointer; }
+  nav button:hover { background:#f6f2ec; }
+  nav button.on { background:var(--accent); color:#fff; }
+  nav .n { color:var(--muted); font-size:12px; }
+  nav button.on .n { color:#dfe7e1; }
+  section { min-width:0; }
+  h2 { font-size:22px; margin:0 0 4px; }
+  .sub { color:var(--muted); font-size:13px; margin:0 0 16px; }
+  .tablewrap { background:#fff; border:1px solid var(--line); border-radius:10px; overflow:auto; max-height:70vh; }
+  table { border-collapse:collapse; width:100%; font-size:13px; }
+  th, td { padding:7px 10px; border-bottom:1px solid #eee7dd; text-align:left; vertical-align:top; white-space:nowrap; }
+  th { position:sticky; top:0; background:#faf7f2; font-weight:600; font-size:12px; }
+  td.wrap { white-space:normal; min-width:220px; }
+  a { color:var(--accent); }
+  footer { max-width:1180px; margin:0 auto; padding:0 24px 60px; color:var(--muted); font-size:13px; }
+  @media (max-width:820px) { main { grid-template-columns:1fr; } nav { position:static; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>ReeWii Open Data Explorer</h1>
+  <p class="lede">Furniture size charts usually stop at the product. These tables carry what happens after it lands:
+  the walkway behind the chair, the drawer that has to open, the aisle an island costs. Every row names where its number
+  came from.</p>
+  <ul class="facts">
+    <li><b>24</b>tables</li>
+    <li><b>275</b>rows</li>
+    <li><b>CC BY 4.0</b>licence</li>
+    <li><b>6</b>source tiers</li>
+  </ul>
+</header>
+<main>
+  <nav id="list"></nav>
+  <section>
+    <h2 id="title">Loading</h2>
+    <p class="sub" id="meta"></p>
+    <div class="tablewrap"><table id="grid"><thead></thead><tbody></tbody></table></div>
+  </section>
+</main>
+<footer>
+  Full field dictionaries, source tiers and worked examples: <a href="https://reewii.com/pages/open-data" target="_blank" rel="noopener">reewii.com/pages/open-data</a>.
+  Same data on <a href="https://doi.org/10.7910/DVN/QESCI5" target="_blank" rel="noopener">Harvard Dataverse</a>,
+  <a href="https://doi.org/10.5281/zenodo.25290889" target="_blank" rel="noopener">Zenodo</a>,
+  <a href="https://www.kaggle.com/datasets/reewiishop/reewii-open-data" target="_blank" rel="noopener">Kaggle</a> and
+  <a href="https://github.com/REEWII-hub/reewii-open-data" target="_blank" rel="noopener">GitHub</a>.
+</footer>
+<script>
+const DATA = [{"key": "furniture-clearances", "name": "Furniture Clearance & Dimension", "home": "https://reewii.com/pages/furniture-clearance-dimensions", "rows": 23}, {"key": "mattress-sizes", "name": "Mattress Size & Room Fit", "home": "https://reewii.com/pages/mattress-sizes", "rows": 9}, {"key": "sofa-seat-room", "name": "Sofa Seat & Room Fit", "home": "https://reewii.com/pages/sofa-sizes", "rows": 10}, {"key": "dining-table-room", "name": "Dining Table Seat & Room Fit", "home": "https://reewii.com/pages/dining-table-sizes", "rows": 12}, {"key": "wardrobe-closet-depth", "name": "Wardrobe & Closet Depth", "home": "https://reewii.com/pages/closet-depth-sizes", "rows": 12}, {"key": "rug-size-room", "name": "Rug Size & Room Fit", "home": "https://reewii.com/pages/rug-sizes", "rows": 14}, {"key": "coffee-table-room", "name": "Coffee Table Size & Room Fit", "home": "https://reewii.com/pages/coffee-table-sizes", "rows": 10}, {"key": "tv-viewing-distance", "name": "TV Size & Viewing Distance", "home": "https://reewii.com/pages/tv-size-viewing-distance", "rows": 8}, {"key": "kitchen-island-aisle", "name": "Kitchen Island Aisle", "home": "https://reewii.com/pages/kitchen-island-aisle-width", "rows": 10}, {"key": "desk-chair-clearance", "name": "Desk & Chair Clearance", "home": "https://reewii.com/pages/desk-chair-clearance", "rows": 8}, {"key": "bookshelf-depth", "name": "Bookshelf Depth", "home": "https://reewii.com/pages/bookshelf-depth-sizes", "rows": 10}, {"key": "curtain-rod-length", "name": "Curtain Rod & Panel", "home": "https://reewii.com/pages/curtain-rod-length", "rows": 9}, {"key": "dresser-clearance", "name": "Dresser Clearance", "home": "https://reewii.com/pages/dresser-clearance", "rows": 8}, {"key": "nightstand-height", "name": "Nightstand Height", "home": "https://reewii.com/pages/nightstand-height", "rows": 9}, {"key": "sideboard-depth", "name": "Sideboard Depth", "home": "https://reewii.com/pages/sideboard-depth", "rows": 8}, {"key": "wall-art-height", "name": "Wall Art Hanging Height", "home": "https://reewii.com/pages/wall-art-hanging-height", "rows": 10}, {"key": "doorway-stair-clearance", "name": "Doorway, Stair & Corridor Clearance", "home": "https://reewii.com/pages/doorway-stair-clearance", "rows": 12}, {"key": "bar-stool-height", "name": "Bar Stool & Counter Height", "home": "https://reewii.com/pages/bar-stool-height", "rows": 13}, {"key": "bedroom-circulation", "name": "Bedroom Circulation & Aisle", "home": "https://reewii.com/pages/bedroom-circulation", "rows": 15}, {"key": "bathroom-vanity-clearance", "name": "Bathroom Vanity Clearance", "home": "https://reewii.com/pages/bathroom-vanity-clearance", "rows": 10}, {"key": "crib-clearance", "name": "Crib Placement and Clearance", "home": "https://reewii.com/pages/crib-clearance", "rows": 13}, {"key": "dining-chair-pullout", "name": "Dining Chair Pull-Out", "home": "https://reewii.com/pages/dining-chair-pullout", "rows": 14}, {"key": "laundry-clearance", "name": "Laundry Appliance Clearance", "home": "https://reewii.com/pages/laundry-clearance", "rows": 13}, {"key": "closet-aisle", "name": "Closet Aisle Width", "home": "https://reewii.com/pages/closet-aisle", "rows": 15}];
+const BASE = "./data/";
+const list = document.getElementById('list');
+
+function parseCSV(text) {
+  const rows = [];
+  let row = [], field = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"') { if (text[i+1] === '"') { field += '"'; i++; } else { q = false; } }
+      else field += c;
+    } else if (c === '"') q = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n') { row.push(field); rows.push(row); row = []; field = ''; }
+    else if (c === '\r') { /* skip */ }
+    else field += c;
+  }
+  if (field.length || row.length) { row.push(field); rows.push(row); }
+  return rows.filter(r => r.length && r.some(v => v !== ''));
+}
+
+async function show(item, btn) {
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('on'));
+  if (btn) btn.classList.add('on');
+  document.getElementById('title').textContent = item.name;
+  document.getElementById('meta').innerHTML = (item.rows ?? '') + ' rows &middot; <a href="' + item.home +
+      '" target="_blank" rel="noopener">Field dictionary on reewii.com</a>';
+  const thead = document.querySelector('#grid thead');
+  const tbody = document.querySelector('#grid tbody');
+  thead.innerHTML = '<tr><th>loading</th></tr>'; tbody.innerHTML = '';
+  try {
+    let url = BASE + item.key + '.csv';
+    let res = await fetch(url);
+    if (!res.ok) { res = await fetch(url.replace('/data/', '/data/')); }
+    const text = await res.text();
+    const rows = parseCSV(text);
+    if (!rows.length) throw new Error('empty');
+    const head = rows[0];
+    thead.innerHTML = '<tr>' + head.map(h => '<th>' + h + '</th>').join('') + '</tr>';
+    tbody.innerHTML = rows.slice(1).map(r =>
+      '<tr>' + r.map((v, i) => {
+        const long = v.length > 40 || /source_url|source_ref/.test(head[i] || '');
+        if (/^https?:/.test(v)) return '<td><a href="' + v + '" target="_blank" rel="noopener">open</a></td>';
+        return '<td' + (long ? ' class="wrap"' : '') + '>' + v + '</td>';
+      }).join('') + '</tr>').join('');
+  } catch (e) {
+    thead.innerHTML = '<tr><th>error</th></tr>';
+    tbody.innerHTML = '<tr><td class="wrap">Could not load this table in the browser. The CSV is still available in the dataset repo.</td></tr>';
+  }
+}
+
+DATA.forEach((item, i) => {
+  const b = document.createElement('button');
+  b.innerHTML = item.name + '<br><span class="n">' + (item.rows ?? '') + ' rows</span>';
+  b.onclick = () => show(item, b);
+  list.appendChild(b);
+  if (i === 0) show(item, b);
+});
+</script>
+</body>
+</html>
