@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://reewii-open-data.onrender.com/sitemap.xml
