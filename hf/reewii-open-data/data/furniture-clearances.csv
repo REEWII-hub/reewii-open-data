@@ -1,0 +1,24 @@
+id,item,dimension_type,min_value,recommended_value,max_value,unit,constraint_condition,source_type,source_ref,source_url,last_verified
+C01,Accessible route,clear_width,36,36,,in,"Continuous indoor circulation route between furniture, doorways and seating",code,ADA 2010 Standards 403.5.1,https://www.ada.gov/law-and-regs/design-standards/2010-stds/,2026-12-15
+C02,Doorway,clear_width,32,36,,in,Hinged door on an accessible route,code,ADA 2010 Standards 404.2.3,https://www.ada.gov/law-and-regs/design-standards/2010-stds/,2026-12-15
+C03,Wheelchair turning space,diameter,60,60,,in,Circular turning space in an accessible room,code,ADA 2010 Standards 304.3.1,https://www.ada.gov/law-and-regs/design-standards/2010-stds/,2026-12-15
+C04,Clear floor space for a single wheelchair,width,30,30,,in,One wheelchair position beside a fixture or seat,code,ADA 2010 Standards 305.3,https://www.ada.gov/law-and-regs/design-standards/2010-stds/,2026-12-15
+C05,Clear floor space for a single wheelchair,length,48,48,,in,One wheelchair position beside a fixture or seat,code,ADA 2010 Standards 305.3,https://www.ada.gov/law-and-regs/design-standards/2010-stds/,2026-12-15
+C06,Dining or work surface,height,28,30,34,in,Accessible dining table or desk top,code,ADA 2010 Standards 902.3,https://www.ada.gov/law-and-regs/design-standards/2010-stds/,2026-12-15
+C07,Wall-mounted object protrusion,depth,,,4,in,Object mounted above a circulation route between 27 in and 80 in,code,ADA 2010 Standards 307.2,https://www.ada.gov/law-and-regs/design-standards/2010-stds/,2026-12-15
+C08,Unobstructed side reach,max_reach_height,,,48,in,Shelf or control a seated person must reach,code,ADA 2010 Standards 308.2.1,https://www.ada.gov/law-and-regs/design-standards/2010-stds/,2026-12-15
+S01,Bunk bed guardrail,height_above_mattress,5,5,,in,Upper bunk guardrail above the mattress top,standard_body,16 CFR 1213.4,https://www.ecfr.gov/current/title-16/chapter-II/subchapter-B/part-1213,2026-12-15
+S02,Bunk bed guardrail opening,max_gap,,,3.5,in,Any opening in a bunk bed guardrail,standard_body,16 CFR 1213.4,https://www.ecfr.gov/current/title-16/chapter-II/subchapter-B/part-1213,2026-12-15
+R01,Bed side walkway,clear_width,24,30,,in,Both sides of a bed where a person enters and exits,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R02,Bed foot clearance,clear_width,18,24,,in,Between the foot rail and the nearest obstruction,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R03,Sofa to coffee table,gap,14,18,,in,Between the sofa front edge and the coffee table,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R04,Dining chair pull-out,depth_behind_seat,30,36,,in,Behind each dining seat when the chair is pushed back,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R05,Dining table to wall on a traffic side,clear_width,36,36,,in,Side of the table used to walk past seated guests,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R06,Nightstand top vs mattress top,height_delta,-2,0,2,in,Nightstand top relative to the mattress surface,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R07,Wardrobe door swing depth,depth,30,36,,in,Hinged wardrobe doors in a bedroom,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R08,Rug extension beyond each bed side,extension,18,24,,in,Flat-weave rug under a bed,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R09,Nightstand width in a small bedroom,width,16,18,,in,Rooms under 120 sq ft with a queen bed,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R10,Dresser drawer pull-out clearance,depth,24,30,,in,In front of a dresser with drawers,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R11,Low-profile bed rail height,height,12,16,,in,Platform and Japandi style bed frames,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R12,Desk chair pull-out,depth_behind_seat,30,36,,in,Behind a desk or home-office chair,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15
+R13,Clear floor at closet doors,clear_width,24,30,,in,In front of sliding or hinged closet doors,reewii_standard,ReeWii editorial standard v1.0,,2026-12-15

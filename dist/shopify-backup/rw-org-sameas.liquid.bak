@@ -1,0 +1,26 @@
+{%- comment -%}
+  Organization.sameAs 的数组项渲染器（不含外层方括号，调用方自己包）。
+  规则：只输出带真实账号路径的链接。
+  https://x.com 这种空壳根域名对 AI 的实体核验是负分，宁可少一条也不留噪声。
+  用法：{%- raw -%}{% render 'rw-org-sameas', rw_sources: 'https://a.com/x|https://b.com/y' %}{%- endraw -%}
+{%- endcomment -%}
+{%- assign rw_first = true -%}
+{%- assign rw_list = rw_sources | split: '|' -%}
+{%- for rw_s in rw_list -%}
+  {%- assign rw_v = rw_s | strip -%}
+  {%- assign rw_parts = rw_v | split: '/' -%}
+  {%- assign rw_last = rw_parts | last -%}
+  {%- comment -%} 托管站点根域（netlify/vercel/github.io 等）本身就是实体主页，放行 {%- endcomment -%}
+  {%- assign rw_site_host = false -%}
+  {%- if rw_v contains '.netlify.app' or rw_v contains '.vercel.app' or rw_v contains '.github.io' or rw_v contains '.pages.dev' or rw_v contains '.web.app' or rw_v contains '.onrender.com' -%}
+    {%- assign rw_site_host = true -%}
+  {%- endif -%}
+  {%- assign rw_ok = false -%}
+  {%- if rw_parts.size >= 4 and rw_last != '' -%}{%- assign rw_ok = true -%}{%- endif -%}
+  {%- if rw_site_host -%}{%- assign rw_ok = true -%}{%- endif -%}
+  {%- if rw_v != '' and rw_ok -%}
+    {%- unless rw_first -%},{%- endunless -%}
+    {%- assign rw_first = false -%}
+    {{ rw_v | json }}
+  {%- endif -%}
+{%- endfor -%}

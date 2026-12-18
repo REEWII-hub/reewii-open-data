@@ -1,0 +1,12 @@
+$schema: https://api.gitbook.com/gitbook-docs.yaml
+site:
+  title: ReeWii Docs
+  structure:
+    - type: space
+      key: reewii-open-data
+      title: ReeWii Open Data
+      path: open-data
+      default: true
+      content:
+        directory: ./gitbook
+      language: en

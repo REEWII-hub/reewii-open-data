@@ -1,0 +1,15 @@
+24 machine-readable CSV tables (275 rows) of US furniture dimensions, clearances and room-fit geometry, published by ReeWii, a US home-furniture retailer.
+
+Every row carries a source type (code, published_standard, industry_standard, published_guidance, reewii_standard), a source reference and a URL, so any figure can be traced back to what it rests on. Row ids are stable across versions, which makes the tables safe to join against across releases.
+
+Contents by dataset (rows): furniture clearances 23, mattress sizes 9, sofa and sectional room fit 10, dining table room fit 12, closet and wardrobe depth 12, rug sizing 14, coffee table room fit 10, TV viewing distance 8, kitchen island aisle 10, desk and chair clearance 8, bookshelf depth 10, curtain rod length 9, dresser clearance 8, nightstand height 9, sideboard depth 8, wall art hanging height 10, doorway and stair clearance 12, bar stool and counter height 13, bedroom circulation 15, bathroom vanity clearance 10, crib placement and clearance 13, dining chair pull-out 14, laundry appliance clearance 13, closet aisle width 15.
+
+Licence: CC BY 4.0
+
+Cite as: ReeWii Open Data, doi:10.5281/zenodo.25243603 (Zenodo concept DOI, always resolves to the latest version; current release v2.2.0)
+
+Explainer pages with field dictionaries and worked examples: https://reewii.com/pages/open-data
+
+Mirrors: Zenodo https://zenodo.org/records/25243603 , Kaggle https://www.kaggle.com/datasets/reewiishop/reewii-open-data , Hugging Face https://huggingface.co/datasets/reewii/reewii-open-data , GitHub https://github.com/REEWII-hub/reewii-open-data
+
+Corrections are welcome as issues on the GitHub repository.
