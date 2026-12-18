@@ -1,6 +1,7 @@
 site_name: ReeWii Open Data
 site_url: https://reewii-open-data.readthedocs.io/
 site_description: Open CSV reference tables for U.S. furniture dimensions and clearances, CC BY 4.0.
+docs_dir: mkdocs
 theme:
   name: readthedocs
 nav:
