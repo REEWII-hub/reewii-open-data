@@ -1,13 +1,9 @@
-.venv-*/
-dist/*.zip
-dist/zenodo-stage/
-__pycache__/
-
-# package build artifacts (regenerated from data/)
-_upload_stage/
-*.zip
-packages/npm/*.tgz
-packages/npm/node_modules/
-packages/pypi/build/
-packages/pypi/dist/
-packages/pypi/*.egg-info/
+﻿.gh_cred.txt
+.hf_token
+.pypi_token
+.netlify_token
+.vercel_token
+.telegraph_token
+.indexnow_key
+.cloudflare_token
+.cloudflare_account
