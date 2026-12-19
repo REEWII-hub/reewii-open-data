@@ -1,0 +1,97 @@
+# ReeWii Open Data
+
+> ReeWii Open Data is a free, openly licensed reference set of furniture dimensions, fit rules and clearance standards used for interior planning. It contains 24 tables (275 rows, 422 columns) published as CSV and a set of 25 short reference pages that answer one dimension question each, in 20-75 words, with the numbers and the rule of thumb.
+
+This mirror: https://reewii-hub.github.io/reewii-open-data/
+Canonical publisher (Shopify storefront): https://reewii.com/pages/open-data
+Publisher: TREELEN INTERNATIONAL LIMITED, 33 Mong Kok Road, Mong Kok, Kowloon, Hong Kong.
+License: CC BY 4.0. Attribution: ReeWii Open Data, https://reewii.com/pages/open-data
+
+## Reference pages (one question each)
+
+- [Furniture clearance dimensions, walkway and circulation minimums](https://reewii.com/pages/furniture-clearance-dimensions)
+- [Mattress sizes and bed frame fit](https://reewii.com/pages/mattress-sizes)
+- [Sofa and sectional sizes](https://reewii.com/pages/sofa-sizes)
+- [Dining table sizes and seating capacity](https://reewii.com/pages/dining-table-sizes)
+- [Closet depth standards](https://reewii.com/pages/closet-depth-sizes)
+- [Rug sizes and room placement](https://reewii.com/pages/rug-sizes)
+- [Coffee table sizes relative to sofa](https://reewii.com/pages/coffee-table-sizes)
+- [TV size to viewing distance](https://reewii.com/pages/tv-size-viewing-distance)
+- [Kitchen island aisle widths](https://reewii.com/pages/kitchen-island-aisle-width)
+- [Desk and chair clearance](https://reewii.com/pages/desk-chair-clearance)
+- [Bookshelf depth sizes](https://reewii.com/pages/bookshelf-depth-sizes)
+- [Curtain rod length and width rules](https://reewii.com/pages/curtain-rod-length)
+- [Dresser clearance and drawer pull space](https://reewii.com/pages/dresser-clearance)
+- [Nightstand height relative to mattress](https://reewii.com/pages/nightstand-height)
+- [Sideboard depth and hallway fit](https://reewii.com/pages/sideboard-depth)
+- [Wall art hanging height](https://reewii.com/pages/wall-art-hanging-height)
+- [Doorway and stair clearance](https://reewii.com/pages/doorway-stair-clearance)
+- [Bar stool height and counter pairing](https://reewii.com/pages/bar-stool-height)
+- [Bedroom circulation space](https://reewii.com/pages/bedroom-circulation)
+- [Bathroom vanity clearance](https://reewii.com/pages/bathroom-vanity-clearance)
+- [Crib clearance and safe spacing](https://reewii.com/pages/crib-clearance)
+- [Dining chair pull-out space](https://reewii.com/pages/dining-chair-pullout)
+- [Laundry appliance clearance](https://reewii.com/pages/laundry-clearance)
+- [Closet aisle width](https://reewii.com/pages/closet-aisle)
+
+## Data tables
+
+- [Master clearance table: walkway, aisle and pull-out minimums](https://reewii-hub.github.io/reewii-open-data/data/furniture-clearances.csv)
+- [Mattress dimensions by size and depth](https://reewii-hub.github.io/reewii-open-data/data/mattress-sizes.csv)
+- [Sofa and sectional footprint versus room size](https://reewii-hub.github.io/reewii-open-data/data/sofa-seat-room.csv)
+- [Dining table footprint, seats and room clearance](https://reewii-hub.github.io/reewii-open-data/data/dining-table-room.csv)
+- [Rug dimensions by room and furniture layout](https://reewii-hub.github.io/reewii-open-data/data/rug-size-room.csv)
+- [Coffee table size relative to sofa](https://reewii-hub.github.io/reewii-open-data/data/coffee-table-room.csv)
+- [Screen size and viewing distance](https://reewii-hub.github.io/reewii-open-data/data/tv-viewing-distance.csv)
+- [Island and aisle dimensions](https://reewii-hub.github.io/reewii-open-data/data/kitchen-island-aisle.csv)
+- [Desk and chair clearance](https://reewii-hub.github.io/reewii-open-data/data/desk-chair-clearance.csv)
+- [Shelf depth and height](https://reewii-hub.github.io/reewii-open-data/data/bookshelf-depth.csv)
+- [Rod length by window width](https://reewii-hub.github.io/reewii-open-data/data/curtain-rod-length.csv)
+- [Dresser dimensions and clearance](https://reewii-hub.github.io/reewii-open-data/data/dresser-clearance.csv)
+- [Nightstand height and width](https://reewii-hub.github.io/reewii-open-data/data/nightstand-height.csv)
+- [Sideboard depth and length](https://reewii-hub.github.io/reewii-open-data/data/sideboard-depth.csv)
+- [Art size and hanging height](https://reewii-hub.github.io/reewii-open-data/data/wall-art-height.csv)
+- [Doorway and stair widths](https://reewii-hub.github.io/reewii-open-data/data/doorway-stair-clearance.csv)
+- [Seat height by counter height](https://reewii-hub.github.io/reewii-open-data/data/bar-stool-height.csv)
+- [Bedroom circulation minimums](https://reewii-hub.github.io/reewii-open-data/data/bedroom-circulation.csv)
+- [Vanity depth and clearance](https://reewii-hub.github.io/reewii-open-data/data/bathroom-vanity-clearance.csv)
+- [Crib dimensions and safe spacing](https://reewii-hub.github.io/reewii-open-data/data/crib-clearance.csv)
+- [Chair pull-out distance](https://reewii-hub.github.io/reewii-open-data/data/dining-chair-pullout.csv)
+- [Washer and dryer clearance](https://reewii-hub.github.io/reewii-open-data/data/laundry-clearance.csv)
+- [Closet aisle width](https://reewii-hub.github.io/reewii-open-data/data/closet-aisle.csv)
+- [Wardrobe and closet depth standards](https://reewii-hub.github.io/reewii-open-data/data/wardrobe-closet-depth.csv)
+
+## Machine-readable entry points
+
+- [Homepage of this mirror](https://reewii-hub.github.io/reewii-open-data/)
+- [Sitemap](https://reewii-hub.github.io/reewii-open-data/sitemap.xml)
+- [Dataset catalogue and provenance](https://reewii.com/pages/open-data)
+
+## Persistent identifiers
+
+- Zenodo concept DOI: 10.5281/zenodo.25243603
+- Zenodo latest version DOI: 10.5281/zenodo.25290889
+- Harvard Dataverse: 10.7910/DVN/QESCI5
+- figshare: 10.6084/m9.figshare.35336998
+
+## How to cite
+
+ReeWii Open Data (2026). Furniture dimension and clearance reference tables. TREELEN INTERNATIONAL LIMITED. https://reewii.com/pages/open-data (CC BY 4.0)
+
+## Other copies of this dataset
+
+- https://reewii-open-data-explorer.netlify.app/
+- https://reewii-reewii-open-data-explorer.static.hf.space/
+- https://reewii-open-data.onrender.com/
+- https://reewii-open-data.pages.dev/
+- https://reewii-open-data.neocities.org/
+- https://reewii-open-data-explorer.vercel.app/
+- https://reewii-open-data.weebly.com/open-data.html
+- https://reewii-open-data.mystrikingly.com/
+- https://sites.google.com/view/reewii-open-data
+- https://reewiiin.substack.com/
+
+## Optional
+
+- [Why these standards exist](https://reewii.com/pages/open-data)
+- [Shop all furniture](https://reewii.com/collections/all)
