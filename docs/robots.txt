@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://reewii-hub.github.io/reewii-open-data/sitemap.xml

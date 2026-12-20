@@ -1,6 +1,6 @@
 # ReeWii Open Data
 
-> ReeWii Open Data is a free, openly licensed reference set of furniture dimensions, fit rules and clearance standards used for interior planning. It contains 24 tables (275 rows, 422 columns) published as CSV and a set of 25 short reference pages that answer one dimension question each, in 20-75 words, with the numbers and the rule of thumb.
+> ReeWii Open Data is a free, openly licensed reference set of furniture dimensions, fit rules and clearance standards used for interior planning. It contains 25 tables (287 rows) published as CSV and a set of 26 short reference pages that answer one dimension question each, in 20-75 words, with the numbers and the rule of thumb.
 
 This mirror: https://reewii-open-data.onrender.com/
 Canonical publisher (Shopify storefront): https://reewii.com/pages/open-data
@@ -33,6 +33,7 @@ License: CC BY 4.0. Attribution: ReeWii Open Data, https://reewii.com/pages/open
 - [Dining chair pull-out space](https://reewii.com/pages/dining-chair-pullout)
 - [Laundry appliance clearance](https://reewii.com/pages/laundry-clearance)
 - [Closet aisle width](https://reewii.com/pages/closet-aisle)
+- [Lighting placement heights: pendants, sconces, downlights](https://reewii.com/pages/lighting-placement)
 
 ## Data tables
 
@@ -70,7 +71,7 @@ License: CC BY 4.0. Attribution: ReeWii Open Data, https://reewii.com/pages/open
 ## Persistent identifiers
 
 - Zenodo concept DOI: 10.5281/zenodo.25243603
-- Zenodo latest version DOI: 10.5281/zenodo.25290889
+- Zenodo latest version DOI: 10.5281/zenodo.25448057 (v2.4.0, 25 tables)
 - Harvard Dataverse: 10.7910/DVN/QESCI5
 - figshare: 10.6084/m9.figshare.35336998
 
