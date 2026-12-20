@@ -50,6 +50,13 @@ Cite as:
 
 Release-by-release history, including the 4-table v1.0.0 first cut: https://reewii.com/pages/open-data-changelog
 
+## Decision pages
+
+Two pages built directly from these tables, each answering one question instead of listing everything:
+
+- **Apartment furniture clearance chart** — what actually fits in a studio, a 1-bed and a 2-bed. Worked from the clearance rows: a 10×10 ft room takes a full mattress with 18 in spare (R15) but not a king, which needs 124 in against 120 in available (R13). https://reewii.com/pages/apartment-furniture-clearance-chart
+- **ADA vs design guideline clearance** — where the mandatory minimum and the design convention differ, row by row. Widest gap: table edge to wall 42 in under the guideline read of P05 vs 60 in in P09 (18 in apart). Sharpest conflict: a 36 in counter surface sits 2 in above the ADA 902.3 limit of 34 in (B01 vs C06). https://reewii.com/pages/ada-vs-design-guideline-clearance
+
 ## Links
 
 - Dataset hub: https://reewii.com/pages/open-data

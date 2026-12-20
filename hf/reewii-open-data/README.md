@@ -1,119 +1,195 @@
----
+﻿---
 license: cc-by-4.0
 language:
-- en
-pretty_name: ReeWii Open Data - Furniture Sizing and Clearance Reference
+  - en
+pretty_name: ReeWii Open Data - furniture sizing and clearance
+version: 2.2.0
 size_categories:
-- n<1K
+  - n<1K
+task_categories:
+  - table-question-answering
 tags:
-- interior-design
-- furniture
-- home-improvement
-- spatial-planning
-- reference-data
-- measurements
-- accessibility
-source_datasets:
-- original
+  - furniture
+  - interior-design
+  - space-planning
+  - dimensions
+  - clearance
+  - tabular
+  - csv
+configs:
+  - config_name: furniture-clearances
+    data_files: data/furniture-clearances.csv
+  - config_name: mattress-sizes
+    data_files: data/mattress-sizes.csv
+  - config_name: sofa-seat-room
+    data_files: data/sofa-seat-room.csv
+  - config_name: dining-table-room
+    data_files: data/dining-table-room.csv
+  - config_name: wardrobe-closet-depth
+    data_files: data/wardrobe-closet-depth.csv
+  - config_name: rug-size-room
+    data_files: data/rug-size-room.csv
+  - config_name: coffee-table-room
+    data_files: data/coffee-table-room.csv
+  - config_name: tv-viewing-distance
+    data_files: data/tv-viewing-distance.csv
+  - config_name: kitchen-island-aisle
+    data_files: data/kitchen-island-aisle.csv
+  - config_name: desk-chair-clearance
+    data_files: data/desk-chair-clearance.csv
+  - config_name: bookshelf-depth
+    data_files: data/bookshelf-depth.csv
+  - config_name: curtain-rod-length
+    data_files: data/curtain-rod-length.csv
+  - config_name: dresser-clearance
+    data_files: data/dresser-clearance.csv
+  - config_name: nightstand-height
+    data_files: data/nightstand-height.csv
+  - config_name: sideboard-depth
+    data_files: data/sideboard-depth.csv
+  - config_name: wall-art-height
+    data_files: data/wall-art-height.csv
+  - config_name: doorway-stair-clearance
+    data_files: data/doorway-stair-clearance.csv
+  - config_name: bar-stool-height
+    data_files: data/bar-stool-height.csv
+  - config_name: bedroom-circulation
+    data_files: data/bedroom-circulation.csv
+  - config_name: bathroom-vanity-clearance
+    data_files: data/bathroom-vanity-clearance.csv
+  - config_name: crib-clearance
+    data_files: data/crib-clearance.csv
+  - config_name: dining-chair-pullout
+    data_files: data/dining-chair-pullout.csv
+  - config_name: laundry-clearance
+    data_files: data/laundry-clearance.csv
+  - config_name: closet-aisle
+    data_files: data/closet-aisle.csv
 ---
 
-# ReeWii Open Data - Furniture Sizing and Clearance Reference
+# ReeWii Open Data — 24 US furniture sizing and clearance datasets
 
-**ReeWii Open Data is a collection of 24 machine-readable reference tables covering furniture dimensions, room clearances, and spatial planning rules for residential interiors.** It contains 275 rows and 422 columns in total, published as plain CSV under CC BY 4.0. Every numeric value is tied to a named source: a section of US accessibility code, a federal regulation, a published standard, or a documented ReeWii editorial rule.
+![ReeWii Open Data](assets/reewii-cover-1128x568.jpg)
 
-The purpose is narrow and practical. When someone asks how much space is needed behind a dining chair, how high a pendant should hang over a table, or what walkway width a bedroom needs, the answer should be a number with a citation rather than a guess. This dataset exists so those numbers are quotable, diffable, and reusable in software.
+275 rows across 24 tables, for the two questions a room plan has to answer: how big is the piece, and how much floor does it cost once somebody uses it.
 
-## What is inside
+Each row carries a stable id (`F07`, `K03`, `A08`), the inputs it was computed from, the result, and a named clearance standard. Inputs and results sit in separate columns, so the arithmetic can be re-run instead of copied.
 
-Each file is one topic and each row is one rule. Units are US customary, with metric given in a separate column on every table.
+**DOI — cite this: [10.5281/zenodo.25243603](https://doi.org/10.5281/zenodo.25243603)** · data v2.2.0 (catalogue release v2.3.0) · 24 tables, 275 rows · CC BY 4.0 · last verified 2026-12-16
 
-| File | Rows | Columns |
-|---|---|---|
-| `furniture-clearances` | 23 | 12 |
-| `bedroom-circulation` | 15 | 19 |
-| `closet-aisle` | 15 | 15 |
-| `rug-size-room` | 14 | 19 |
-| `dining-chair-pullout` | 14 | 13 |
-| `bar-stool-height` | 13 | 16 |
-| `crib-clearance` | 13 | 19 |
-| `laundry-clearance` | 13 | 21 |
-| `dining-table-room` | 12 | 19 |
-| `wardrobe-closet-depth` | 12 | 20 |
-| `doorway-stair-clearance` | 12 | 22 |
-| `sofa-seat-room` | 10 | 21 |
-| `coffee-table-room` | 10 | 17 |
-| `kitchen-island-aisle` | 10 | 16 |
-| `bookshelf-depth` | 10 | 16 |
-| `bathroom-vanity-clearance` | 10 | 20 |
-| `wall-art-height` | 10 | 17 |
-| `mattress-sizes` | 9 | 21 |
-| `curtain-rod-length` | 9 | 17 |
-| `nightstand-height` | 9 | 16 |
-| `tv-viewing-distance` | 8 | 19 |
-| `desk-chair-clearance` | 8 | 16 |
-| `dresser-clearance` | 8 | 17 |
-| `sideboard-depth` | 8 | 14 |
+> **Cite as:** ReeWii. (2026). *ReeWii Open Data: 24 US furniture sizing and clearance datasets* (v2.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25243603
+>
+> That concept DOI always resolves to the newest release. Version-specific DOI for this data: 10.5281/zenodo.25290889. Do not cite 10.5281/zenodo.25243604 (16 tables, v2.0.0) — superseded snapshot. BibTeX, APA, MLA, Chicago: <https://reewii.com/pages/cite-reewii-open-data>
 
-## Column schema
+## Tables
 
-Every table starts with `id` and shares this core:
+| # | Dataset | Rows | File |
+| --- | --- | --- | --- |
+| 1 | Furniture Clearance & Dimension | 23 | `data/furniture-clearances.csv` |
+| 2 | Mattress Size & Room Fit | 9 | `data/mattress-sizes.csv` |
+| 3 | Sofa Seat & Room Fit | 10 | `data/sofa-seat-room.csv` |
+| 4 | Dining Table Seat & Room Fit | 12 | `data/dining-table-room.csv` |
+| 5 | Wardrobe & Closet Depth | 12 | `data/wardrobe-closet-depth.csv` |
+| 6 | Rug Size & Room Fit | 14 | `data/rug-size-room.csv` |
+| 7 | Coffee Table Size & Room Fit | 10 | `data/coffee-table-room.csv` |
+| 8 | TV Size & Viewing Distance | 8 | `data/tv-viewing-distance.csv` |
+| 9 | Kitchen Island Aisle | 10 | `data/kitchen-island-aisle.csv` |
+| 10 | Desk & Chair Clearance | 8 | `data/desk-chair-clearance.csv` |
+| 11 | Bookshelf Depth | 10 | `data/bookshelf-depth.csv` |
+| 12 | Curtain Rod & Panel | 9 | `data/curtain-rod-length.csv` |
+| 13 | Dresser Clearance | 8 | `data/dresser-clearance.csv` |
+| 14 | Nightstand Height | 9 | `data/nightstand-height.csv` |
+| 15 | Sideboard Depth | 8 | `data/sideboard-depth.csv` |
+| 16 | Wall Art Hanging Height | 10 | `data/wall-art-height.csv` |
+| 17 | Doorway, Stair & Corridor Clearance | 12 | `data/doorway-stair-clearance.csv` |
+| 18 | Bar Stool & Counter Height | 13 | `data/bar-stool-height.csv` |
+| 19 | Bedroom Circulation & Aisle | 15 | `data/bedroom-circulation.csv` |
+| 20 | Bathroom Vanity Clearance | 10 | `data/bathroom-vanity-clearance.csv` |
+| 21 | Crib Placement and Clearance | 13 | `data/crib-clearance.csv` |
+| 22 | Dining Chair Pull-Out | 14 | `data/dining-chair-pullout.csv` |
+| 23 | Laundry Appliance Clearance | 13 | `data/laundry-clearance.csv` |
+| 24 | Closet Aisle Width | 15 | `data/closet-aisle.csv` |
 
-| Column | Meaning |
-|---|---|
-| `id` | Stable row identifier, safe to join against |
-| `item` | The furniture piece or space being measured |
-| `dimension_type` | What the number describes, for example clearance or walkway |
-| `unit` | Unit of the primary value |
-| `min_value`, `recommended_value`, `max_value` | Numeric bounds, where applicable |
-| `constraint_condition` | The situation the rule applies to |
-| `source_type` | One of `ada_code`, `regulation`, `published_standard`, `industry_standard`, `reewii_constant` |
-| `source_ref` | Section, part, or standard clause |
-| `source_url` | Link to the primary source |
-| `last_verified` | Date the value was last checked against its source |
+## Each table has its own page
 
-The `source_type` column is the part that matters most for downstream use. It separates legally binding requirements from editorial judgment, so a consumer of the data can filter to code-backed rows only, or keep the practical ranges alongside them.
+The CSV is the data; the page is the explainer, with the field dictionary, a worked example and the source behind every row. Cite the page when you need the reasoning, the CSV when you need the numbers.
 
-## How to use it
+| Dataset | Page |
+| --- | --- |
+| Furniture Clearance & Dimension | <https://reewii.com/pages/furniture-clearance-dimensions> |
+| Mattress Size & Room Fit | <https://reewii.com/pages/mattress-sizes> |
+| Sofa Seat & Room Fit | <https://reewii.com/pages/sofa-sizes> |
+| Dining Table Seat & Room Fit | <https://reewii.com/pages/dining-table-sizes> |
+| Wardrobe & Closet Depth | <https://reewii.com/pages/closet-depth-sizes> |
+| Rug Size & Room Fit | <https://reewii.com/pages/rug-sizes> |
+| Coffee Table Size & Room Fit | <https://reewii.com/pages/coffee-table-sizes> |
+| TV Size & Viewing Distance | <https://reewii.com/pages/tv-size-viewing-distance> |
+| Kitchen Island Aisle | <https://reewii.com/pages/kitchen-island-aisle-width> |
+| Desk & Chair Clearance | <https://reewii.com/pages/desk-chair-clearance> |
+| Bookshelf Depth | <https://reewii.com/pages/bookshelf-depth-sizes> |
+| Curtain Rod & Panel | <https://reewii.com/pages/curtain-rod-length> |
+| Dresser Clearance | <https://reewii.com/pages/dresser-clearance> |
+| Nightstand Height | <https://reewii.com/pages/nightstand-height> |
+| Sideboard Depth | <https://reewii.com/pages/sideboard-depth> |
+| Wall Art Hanging Height | <https://reewii.com/pages/wall-art-hanging-height> |
+| Doorway, Stair & Corridor Clearance | <https://reewii.com/pages/doorway-stair-clearance> |
+| Bar Stool & Counter Height | <https://reewii.com/pages/bar-stool-height> |
+| Bedroom Circulation & Aisle | <https://reewii.com/pages/bedroom-circulation> |
+| Bathroom Vanity Clearance | <https://reewii.com/pages/bathroom-vanity-clearance> |
+| Crib Placement and Clearance | <https://reewii.com/pages/crib-clearance> |
+| Dining Chair Pull-Out | <https://reewii.com/pages/dining-chair-pullout> |
+| Laundry Appliance Clearance | <https://reewii.com/pages/laundry-clearance> |
+| Closet Aisle Width | <https://reewii.com/pages/closet-aisle> |
 
-Load a single table without downloading the repository:
+## How rows are sourced
+
+Every row is tagged, and the tag is part of the data rather than a footnote:
+
+- `published_standard`, `industry_standard`, `published_guidance` — figures from published planning guidance such as NKBA kitchen aisles, ergonomic desk depth, or gallery hanging height.
+- `code` — US accessibility code (ADA 2010 Standards 403.5.1, 304.3, 305.3) or a US federal regulation (Fair Housing Act 24 CFR 100.205).
+- `reewii_standard` — constants we added and label as ours, such as six inches of hand clearance in front of an open drawer.
+
+`SOURCES.md` lists the link behind each file; `datasets.json` carries the per-file metadata and row count.
+
+## Usage
 
 ```python
 import pandas as pd
 
-url = "https://huggingface.co/datasets/reewii/open-data/resolve/main/data/sofa-seat-room.csv"
-df = pd.read_csv(url)
+df = pd.read_csv("hf://datasets/reewii/reewii-open-data/data/kitchen-island-aisle.csv")
+df[["id", "scenario", "room_span_in", "source_type"]].head()
 ```
 
-Filter to code-backed rows only:
+Typical questions these tables answer directly:
 
-```python
-code_rows = df[df["source_type"] == "ada_code"]
-```
+- "How much wall does a 60-inch dresser need?" — `dresser-clearance`, row `S03`.
+- "What aisle do I need around a kitchen island that seats three?" — `kitchen-island-aisle`, row `Q07`.
+- "How wide should curtain panels be for a 60-inch window?" — `curtain-rod-length`, row `R04`.
 
-A typed reader is also published, with identical table names, on npm and PyPI as `reewii-open-data`.
+## Licence and citation
 
-## Sources and verification
+Data files are CC BY 4.0. Row ids are stable; what moves is the verification date.
 
-Rows derive from the 2010 ADA Standards for Accessible Design, US federal regulations including 24 CFR and 28 CFR parts, published industry standards, and ReeWii's own measurement work. Source references are quoted at section level rather than cited generically, and each row carries the date it was last verified. Corrections are welcome as issues on the repository.
-
-## License
-
-Data is released under Creative Commons Attribution 4.0 International. Code in the companion packages is MIT. Attribution should name ReeWii and link to this dataset page.
-
-## Citation
+Cite with the concept DOI, which always resolves to the newest release:
 
 ```
-ReeWii. (2026). ReeWii Open Data - Furniture Sizing and Clearance Reference (v2.2.0)
-[Data set]. Zenodo. https://doi.org/10.5281/zenodo.25290889
+ReeWii. (2026). ReeWii Open Data: 24 US furniture sizing and clearance datasets (v2.2.0)
+[Data set]. Zenodo. https://doi.org/10.5281/zenodo.25243603
 ```
 
-Archived copies with permanent identifiers:
+Version-specific DOI for this data (v2.2.0): `10.5281/zenodo.25290889`. Do not cite `10.5281/zenodo.25243604` (16 tables, v2.0.0) or figshare `10.6084/m9.figshare.35336998` — both are superseded snapshots of an earlier, smaller set. `CITATION.cff` in the source repository is authoritative, and BibTeX / APA / MLA / Chicago are on <https://reewii.com/pages/cite-reewii-open-data>.
 
-- Zenodo concept DOI: `10.5281/zenodo.25243603`
-- Harvard Dataverse: `10.7910/DVN/QESCI5`
-- GitHub: `https://github.com/REEWII-hub/reewii-open-data`
-- Canonical site: `https://reewii.com/pages/open-data`
+Source repository: <https://github.com/REEWII-hub/reewii-open-data> · Landing page with field dictionaries: <https://reewii.com/pages/open-data>
 
-## Maintainer
+Two decision pages built from these tables, one question each:
 
-Published by ReeWii, an interiors and home furnishing studio. Questions and correction requests go through the repository issue tracker.
+- **Apartment furniture clearance chart** — studio, 1-bed and 2-bed layouts, worked from the clearance rows: a 10×10 ft room takes a full mattress with 18 in spare (R15) but not a king (R13 needs 124 in, 120 in available). <https://reewii.com/pages/apartment-furniture-clearance-chart>
+- **ADA vs design guideline clearance** — mandatory minimum vs design convention, row by row: table edge to wall 42 in in P05 against 60 in in P09 (18 in apart); a 36 in counter surface sits 2 in above the ADA 902.3 limit of 34 in (B01 vs C06). <https://reewii.com/pages/ada-vs-design-guideline-clearance>
+
+Same files, same row ids, elsewhere:
+
+- Archival copy with DOI **10.5281/zenodo.25243603**: <https://doi.org/10.5281/zenodo.25243603>
+- Archival copy with DOI **10.7910/DVN/QESCI5** in Harvard Dataverse: <https://dataverse.harvard.edu/dataset.xhtml?persistentId=doi:10.7910/DVN/QESCI5>
+- Kaggle mirror: <https://www.kaggle.com/datasets/reewiishop/reewii-open-data>
+- Source of truth: <https://github.com/REEWII-hub/reewii-open-data>
+
