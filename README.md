@@ -1,20 +1,20 @@
 # ReeWii Open Data — US Furniture Dimension and Clearance Datasets
 
-**DOI — cite this: [10.5281/zenodo.25243603](https://doi.org/10.5281/zenodo.25243603)** · data v2.2.0 (catalogue release v2.3.0) · 24 tables, 275 rows · CC BY 4.0 · last verified 2026-12-16
+**DOI — cite this: [10.5281/zenodo.25243603](https://doi.org/10.5281/zenodo.25243603)** · data v2.4.0 · 25 tables, 287 rows · CC BY 4.0 · last verified 2026-12-16
 
-> **Cite as:** ReeWii. (2026). *ReeWii Open Data: 24 US furniture sizing and clearance datasets* (v2.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25243603
+> **Cite as:** ReeWii. (2026). *ReeWii Open Data: 25 US furniture sizing and clearance datasets* (v2.4.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25243603
 >
-> That concept DOI always resolves to the newest release. Version-specific DOI for this data: 10.5281/zenodo.25290889. Do not cite 10.5281/zenodo.25243604 (16 tables, v2.0.0) or figshare 10.6084/m9.figshare.35336998 — both are superseded snapshots. BibTeX, APA, MLA, Chicago: https://reewii.com/pages/cite-reewii-open-data
+> That concept DOI always resolves to the newest release. Version-specific DOI for v2.4.0: 10.5281/zenodo.25448057 (v2.2.0, 24 tables: 10.5281/zenodo.25290889 — superseded). Do not cite 10.5281/zenodo.25243604 (16 tables, v2.0.0) or figshare 10.6084/m9.figshare.35336998 — both are superseded snapshots. BibTeX, APA, MLA, Chicago: https://reewii.com/pages/cite-reewii-open-data
 
 ## What this is
 
-24 machine-readable tables (275 rows) covering furniture dimensions and the clearance each piece needs in use, for US residential interiors. Units are inches.
+25 machine-readable tables (287 rows) covering furniture dimensions and the clearance each piece needs in use, for US residential interiors. Units are inches.
 
 Most furniture specifications describe the closed dimension: a 60 inch dresser is 60 inches until the drawer is pulled out and it becomes 78. This dataset carries both the closed dimension and the in-use dimension, plus the clearance required on each side for circulation, opening, and access.
 
 ## Files
 
-`sizing/` contains 24 CSV files, one per category:
+`data/` contains 25 CSV files, one per category:
 
 bar-stool-height, bathroom-vanity-clearance, bedroom-circulation, bookshelf-depth, chair-pullout, closet-aisle, closet-depth-sizes, coffee-table-sizes, crib-clearance, curtain-rod-length, desk-chair-clearance, dining-table-sizes, doorway-stair-clearance, dresser-clearance, furniture-clearance-dimensions, kitchen-island-aisle-width, laundry-clearance, mattress-sizes, nightstand-height, rug-sizes, sideboard-depth, sofa-sizes, tv-size-viewing-distance, wall-art-hanging-height
 
@@ -38,10 +38,10 @@ US residential interiors only, inches only, no metric conversion. Not a complian
 
 ## Versions and citation
 
-- Catalogue release **v2.3.0** — 24 tables, 275 rows (documentation-only bump over v2.2.0)
-- Data release **v2.2.0** — the numbers above, last verified 2026-12-16
+- Release **v2.4.0** — 25 tables, 287 rows (lighting placement table added, deposited on Zenodo)
+- Data release **v2.4.0** — the numbers above, last verified 2026-12-20
 - Concept DOI (always newest): 10.5281/zenodo.25243603
-- Version DOI for v2.2.0: 10.5281/zenodo.25290889
+- Version DOI for v2.4.0: 10.5281/zenodo.25448057
 - Superseded, do not cite: 10.5281/zenodo.25243604 (v2.0.0, 16 tables), figshare 10.6084/m9.figshare.35336998 (16-table snapshot)
 
 Cite as:
