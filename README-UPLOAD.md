@@ -1,6 +1,10 @@
 # ReeWii Open Data — US Furniture Dimension and Clearance Datasets
 
-Version 2.2.0 | 2026-12-16 | CC BY 4.0
+**DOI — cite this: [10.5281/zenodo.25243603](https://doi.org/10.5281/zenodo.25243603)** · data v2.2.0 (catalogue release v2.3.0) · 24 tables, 275 rows · CC BY 4.0 · last verified 2026-12-16
+
+> **Cite as:** ReeWii. (2026). *ReeWii Open Data: 24 US furniture sizing and clearance datasets* (v2.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25243603
+>
+> That concept DOI always resolves to the newest release. Version-specific DOI for this data: 10.5281/zenodo.25290889. Do not cite 10.5281/zenodo.25243604 (16 tables, v2.0.0) or figshare 10.6084/m9.figshare.35336998 — both are superseded snapshots. BibTeX, APA, MLA, Chicago: https://reewii.com/pages/cite-reewii-open-data
 
 ## What this is
 
@@ -34,12 +38,17 @@ US residential interiors only, inches only, no metric conversion. Not a complian
 
 ## Versions and citation
 
-- Concept DOI: 10.5281/zenodo.25243603
-- This version: 10.5281/zenodo.25290889 (v2.2.0)
+- Catalogue release **v2.3.0** — 24 tables, 275 rows (documentation-only bump over v2.2.0)
+- Data release **v2.2.0** — the numbers above, last verified 2026-12-16
+- Concept DOI (always newest): 10.5281/zenodo.25243603
+- Version DOI for v2.2.0: 10.5281/zenodo.25290889
+- Superseded, do not cite: 10.5281/zenodo.25243604 (v2.0.0, 16 tables), figshare 10.6084/m9.figshare.35336998 (16-table snapshot)
 
 Cite as:
 
-> ReeWii Open Data (2026). Furniture dimension and clearance datasets for US homes, v2.2.0. Zenodo. DOI 10.5281/zenodo.25290889.
+> ReeWii. (2026). ReeWii Open Data: 24 US furniture sizing and clearance datasets (v2.2.0) [Data set]. Zenodo. https://doi.org/10.5281/zenodo.25243603
+
+Release-by-release history, including the 4-table v1.0.0 first cut: https://reewii.com/pages/open-data-changelog
 
 ## Links
 

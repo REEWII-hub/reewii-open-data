@@ -16,6 +16,17 @@ date-released: "2026-12-16"
 license: CC-BY-4.0
 repository-code: "https://github.com/REEWII-hub/reewii-open-data"
 url: "https://reewii.com/pages/open-data"
+doi: "10.5281/zenodo.25243603"
+identifiers:
+  - type: doi
+    value: 10.5281/zenodo.25243603
+    description: "Concept DOI for ReeWii Open Data; always resolves to the newest release."
+  - type: doi
+    value: 10.5281/zenodo.25290889
+    description: "Version DOI for data release v2.2.0 (24 tables, 275 rows)."
+  - type: url
+    value: "https://reewii.com/pages/cite-reewii-open-data"
+    description: "BibTeX, APA, MLA and Chicago formats."
 keywords:
   - furniture dimensions
   - closet dimensions
