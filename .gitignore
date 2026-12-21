@@ -7,3 +7,5 @@
 .indexnow_key
 .cloudflare_token
 .cloudflare_account
+.zenodo_token
+.neocities_cred

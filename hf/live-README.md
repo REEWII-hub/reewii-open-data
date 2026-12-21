@@ -169,6 +169,6 @@ Source repository: <https://github.com/REEWII-hub/reewii-open-data> · Landing p
 Same files, same row ids, elsewhere:
 
 - Archival copy with DOI **10.5281/zenodo.25243603**: <https://doi.org/10.5281/zenodo.25243603>
-- (Harvard Dataverse copy withdrawn in December 2026 (content type not supported there) — not citable)
+- Archival copy with DOI **10.7910/DVN/QESCI5** in Harvard Dataverse — **withdrawn in December 2026** at the repository's request (content type not supported there); do not cite that DOI.
 - Kaggle mirror: <https://www.kaggle.com/datasets/reewiishop/reewii-open-data>
 - Source of truth: <https://github.com/REEWII-hub/reewii-open-data>

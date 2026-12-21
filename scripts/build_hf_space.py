@@ -1,4 +1,4 @@
-﻿import json, os, html, shutil
+import json, os, html, shutil
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "dist", "hf-space")
@@ -48,11 +48,11 @@ index = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ReeWii Open Data Explorer - furniture dimensions and clearance</title>
-<meta name="description" content="Browse 24 open tables of US furniture dimensions and the clearance each piece needs: wall, walkway, door and aisle. CC BY 4.0, sourced row by row.">
+<meta name="description" content="Browse 25 open tables of US furniture dimensions and the clearance each piece needs: wall, walkway, door and aisle. CC BY 4.0, sourced row by row.">
 <link rel="canonical" href="https://reewii.com/pages/open-data">
 <meta property="og:type" content="website">
 <meta property="og:title" content="ReeWii Open Data Explorer">
-<meta property="og:description" content="24 tables of US furniture dimensions and the clearance each piece needs. Every row names its source.">
+<meta property="og:description" content="25 tables of US furniture dimensions and the clearance each piece needs. Every row names its source.">
 <meta property="og:url" content="https://reewii.com/pages/open-data">
 <script type="application/ld+json">__JSONLD__</script>
 <style>
@@ -101,7 +101,7 @@ index = """<!doctype html>
   the walkway behind the chair, the drawer that has to open, the aisle an island costs. Every row names where its number
   came from.</p>
   <ul class="facts">
-    <li><b>24</b>tables</li>
+    <li><b>25</b>tables</li>
     <li><b>__TOTAL_ROWS__</b>rows</li>
     <li><b>CC BY 4.0</b>licence</li>
     <li><b>6</b>source tiers</li>
@@ -116,12 +116,12 @@ index = """<!doctype html>
   </section>
 </main>
 <section class="alltables">
-  <h3>All 24 tables and their field dictionaries</h3>
+  <h3>All 25 tables and their field dictionaries</h3>
   __TABLE_LINKS__
 </section>
 <footer>
   Full field dictionaries, source tiers and worked examples: <a href="https://reewii.com/pages/open-data" target="_blank" rel="noopener">reewii.com/pages/open-data</a>.
-  Same data on <a href="https://doi.org/10.7910/DVN/QESCI5" target="_blank" rel="noopener">Harvard Dataverse</a>,
+  Same data in Zenodo (the Harvard Dataverse copy was withdrawn in December 2026),
   <a href="https://doi.org/10.5281/zenodo.25290889" target="_blank" rel="noopener">Zenodo</a>,
   <a href="https://www.kaggle.com/datasets/reewiishop/reewii-open-data" target="_blank" rel="noopener">Kaggle</a> and
   <a href="https://github.com/REEWII-hub/reewii-open-data" target="_blank" rel="noopener">GitHub</a>.
@@ -209,9 +209,9 @@ jsonld = {
     "@context": "https://schema.org",
     "@type": "Dataset",
     "name": "ReeWii Open Data Explorer",
-    "description": "24 tables of US furniture dimensions and the clearance each piece needs, with the source of every row.",
+    "description": "25 tables of US furniture dimensions and the clearance each piece needs, with the source of every row.",
     "url": "https://reewii.com/pages/open-data",
-    "identifier": "10.7910/DVN/QESCI5",
+    "identifier": "10.5281/zenodo.25448057",
     "license": "https://creativecommons.org/licenses/by/4.0/",
     "isAccessibleForFree": True,
     "keywords": ["furniture dimensions", "clearance", "mattress sizes", "room layout", "ADA clearance"],
@@ -228,7 +228,7 @@ jsonld = {
         },
     },
     "sameAs": [
-        "https://doi.org/10.7910/DVN/QESCI5",
+        "https://doi.org/10.5281/zenodo.25243603",
         "https://doi.org/10.5281/zenodo.25290889",
         "https://doi.org/10.5281/zenodo.25243603",
         "https://doi.org/10.6084/m9.figshare.35336998",
@@ -261,12 +261,12 @@ sdk: static
 app_file: index.html
 pinned: false
 license: cc-by-4.0
-short_description: Browse 24 open tables of furniture dimensions and clearance
+short_description: Browse 25 open tables of furniture dimensions and clearance
 ---
 
 # ReeWii Open Data Explorer
 
-A static browser for the **ReeWii Open Data** tables: 24 tables, {rows} rows, covering US furniture
+A static browser for the **ReeWii Open Data** tables: 25 tables, {rows} rows, covering US furniture
 dimensions and the clearance each piece needs once it is in use - the walkway behind the chair, the drawer
 that has to open, the aisle a kitchen island costs.
 
@@ -276,7 +276,7 @@ back to the code, standard, industry chart or editorial rule it came from.
 ## Links
 
 - Field dictionaries and worked examples: https://reewii.com/pages/open-data
-- Harvard Dataverse (DOI): https://doi.org/10.7910/DVN/QESCI5
+- Harvard Dataverse (DOI): withdrawn December 2026, not citable - use the Zenodo DOI above
 - Zenodo (DOI): https://doi.org/10.5281/zenodo.25290889
 - Kaggle: https://www.kaggle.com/datasets/reewiishop/reewii-open-data
 - GitHub (source of truth, validator, changelog): https://github.com/REEWII-hub/reewii-open-data
