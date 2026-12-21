@@ -22,7 +22,7 @@ back to the code, standard, industry chart or editorial rule it came from.
 ## Links
 
 - Field dictionaries and worked examples: https://reewii.com/pages/open-data
-- Harvard Dataverse (DOI): https://doi.org/10.7910/DVN/QESCI5
+- Harvard Dataverse: copy withdrawn in December 2026 (content type not supported there) - not citable
 - Zenodo (DOI): https://doi.org/10.5281/zenodo.25290889
 - Kaggle: https://www.kaggle.com/datasets/reewiishop/reewii-open-data
 - GitHub (source of truth, validator, changelog): https://github.com/REEWII-hub/reewii-open-data
