@@ -71,7 +71,7 @@ configs:
 
 ![ReeWii Open Data](assets/reewii-cover-1128x568.jpg)
 
-275 rows across 24 tables, for the two questions a room plan has to answer: how big is the piece, and how much floor does it cost once somebody uses it.
+287 rows across 25 tables, for the two questions a room plan has to answer: how big is the piece, and how much floor does it cost once somebody uses it.
 
 Each row carries a stable id (`F07`, `K03`, `A08`), the inputs it was computed from, the result, and a named clearance standard. Inputs and results sit in separate columns, so the arithmetic can be re-run instead of copied.
 

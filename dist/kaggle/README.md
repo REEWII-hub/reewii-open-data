@@ -1,4 +1,4 @@
-24 tables and 275 rows covering US furniture dimensions and the clearance each piece needs once it is used, not just when it is closed.
+25 tables and 287 rows covering US furniture dimensions and the clearance each piece needs once it is used, not just when it is closed.
 
 ## Why it is different
 

@@ -1,6 +1,6 @@
 # reewii-open-data
 
-US furniture dimensions and clearance data as plain CSV: **24 tables, 275 rows, inches, no dependencies.**
+US furniture dimensions and clearance data as plain CSV: **25 tables, 287 rows, inches, no dependencies.**
 
 Most furniture specs stop at the product. A 60 inch dresser is 60 inches until the drawer is pulled out and it becomes 78. This package carries both numbers, plus the clearance each piece needs so a room still works after the furniture is in it.
 
@@ -52,7 +52,7 @@ console.log(rugs[0].rug_min_width_in, rugs[0].rug_min_depth_in);
 | `wardrobe-closet-depth` | 10 | hanging depth by garment type |
 | `bookshelf-depth` | 10 | shelf depth by item type |
 | `furniture-clearances` | 35 | one row per piece, all clearances |
-| ... | | 24 tables in total, run `list()` |
+| ... | | 25 tables in total, run `list()` |
 
 ## Every row says where the number comes from
 
@@ -72,8 +72,8 @@ US residential interiors, inches only, no metric conversion. Not a compliance ch
 ## Cite
 
 ```
-ReeWii Open Data (2026). Furniture dimension and clearance datasets for US homes, v2.2.0.
-DOI 10.5281/zenodo.25290889
+ReeWii Open Data (2026). Furniture dimension and clearance datasets for US homes, v2.4.0.
+DOI 10.5281/zenodo.25448057
 ```
 
 Concept DOI: `10.5281/zenodo.25243603`

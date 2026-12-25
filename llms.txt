@@ -1,6 +1,6 @@
 # ReeWii Open Data
 
-> ReeWii Open Data is a free, openly licensed reference set of furniture dimensions, fit rules and clearance standards used for interior planning. It contains 24 tables (275 rows, 422 columns) published as CSV and a set of 25 short reference pages that answer one dimension question each, in 20-75 words, with the numbers and the rule of thumb.
+> ReeWii Open Data is a free, openly licensed reference set of furniture dimensions, fit rules and clearance standards used for interior planning. It contains 25 tables (287 rows, 438 columns) published as CSV and a set of 25 short reference pages that answer one dimension question each, in 20-75 words, with the numbers and the rule of thumb.
 
 This mirror: https://reewii-hub.github.io/reewii-open-data/
 Canonical publisher (Shopify storefront): https://reewii.com/pages/open-data
@@ -70,8 +70,8 @@ License: CC BY 4.0. Attribution: ReeWii Open Data, https://reewii.com/pages/open
 ## Persistent identifiers
 
 - Zenodo concept DOI: 10.5281/zenodo.25243603
-- Zenodo latest version DOI: 10.5281/zenodo.25290889
-- Harvard Dataverse: copy withdrawn December 2026 (content type not supported there) - not citable
+- Zenodo latest version DOI: 10.5281/zenodo.25448057
+- Harvard Dataverse: copy withdrawn in December 2026 (content type not supported there) — not citable
 - figshare: 10.6084/m9.figshare.35336998
 
 ## How to cite
