@@ -1,0 +1,45 @@
+{
+  "name": "ReeWii Bunk Bed Clearance and Guardrail Dataset",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "publisher": {
+    "name": "ReeWii",
+    "url": "https://reewii.com"
+  },
+  "homepage": "https://reewii.com/pages/bunk-bed-clearance",
+  "repository": "https://github.com/REEWII-hub/reewii-open-data",
+  "generated_at": "2026-12-27",
+  "row_count": 14,
+  "fields": [
+    "id",
+    "scenario",
+    "lower_mattress_in",
+    "upper_mattress_in",
+    "lower_foundation_in",
+    "upper_foundation_in",
+    "bunk_gap_in",
+    "ceiling_height_in",
+    "upper_mattress_top_in",
+    "ceiling_gap_in",
+    "guardrail_above_mattress_in",
+    "frame_opening_in",
+    "ladder",
+    "verdict",
+    "risk_class",
+    "note",
+    "source_type",
+    "source_ref",
+    "source_url",
+    "last_verified"
+  ],
+  "description": "Bunk gap, ceiling gap, guardrail height, frame openings and ladder: which combinations pass the federal bunk rule and which only fall short on comfort.",
+  "keywords": [
+    "bunk bed clearance",
+    "guardrail height",
+    "bunk gap",
+    "16 CFR 1213",
+    "loft bed",
+    "ceiling height"
+  ],
+  "citation": "ReeWii Open Data (2026). ReeWii Bunk Bed Clearance and Guardrail Dataset, v1.0.0. CC-BY-4.0."
+}
