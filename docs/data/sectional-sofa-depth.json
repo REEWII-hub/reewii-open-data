@@ -1,0 +1,46 @@
+{
+  "name": "ReeWii Sectional Sofa Depth and Room Fit Dataset",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "publisher": {
+    "name": "ReeWii",
+    "url": "https://reewii.com"
+  },
+  "homepage": "https://reewii.com/pages/sectional-sofa-depth",
+  "repository": "https://github.com/REEWII-hub/reewii-open-data",
+  "generated_at": "2026-12-27",
+  "row_count": 14,
+  "fields": [
+    "id",
+    "scenario",
+    "layout",
+    "seat_depth_in",
+    "back_rest_in",
+    "overall_depth_in",
+    "chaise_depth_in",
+    "wall_gap_in",
+    "coffee_table_gap_in",
+    "walkway_in",
+    "need_room_depth_in",
+    "room_depth_in",
+    "slack_in",
+    "fit_band",
+    "verdict",
+    "note",
+    "source_type",
+    "source_ref",
+    "source_url",
+    "fit_rule_source",
+    "last_verified"
+  ],
+  "description": "Seat depth, back rest and the three gaps that decide whether a sectional fits a given room depth.",
+  "keywords": [
+    "sectional sofa depth",
+    "seat depth",
+    "chaise depth",
+    "room fit",
+    "coffee table gap",
+    "walkway"
+  ],
+  "citation": "ReeWii Open Data (2026). ReeWii Sectional Sofa Depth and Room Fit Dataset, v1.0.0. CC-BY-4.0."
+}
