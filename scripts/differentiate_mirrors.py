@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "docs", "index.html")
 OUT = os.path.join(ROOT, "dist", "mirrors")
 
-TODAY = "2026-12-25"
+TODAY = "2026-12-27"
 
 # key -> (base url, short label, edition note)
 SITES = {
@@ -34,7 +34,7 @@ SITES = {
         "Edition note: this copy is served straight out of the public repository "
         "REEWII-hub/reewii-open-data, so the tables on screen match the CSV files in the "
         "same commit. Anyone who wants to check how a number was produced can walk the "
-        "commit history sitting next to this page. Release 2.4.0, 287 rows, CC BY 4.0.",
+        "commit history sitting next to this page. Release 2.5.0, 331 rows, CC BY 4.0.",
     ),
     "netlify": (
         "https://reewii-open-data-explorer.netlify.app/",
@@ -42,7 +42,7 @@ SITES = {
         "Edition note: Netlify rebuilds this copy from the same repository on every table "
         "change. It is here because GitHub Pages is slow or unreachable on some office "
         "networks, and a furniture planner should not need a fast connection to read a "
-        "clearance figure. Same 25 tables, same 287 rows, same CC BY 4.0 terms as the "
+        "clearance figure. Same 28 tables, same 331 rows, same CC BY 4.0 terms as the "
         "Zenodo release.",
     ),
     "render": (
@@ -51,7 +51,7 @@ SITES = {
         "Edition note: Render hosts this mirror as a static service wired to the repository, "
         "so it moves in step with the release tags. Tables are read client side from the "
         "bundled CSV files, which means the page works even when the query string is "
-        "stripped by a proxy. Data version 2.4.0, 438 columns, CC BY 4.0.",
+        "stripped by a proxy. Data version 2.5.0, 496 columns, CC BY 4.0.",
     ),
     "cfpages": (
         "https://reewii-open-data.pages.dev/",
@@ -66,9 +66,9 @@ SITES = {
         "https://reewii-open-data.neocities.org/",
         "Neocities",
         "Edition note: Neocities is a hand-uploaded copy, kept as a plain static snapshot "
-        "with no build step and no JavaScript framework - just the directory, the 25 tables "
+        "with no build step and no JavaScript framework - just the directory, the 28 tables "
         "and the CSV files they load. If a future redesign ever breaks the main explorer, "
-        "this page should still open. Snapshot taken at release 2.4.0, CC BY 4.0.",
+        "this page should still open. Snapshot taken at release 2.5.0, CC BY 4.0.",
     ),
     "vercel": (
         "https://reewii-open-data-explorer.vercel.app/",
@@ -76,7 +76,7 @@ SITES = {
         "Edition note: this Vercel deployment is the copy used for load testing the "
         "explorer, so it usually runs a few days ahead of the public directory. The data "
         "itself is never edited here: every table is pulled from the same release archive "
-        "that feeds Zenodo and figshare. 287 rows, 438 columns, CC BY 4.0.",
+        "that feeds Zenodo and figshare. 331 rows, 496 columns, CC BY 4.0.",
     ),
     "hf": (
         "https://reewii-reewii-open-data-explorer.static.hf.space/",
