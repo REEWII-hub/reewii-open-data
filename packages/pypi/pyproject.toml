@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "reewii-open-data"
-version = "2.4.0"
-description = "US furniture dimensions and clearance data - 25 tables, 287 rows, inches. Closed size plus the clearance each piece needs in use."
+version = "2.5.0"
+description = "US furniture dimensions and clearance data - 28 tables, 331 rows, inches. Closed size plus the clearance each piece needs in use."
 readme = "README.md"
 requires-python = ">=3.8"
 license = { text = "CC-BY-4.0" }
