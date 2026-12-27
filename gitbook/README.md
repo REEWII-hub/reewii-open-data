@@ -1,7 +1,7 @@
 # ReeWii Open Data
 
 Open reference dataset of US furniture dimensions, room clearances and fit guidance.
-28 tables, 331 rows, 438 columns, licensed CC BY 4.0.
+28 tables, 331 rows, 496 columns, licensed CC BY 4.0.
 
 * Canonical dataset index: https://reewii.com/pages/open-data
 * DOI (concept): https://doi.org/10.5281/zenodo.25243603
