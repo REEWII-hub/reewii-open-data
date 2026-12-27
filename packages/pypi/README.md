@@ -17,7 +17,7 @@ pip install reewii-open-data
 ```python
 import reewii_open_data as rod
 
-rod.list_tables()               # 25 table names
+rod.list_tables()               # 28 table names
 rod.table('rug-size-room')      # rows as dicts, numeric cells coerced
 rod.columns('rug-size-room')    # column names
 rod.meta()                      # version, license, DOI, tables, rows
