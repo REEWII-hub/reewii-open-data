@@ -1,6 +1,6 @@
 # ReeWii Open Data
 
-> ReeWii Open Data is a free, openly licensed reference set of furniture dimensions, fit rules and clearance standards used for interior planning. It contains 28 tables (331 rows, 438 columns) published as CSV and a set of 25 short reference pages that answer one dimension question each, in 20-75 words, with the numbers and the rule of thumb.
+> ReeWii Open Data is a free, openly licensed reference set of furniture dimensions, fit rules and clearance standards used for interior planning. It contains 28 tables (331 rows, 496 columns) published as CSV and a set of 25 short reference pages that answer one dimension question each, in 20-75 words, with the numbers and the rule of thumb.
 
 This mirror: https://reewii-hub.github.io/reewii-open-data/
 Canonical publisher (Shopify storefront): https://reewii.com/pages/open-data
@@ -60,6 +60,9 @@ License: CC BY 4.0. Attribution: ReeWii Open Data, https://reewii.com/pages/open
 - [Washer and dryer clearance](https://reewii-hub.github.io/reewii-open-data/data/laundry-clearance.csv)
 - [Closet aisle width](https://reewii-hub.github.io/reewii-open-data/data/closet-aisle.csv)
 - [Wardrobe and closet depth standards](https://reewii-hub.github.io/reewii-open-data/data/wardrobe-closet-depth.csv)
+- [Sectional Sofa Depth and Room Fit](https://reewii-hub.github.io/reewii-open-data/data/sectional-sofa-depth.csv)
+- [Bunk Bed Clearance and Guardrail](https://reewii-hub.github.io/reewii-open-data/data/bunk-bed-clearance.csv)
+- [Outdoor Furniture Cover Size](https://reewii-hub.github.io/reewii-open-data/data/outdoor-cover-size.csv)
 
 ## Machine-readable entry points
 
