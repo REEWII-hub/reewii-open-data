@@ -1,0 +1,41 @@
+{
+  "name": "ReeWii Outdoor Furniture Cover Size Dataset",
+  "version": "1.0.0",
+  "license": "CC-BY-4.0",
+  "publisher": {
+    "name": "ReeWii",
+    "url": "https://reewii.com"
+  },
+  "homepage": "https://reewii.com/pages/outdoor-cover-size",
+  "repository": "https://github.com/REEWII-hub/reewii-open-data",
+  "generated_at": "2026-12-27",
+  "row_count": 16,
+  "fields": [
+    "id",
+    "furniture_type",
+    "furniture_w_in",
+    "furniture_d_in",
+    "furniture_h_in",
+    "cover_w_in",
+    "cover_d_in",
+    "cover_h_in",
+    "slack_per_side_in",
+    "drop_in",
+    "fit_band",
+    "verdict",
+    "note",
+    "source_type",
+    "source_ref",
+    "source_url",
+    "last_verified"
+  ],
+  "description": "Cover width, depth and drop against real furniture footprints, with the slack band that keeps water from pooling or the cover from splitting at the arms.",
+  "keywords": [
+    "outdoor furniture cover",
+    "cover size",
+    "patio cover fit",
+    "slack per side",
+    "drop length"
+  ],
+  "citation": "ReeWii Open Data (2026). ReeWii Outdoor Furniture Cover Size Dataset, v1.0.0. CC-BY-4.0."
+}
