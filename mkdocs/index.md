@@ -1,7 +1,7 @@
 # ReeWii Open Data
 
 Open reference tables for U.S. furniture dimensions and room clearances.
-25 CSV tables, 331 rows, 438 columns. Released under CC BY 4.0.
+25 CSV tables, 331 rows, 496 columns. Released under CC BY 4.0.
 
 - Dataset DOI: 10.5281/zenodo.25672388
 - Index page: https://reewii.com/pages/open-data
