@@ -1,19 +1,19 @@
 """ReeWii Open Data - US furniture dimension and clearance datasets.
 
-25 tables, 287 rows, inches. Both the closed size and the clearance each
+28 tables, 331 rows, inches. Both the closed size and the clearance each
 piece needs in use.
 
 Usage:
 
     import reewii_open_data as rod
 
-    rod.list_tables()                  # 25 names
+    rod.list_tables()                  # 28 names
     rod.table("sofa-seat-room")        # list of dicts
     rod.load("sofa-seat-room", seats=3)
     rod.columns("rug-size-room")
     rod.meta()                         # version, license, DOI
 
-Data: CC BY 4.0. Version DOI 10.5281/zenodo.25448057 (v2.4.0);
+Data: CC BY 4.0. Version DOI 10.5281/zenodo.25672388 (v2.5.0);
 concept DOI 10.5281/zenodo.25243603 always resolves to the latest version.
 """
 
@@ -39,7 +39,7 @@ __all__ = [
 
 VERSION = __version__
 LICENSE = "CC-BY-4.0"
-DOI = "10.5281/zenodo.25448057"
+DOI = "10.5281/zenodo.25672388"
 CONCEPT_DOI = "10.5281/zenodo.25243603"
 HOME_URL = "https://reewii.com/pages/open-data"
 
