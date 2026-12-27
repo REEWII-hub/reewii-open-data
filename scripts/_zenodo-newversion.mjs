@@ -12,7 +12,7 @@ const args = process.argv.slice(2);
 const PUBLISH = args.includes('--publish');
 const TOKEN = process.env.ZENODO_TOKEN;
 const BASE = 'https://zenodo.org';
-const RECORD_ID = process.env.ZENODO_RECORD_ID || '25243604';
+const RECORD_ID = process.env.ZENODO_RECORD_ID || '25290889';
 const UA = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36';
 
 const VERSION = fs.readFileSync(path.join(DIST, 'zenodo-version.txt'), 'utf8').trim();

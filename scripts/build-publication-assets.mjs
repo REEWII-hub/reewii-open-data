@@ -10,10 +10,10 @@ fs.mkdirSync(path.join(DIST, 'huggingface', 'data'), { recursive: true });
 fs.mkdirSync(path.join(DIST, 'kaggle'), { recursive: true });
 
 const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'datasets.json'), 'utf8'));
-const VERSION = '2.2.0';
+const VERSION = '2.4.0';
 const REPO = 'https://github.com/REEWII-hub/reewii-open-data';
 const SITE = 'https://reewii.com/pages/open-data';
-const DATE = '2026-12-15';
+const DATE = '2026-12-20';
 // Minted 2026-12-15 by publish-zenodo.mjs (record 25243604) and mirrored on Kaggle and the Hub.
 const DOI = '10.5281/zenodo.25243603';
 const DOI_URL = `https://doi.org/${DOI}`;
@@ -58,6 +58,7 @@ const BLURB = {
   'dining-chair-pullout': 'The pull-out behind a dining chair and the passage left once someone sits down.',
   'closet-aisle': 'The aisle a closet needs in front of it, by door type and depth of what hangs inside.',
   'laundry-clearance': 'Washer and dryer doors, the working floor in front of them, and closets too shallow to take both.',
+  'lighting-placement': 'Pendant drop, sconce height and recessed spacing, with the publisher behind every number.',
 };
 
 const table = list

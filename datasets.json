@@ -1,5 +1,5 @@
 {
-  "_note": "数据仓里每个数据集一条。build.mjs / validate.py 都从这里读，新增数据集只改这里 + 放 CSV，不写脚本。",
+  "_note": "数据仓里每个数据集一条。build.mjs / validate.py 都从这里读，新增数据集只改这里 + 放 CSV，不写脚本。 Updated 2026-12-27: v2.5.0 adds three tables (sectional sofa depth, bunk bed clearance, outdoor cover size), 25 -> 28 datasets.",
   "datasets": [
     {
       "key": "furniture-clearances",
@@ -971,6 +971,135 @@
       ],
       "source_types": {
         "published_guidance": "Fixture installation heights and spacings as published by lighting brands and home-improvement guides: pendant 30-36 in above a counter, sconce centre 60-66 in above the floor, recessed spacing half the ceiling height. Each row carries the publisher and a link to the page the number came from."
+      }
+    },
+    {
+      "key": "sectional-sofa-depth",
+      "version": "1.0.0",
+      "name": "ReeWii Sectional Sofa Depth and Room Fit Dataset",
+      "homepage": "https://reewii.com/pages/sectional-sofa-depth",
+      "numeric": [
+        "seat_depth_in",
+        "back_rest_in",
+        "overall_depth_in",
+        "chaise_depth_in",
+        "wall_gap_in",
+        "coffee_table_gap_in",
+        "walkway_in",
+        "need_room_depth_in",
+        "room_depth_in",
+        "slack_in"
+      ],
+      "required": [
+        "id",
+        "scenario",
+        "layout",
+        "seat_depth_in",
+        "back_rest_in",
+        "overall_depth_in",
+        "need_room_depth_in",
+        "room_depth_in",
+        "slack_in",
+        "verdict",
+        "source_type",
+        "source_ref",
+        "fit_rule_source",
+        "last_verified"
+      ],
+      "needs_url": [
+        "code",
+        "standard_body"
+      ],
+      "source_types": {
+        "code": "US accessibility code, quoted with section number",
+        "standard_body": "US federal regulation, quoted with CFR part",
+        "industry_standard": "Published US retail spec ranges, quoted from current maker spec sheets",
+        "reewii_standard": "ReeWii editorial standard, our own measurement-based rule. Not a code requirement."
+      }
+    },
+    {
+      "key": "bunk-bed-clearance",
+      "version": "1.0.0",
+      "name": "ReeWii Bunk Bed Clearance and Guardrail Dataset",
+      "homepage": "https://reewii.com/pages/bunk-bed-clearance",
+      "numeric": [
+        "lower_mattress_in",
+        "upper_mattress_in",
+        "lower_foundation_in",
+        "upper_foundation_in",
+        "bunk_gap_in",
+        "ceiling_height_in",
+        "upper_mattress_top_in",
+        "ceiling_gap_in",
+        "guardrail_above_mattress_in",
+        "frame_opening_in"
+      ],
+      "required": [
+        "id",
+        "scenario",
+        "bunk_gap_in",
+        "ceiling_gap_in",
+        "guardrail_above_mattress_in",
+        "frame_opening_in",
+        "ladder",
+        "verdict",
+        "risk_class",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "code",
+        "standard_body"
+      ],
+      "source_types": {
+        "code": "US accessibility code, quoted with section number",
+        "standard_body": "US federal regulation, quoted with CFR part",
+        "industry_standard": "Published US retail spec ranges, quoted from current maker spec sheets",
+        "reewii_standard": "ReeWii editorial standard, our own measurement-based rule. Not a code requirement."
+      }
+    },
+    {
+      "key": "outdoor-cover-size",
+      "version": "1.0.0",
+      "name": "ReeWii Outdoor Furniture Cover Size Dataset",
+      "homepage": "https://reewii.com/pages/outdoor-cover-size",
+      "numeric": [
+        "furniture_w_in",
+        "furniture_d_in",
+        "furniture_h_in",
+        "cover_w_in",
+        "cover_d_in",
+        "cover_h_in",
+        "slack_per_side_in",
+        "drop_in"
+      ],
+      "required": [
+        "id",
+        "furniture_type",
+        "furniture_w_in",
+        "furniture_d_in",
+        "furniture_h_in",
+        "cover_w_in",
+        "cover_d_in",
+        "cover_h_in",
+        "slack_per_side_in",
+        "drop_in",
+        "fit_band",
+        "verdict",
+        "source_type",
+        "source_ref",
+        "last_verified"
+      ],
+      "needs_url": [
+        "code",
+        "standard_body"
+      ],
+      "source_types": {
+        "code": "US accessibility code, quoted with section number",
+        "standard_body": "US federal regulation, quoted with CFR part",
+        "industry_standard": "Published US retail spec ranges, quoted from current maker spec sheets",
+        "reewii_standard": "ReeWii editorial standard, our own measurement-based rule. Not a code requirement."
       }
     }
   ]

@@ -1,0 +1,19 @@
+{
+  "batches": [
+    {
+      "section": "§36.111",
+      "title": "答案块 batch 71（10 块）：覆盖率 681 → 691 / 1,008（68.6%）",
+      "before": 681,
+      "after": 691,
+      "handles": [
+        "comforter-and-bedding-sets-king", "comforter-and-bedding-sets-twin", "appliance-cooktops-ovens",
+        "storage-cabinets-and-lockers-locker", "seating-chairs", "minimalist-living-room-furniture",
+        "fabric-sofas", "christmas-ornament-hooks", "bookshelves", "bedroom-vanities-and-makeup"
+      ],
+      "notes": [
+        "`comforter-and-bedding-sets-king` 用 mattress-sizes 的 King 76 × 80 与两侧 30 通道侧面；同表的 Twin 38 × 75 改写成定性块（数字用英文单词），避免同批两条落同一行。",
+        "本批改稿四轮：首跑 9 条 34–37 词，第三轮仍余 1 条 39 词，第四轮才全过 40；10/10 线上 PASS（2717–2902KB），`userErrors: []`，写 20 条元字段。"
+      ]
+    }
+  ]
+}

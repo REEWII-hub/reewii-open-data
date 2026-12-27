@@ -1,0 +1,22 @@
+import re, urllib.request, sys, time
+
+url = 'https://reewii-open-data.mystrikingly.com/'
+proxy = urllib.request.ProxyHandler({'http': 'http://127.0.0.1:7890', 'https': 'http://127.0.0.1:7890'})
+op = urllib.request.build_opener(proxy)
+req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64)'})
+r = op.open(req, timeout=45)
+body = r.read()
+h = body.decode('utf-8', 'ignore')
+hrefs = re.findall(r'href="(https://reewii\.com/[^"]*)"', h)
+print('status', r.status, 'bytes', len(body))
+print('reewii_hrefs', len(hrefs), 'unique', len(set(hrefs)))
+print('nofollow', h.lower().count('nofollow'))
+print('yen_sign', h.count('\u00a5'))
+print('buy_btn', h.count('\u7acb\u5373\u8d2d\u4e70'))
+print('treelen_full', h.count('TREELEN INTERNATIONAL LIMITED'))
+print('hk_addr', h.count('33 Mong Kok Road, Mong Kok, Kowloon, Hong Kong'))
+print('sunnyvale', h.count('Sunnyvale'))
+print('fake_phone', h.count('415-111-2233'))
+print('form_en', all(k in h for k in ['>Name<', '>Email<', '>Send<']))
+print('mirror_h1', 'Mirror Directory' in h)
+print('cn_nav', h.count('\u9996\u9875'), h.count('\u5173\u4e8e\u6211\u4eec'))

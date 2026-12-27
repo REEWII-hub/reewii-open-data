@@ -2,17 +2,17 @@ cff-version: 1.2.0
 message: "If you use this dataset, please cite it as below."
 title: "ReeWii Furniture Dimension & Clearance Datasets"
 abstract: >-
-  Twenty-five interoperating datasets for US home furnishing and layout: furniture clearances, mattress
+  Twenty-eight interoperating datasets for US home furnishing and layout: furniture clearances, mattress
   sizes, sofa seats, dining tables, closet depth, rug sizes, coffee tables, TV viewing distance,
   kitchen island aisles, desk clearance, bookshelf depth, curtain rods, dresser clearance, nightstand
   height, sideboard depth, wall art height, doorway and stair clearance, bar stool height, bedroom
   circulation, bathroom vanity clearance, crib placement, dining chair pull-out, closet aisle width and
-  laundry appliance clearance, and lighting placement heights. Every row is tagged as an industry figure, US accessibility code, US
+  laundry appliance clearance, lighting placement heights, sectional sofa depth, bunk bed clearance, and outdoor furniture cover size. Every row is tagged as an industry figure, US accessibility code, US
   federal regulation, a published rule, or a ReeWii editorial standard, with a source link and a date
   last verified.
 type: dataset
-version: 2.4.0
-date-released: "2026-12-20"
+version: 2.5.0
+date-released: "2026-12-27"
 license: CC-BY-4.0
 repository-code: "https://github.com/REEWII-hub/reewii-open-data"
 url: "https://reewii.com/pages/open-data"
@@ -22,8 +22,8 @@ identifiers:
     value: 10.5281/zenodo.25243603
     description: "Concept DOI for ReeWii Open Data; always resolves to the newest release."
   - type: doi
-    value: 10.5281/zenodo.25448057
-    description: "Version DOI for data release v2.4.0 (25 tables, 287 rows)."
+    value: 10.5281/zenodo.25672388
+    description: "Version DOI for data release v2.5.0 (28 tables, 331 rows)."
   - type: url
     value: "https://reewii.com/pages/cite-reewii-open-data"
     description: "BibTeX, APA, MLA and Chicago formats."

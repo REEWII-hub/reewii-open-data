@@ -725,3 +725,6 @@ Depth is the dimension that fails in practice: a 66 in alcove is 6 in short of t
 | 1.0.0 | 2026-12-16 | Dining chair pull-out: first release, 14 rows (2 published_standard for the 36 in route, 12 reewii_standard for the 30 in pull-out and the 60 in seating-plus-passing figure) |
 | 1.0.0 | 2026-12-16 | Closet aisle width: first release, 15 rows (11 published_standard for the route and hang depths, 4 reewii_standard for the 42 in facing-rail rule) |
 | 1.0.0 | 2026-12-16 | Laundry appliance clearance: first release, 13 rows (10 published_standard for installation clearances, 3 reewii_standard for the working-floor thresholds) |
+| 1.0.0 | 2026-12-27 | Sectional sofa depth: first release, 14 rows (14 industry_standard for the seat, back and chaise depth bands; the 14-18 in coffee-table gap and 28-36 in walkway come from the ReeWii editorial rule carried in fit_rule_source) |
+| 1.0.0 | 2026-12-27 | Bunk bed clearance: first release, 14 rows (5 standard_body against 16 CFR 1213 for the 5 in guardrail, the ladder and the 3.5-9 in entrapment band; 9 industry_standard for the 27-30 in bunk gap and the 30-36 in ceiling gap) |
+| 1.0.0 | 2026-12-27 | Outdoor cover size: first release, 16 rows (16 industry_standard for the 1-2 in slack-per-side fit rule, the 2 in drop and the 6 in loose limit published by US cover makers) |

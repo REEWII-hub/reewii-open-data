@@ -22,6 +22,7 @@ reewii_open_data/data/dresser-clearance.csv
 reewii_open_data/data/furniture-clearances.csv
 reewii_open_data/data/kitchen-island-aisle.csv
 reewii_open_data/data/laundry-clearance.csv
+reewii_open_data/data/lighting-placement.csv
 reewii_open_data/data/mattress-sizes.csv
 reewii_open_data/data/nightstand-height.csv
 reewii_open_data/data/rug-size-room.csv

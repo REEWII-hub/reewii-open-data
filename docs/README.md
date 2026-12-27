@@ -12,7 +12,7 @@ short_description: Browse 24 open tables of furniture dimensions and clearance
 
 # ReeWii Open Data Explorer
 
-A static browser for the **ReeWii Open Data** tables: 25 tables, 287 rows, covering US furniture
+A static browser for the **ReeWii Open Data** tables: 28 tables, 331 rows, covering US furniture
 dimensions and the clearance each piece needs once it is in use - the walkway behind the chair, the drawer
 that has to open, the aisle a kitchen island costs.
 
@@ -23,7 +23,7 @@ back to the code, standard, industry chart or editorial rule it came from.
 
 - Field dictionaries and worked examples: https://reewii.com/pages/open-data
 - Harvard Dataverse: copy withdrawn in December 2026 (content type not supported there) - not citable
-- Zenodo (DOI): https://doi.org/10.5281/zenodo.25448057
+- Zenodo (DOI): https://doi.org/10.5281/zenodo.25672388
 - Kaggle: https://www.kaggle.com/datasets/reewiishop/reewii-open-data
 - GitHub (source of truth, validator, changelog): https://github.com/REEWII-hub/reewii-open-data
 

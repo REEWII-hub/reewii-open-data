@@ -1,0 +1,61 @@
+{
+ "_note": "季节灵感页 FAQ（winter/spring/summer/fall）：把「季节怎么换、怎么配」做成可摘引问答。",
+ "pages": {
+  "winter": {
+   "heading": "Winter Living: Questions",
+   "faq": [
+    {"q": "How do I warm up a room for winter without turning the heat up?",
+     "a": "Layer three things: a heated throw or electric blanket at the seat you use most, a heavier throw on the back of the sofa, and a wool or flannel layer on the bed. Textiles trap warm air where you sit; the room itself does not need to be hotter."},
+    {"q": "Are heated blankets safe to leave on?",
+     "a": "Use them on the setting you can sleep under, never bunched or folded while on, and unplug when not in use. Keep them off anything with a memory-foam core and check the cord for wear each season before the first cold night."},
+    {"q": "How do I keep winter bedding from being too hot at night?",
+     "a": "Work in layers instead of one heavy comforter: a sheet, a mid-weight duvet and a throw you can kick off. A 10&ndash;12 in loft duvet is enough for most rooms, and a flannel sheet adds warmth without weight."},
+    {"q": "What belongs on a winter tablescape?",
+     "a": "Textured linen or a quilted runner, one candle grouping, and low greenery &mdash; keep the centrepiece under 12 in above the tabletop so people can see across it. Add warm light at 2700K and skip anything that reflects the overhead fixture."},
+    {"q": "How do I make a winter entryway work with wet shoes and coats?",
+     "a": "A tray for boots, a hook rail at 60&ndash;66 in, and a bench at 17&ndash;18 in seat height with 15&ndash;17 in depth. Keep 36 in of clear floor in front of the bench so the door can open and someone can sit down to take boots off."}
+   ]},
+  "spring": {
+   "heading": "Spring Decor Ideas: Questions",
+   "faq": [
+    {"q": "What are the cheapest swaps that make a room feel like spring?",
+     "a": "Pillow covers and a throw in a lighter tone, one fresh green branch or stems, and a lighter table runner. Keeping the furniture and rug means the change costs a fraction of a restyle and can be reversed in October."},
+    {"q": "Which colours read as spring without going pastel-heavy?",
+     "a": "Pick one saturated accent &mdash; leaf green, tulip pink or sky blue &mdash; and keep everything else in oatmeal, white and light wood. Three pastels at once is what makes a spring room look like an Easter display."},
+    {"q": "How do I bring in greenery without a garden?",
+     "a": "One large plant at 5&ndash;6 ft, two small pots at 8&ndash;10 in, and cut stems in a vase replaced weekly. Real stems in water need a rinse and a fresh cut every three days, which is what keeps them from smelling."},
+    {"q": "What should change on a spring table?",
+     "a": "A lighter runner, a low bowl of stems or fruit, and dishes in white or cream rather than dark glaze. Keep the centrepiece under 12 in so conversation crosses the table, and leave 12 in of bare table at each place."},
+    {"q": "How do I store the winter layers I just removed?",
+     "a": "Wash or dry-clean before storage, fold knits flat rather than hanging, and keep everything dry and off the floor in a breathable bag. Moths and damp, not time, are what ruin stored wool."}
+   ]},
+  "summer": {
+   "heading": "Summer Decor Ideas: Questions",
+   "faq": [
+    {"q": "How do I cool a room visually for summer?",
+     "a": "Drop the heavy textures to one &mdash; a single wool rug &mdash; and swap in cotton, linen and a light throw. Pale slipcovers and a lighter curtain panel do more than repainting, and both come off in September."},
+    {"q": "What fabrics hold up in a hot, sunny room?",
+     "a": "Linen and cotton for seating, solution-dyed acrylic outdoors; keep dark wool and velvet out of a south-facing window. If a sofa sits in direct afternoon sun, a pale throw over the cushion is cheaper than reupholstery."},
+    {"q": "How do I make a patio usable in summer heat?",
+     "a": "Shade first: a 9 ft umbrella with a 50&ndash;70 lb base, or a pergola, plus seating turned so the sun is behind you in the late afternoon. Add a 36 in walking route between zones and take the canopy down above 20 mph."},
+    {"q": "Which summer table and textile choices work outdoors?",
+     "a": "A stone or concrete top, aluminium or teak frames, and acrylic cushions that dry fast. Keep placemats and runners in cotton you can wash, and store cushions dry rather than damp to avoid mildew."},
+    {"q": "How do I keep a summer room from looking bare?",
+     "a": "Keep one texture anchor &mdash; a jute or flat-weave rug &mdash; plus one wood tone and one plant. Summer rooms that read empty are missing the floor layer, not the accessories."}
+   ]},
+  "fall": {
+   "heading": "Fall Decor Ideas: Questions",
+   "faq": [
+    {"q": "What is the fastest fall refresh for a living room?",
+     "a": "Swap two pillow covers and one throw to rust, olive or camel, add a wreath or a branch arrangement, and light a warm candle. The sofa, rug and tables stay, which is why it takes an hour instead of a weekend."},
+    {"q": "How do I use fall colours without the room going orange?",
+     "a": "Keep the base neutral &mdash; oatmeal, cream, charcoal &mdash; and let rust appear once as an accent, with olive or deep green as the second colour. Three oranges at the same strength is what turns a room into a pumpkin."},
+    {"q": "What belongs on a fall tablescape?",
+     "a": "A linen runner in a warm neutral, one low centrepiece of dried stems or gourds under 12 in tall, and candles in one height family. Leave 12 in of bare table in front of each place setting so plates are not crowded."},
+    {"q": "How do I decorate a front door for fall?",
+     "a": "A 24&ndash;30 in wreath centred at 60 in on a 36 in door, two planters at 12&ndash;16 in with seasonal greenery, and a mat matched to the door width &mdash; 24 x 36 in for a single door. Skip the inflatables if the door is narrow."},
+    {"q": "How do I store fall decor so it lasts?",
+     "a": "Dried stems out of sunlight and humidity, textiles washed before storage, wreaths flat in a box. Kept dry and cool, preserved stems hold colour for one to three seasons; a hot attic takes one."}
+   ]}
+ }
+}

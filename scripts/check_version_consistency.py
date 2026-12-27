@@ -20,6 +20,14 @@
    且带 datePublished；25 个数据表页必须各有一个 Dataset 节点，含 name/description/
    license/datePublished/version/distribution —— 页面正文写 25 但 JSON-LD 只有 24
    是 2026-12-25 实际发生过的一次漏（lighting-placement 无 metafield）
+7. 主题里写死的表层计数：`All N sizing tables`（页脚）与 `All N datasets, with CSV and JSON`
+   （分类区 `snippets/rw-sizing-links.liquid`）里的 N 必须等于真值表数 —— 2026-12-25
+   这两处一个停在 24、一个停在 7，正文全对但页脚/分类区在骗 AI
+8. PDP 描述区图片不得被裁：抽样商品页里 `.pdpd-media` 不得再有 `aspect-ratio:16/10`，
+   `.pdpd-media img` 必须是 `object-fit: contain` + `height:auto` —— 2026-12-25 因为
+   cover + 16:10 把 1:1 商品图和尺寸图上下各裁 17–19%
+9. PDP 场景卡片必须可点：`pdp-scn__card` 必须是 `<a href="/collections/...">`，
+   且网格不能再回退到 `minmax(230px, 262px)`（会把卡片挤在左边留一大块空白）
 
 用法: python scripts/check_version_consistency.py [--json PATH] [--no-offsite]
 退出码：0 干净 / 1 有问题 / 2 真值取不到
@@ -50,6 +58,25 @@ HISTORY = ("superseded", "withdrawn", "previous deposit", "first published", "fi
            "documentation only", "do not cite", "not citable", "earlier", "was v", "onward",
            "held ", "understate")
 
+# 主题里写死的表层计数文案（页脚、分类区数据集链接），N 必须等于真值表数
+COUNT_LABEL = re.compile(r"All\s+(\d+)\s+(sizing\s+tables|datasets|data\s+tables|tables)", re.I)
+# PDP 描述区图片必须完整（contain + 自然高度），不能被固定比例裁切
+PDP_BLOCK = re.compile(r"\.pdpd-media\s*\{([^}]*)\}", re.S)
+PDP_IMG = re.compile(r"\.pdpd-media\s+img\s*\{([^}]*)\}", re.S)
+
+# 内容页抽样：风格页 / 场景页 / 实景案例，必须带可见 FAQ + 一致的 FAQPage
+CONTENT_FAQ_PAGES = [
+    "style-japandi",
+    "style-scandinavian",
+    "look-br-the-slow-morning",
+    "look-ho-small-space-studio",
+    "look-od-golden-hour-lounge",
+    "room-tour-mayas-sunlit-oakland-living-room",
+    "shop-by-style",
+    "inspiration-living-room",
+    "customer-room-tours",
+]
+
 # 站外副本：AI 引擎读到的往往不是主站，而是这些副本。
 # 第三项 = 是否需要走代理，第四项 = 已知阻塞原因（写在报告里给人看）
 OFFSITE = [
@@ -60,6 +87,10 @@ OFFSITE = [
     ("neocities", "https://reewii-open-data.neocities.org/?vc=1", False, ""),
     ("render", "https://reewii-open-data.onrender.com/?vc=1", False,
      "无 deploy hook / API token，需 Render 后台手动 Deploy"),
+    ("pypi", "https://pypi.org/pypi/reewii-open-data/json", True,
+     "项目页 HTML 需 JS 渲染，改读 JSON API"),
+    ("figshare", "https://api.figshare.com/v2/articles/35336998", True,
+     "16 表早期快照；只需把指向最新版的语句改到当前口径，改元数据需 figshare 登录"),
     ("hf-dataset-card", "https://huggingface.co/datasets/reewii/reewii-open-data/raw/main/README.md", True, ""),
     ("hf-space", "https://huggingface.co/spaces/reewii/reewii-open-data-explorer/raw/main/index.html", True, ""),
     ("kaggle", "https://www.kaggle.com/datasets/reewiishop/reewii-open-data", False,
@@ -186,6 +217,192 @@ def schema_issues(html, handle, nt):
     return iss
 
 
+def count_label_issues(html, nt):
+    """主题里写死的表层计数（页脚 All N sizing tables、分类区 All N datasets）必须等于真值。"""
+    iss = []
+    for m in COUNT_LABEL.finditer(text_of(html)):
+        n = int(m.group(1))
+        if n != nt:
+            iss.append("stale count label '%s' != %d tables" % (" ".join(m.group(0).split()), nt))
+    return iss
+
+
+def pdp_issues(op, handles):
+    """抽样商品页：描述区图片必须是 contain + 自然高度，不能被固定比例裁切。"""
+    rows = []
+    for h in handles:
+        url = "https://reewii.com/products/%s?vc=1" % h
+        try:
+            html = op.open(urllib.request.Request(url, headers=UA), timeout=90).read().decode("utf-8", "ignore")
+        except Exception as e:
+            rows.append({"product": h, "ok": False, "issues": ["fetch: " + str(e)[:70]]})
+            continue
+        iss = []
+        blk = PDP_BLOCK.search(html)
+        img = PDP_IMG.search(html)
+        if not blk or not img:
+            iss.append("pdp-description CSS not found in page")
+        else:
+            b, i = blk.group(1), img.group(1)
+            if re.search(r"aspect-ratio", b):
+                iss.append(".pdpd-media still locked to aspect-ratio (crops image)")
+            if "cover" in i:
+                iss.append(".pdpd-media img still object-fit: cover (crops image)")
+            if "contain" not in i:
+                iss.append(".pdpd-media img missing object-fit: contain")
+            if "height: auto" not in i.replace("height:auto", "height: auto"):
+                iss.append(".pdpd-media img missing height:auto")
+
+        # 场景卡片必须可点（2026-12-25：原来是非链接 <article>，鼠标点了没反应）
+        if 'pdp-scn__card' in html:
+            if re.search(r'<article class="pdp-scn__card"', html):
+                iss.append("scenario cards still non-clickable <article>")
+            if not re.search(r'<a class="pdp-scn__card" href="/collections/', html):
+                iss.append("scenario cards missing collection link")
+            if "minmax(230px, 262px)" in html:
+                iss.append("scenario grid still capped at 262px (leaves empty gap)")
+
+        rows.append({"product": h, "ok": not iss, "issues": iss})
+    return rows
+
+
+def geo_entry_issues(op):
+    """GEO 入口断言：AI 爬虫不被整站禁、首页 FAQ 可被摘录、llms.txt 带交易事实、sitemap 可达。"""
+    iss = []
+
+    # 1) robots.txt：不允许出现「某个 UA 被 Disallow: /」的整站封锁
+    try:
+        robots = op.open(urllib.request.Request(
+            "https://reewii.com/robots.txt?vc=1", headers=UA), timeout=60).read().decode("utf-8", "ignore")
+        blocked = re.findall(r"User-agent:\s*([^\n#]+)\nDisallow:\s*/\s*\n", robots)
+        if blocked:
+            iss.append("robots.txt blocks whole site for: %s" % ", ".join(b.strip() for b in blocked))
+        for bot in ("GPTBot", "OAI-SearchBot", "ClaudeBot", "PerplexityBot", "Bytespider", "meta-externalagent"):
+            seg = re.search(r"User-agent:\s*%s\s*\n((?:[ \t]*(?:Allow|Disallow):[^\n]*\n)+)" % bot, robots)
+            if not seg or not re.search(r"Allow:\s*/\s*\n", seg.group(1)):
+                iss.append("robots.txt missing Allow: / for %s" % bot)
+    except Exception as e:
+        iss.append("robots.txt fetch failed: " + str(e)[:60])
+
+    # 2) 首页：正好一个 FAQPage，且问题数 >= 5（AI 引用品牌问题的主入口）
+    try:
+        home = ""
+        for attempt in range(3):
+            try:
+                home = op.open(urllib.request.Request(
+                    "https://reewii.com/?vc=%d" % attempt, headers=UA), timeout=150).read().decode("utf-8", "ignore")
+                break
+            except Exception:
+                if attempt == 2:
+                    raise
+        faqs = []
+        for m in re.finditer(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', home, re.S):
+            if '"FAQPage"' in m.group(1):
+                try:
+                    faqs.append(json.loads(m.group(1).strip()))
+                except Exception:
+                    iss.append("home FAQPage JSON unparsable")
+        if not faqs:
+            iss.append("home page has no FAQPage")
+        else:
+            nq = len((faqs[0].get("mainEntity") or []))
+            if nq < 5:
+                iss.append("home FAQPage has only %d questions" % nq)
+            if "Where does ReeWii ship from" not in home:
+                iss.append("home FAQ questions not visible in HTML (schema/visible mismatch)")
+    except Exception as e:
+        iss.append("home fetch failed: " + str(e)[:60])
+
+    # 3) llms.txt / agents.md：交易事实必须写清楚，AI 才能直接引用    try:
+        llms = op.open(urllib.request.Request(
+            "https://reewii.com/llms.txt?vc=1", headers=UA), timeout=90).read().decode("utf-8", "ignore")
+        if "## Shipping, returns and service facts" not in llms:
+            iss.append("llms.txt missing shipping/returns facts section")
+        for needle, label in (("no minimum order value", "free-shipping fact"),
+                              ("30 days from delivery", "30-day return window"),
+                              ("warranty", "warranty fact"),
+                              ("El Monte, California", "ship-from location")):
+            if needle.lower() not in llms.lower():
+                iss.append("llms.txt missing %s" % label)
+    except Exception as e:
+        iss.append("llms.txt fetch failed: " + str(e)[:60])
+
+    # 4) 内容页（风格 / 场景 / 实景案例）必须带可见 FAQ + 一致的 FAQPage
+    for h in CONTENT_FAQ_PAGES:
+        try:
+            html = op.open(urllib.request.Request(
+                "https://reewii.com/pages/%s?vc=1" % h, headers=UA), timeout=90).read().decode("utf-8", "ignore")
+        except Exception as e:
+            iss.append("%s fetch failed: %s" % (h, str(e)[:50]))
+            continue
+        vis = re.findall(r'class="rw-faq__q">([^<]+)<', html)
+        q = None
+        for m in re.finditer(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S):
+            if '"FAQPage"' in m.group(1):
+                try:
+                    q = json.loads(m.group(1).strip())
+                except Exception:
+                    q = None
+        names = [x.get("name") for x in (q or {}).get("mainEntity", [])]
+        if len(vis) < 3:
+            iss.append("%s: content-page FAQ missing or too short (%d visible)" % (h, len(vis)))
+        elif names != vis:
+            iss.append("%s: FAQPage schema does not match visible Q&A (%d vs %d)" % (h, len(names), len(vis)))
+
+    # 5) 页面级结构化数据：原本缺 WebPage 族 / 面包屑的功能页必须补齐（抽样）
+    for h, need_bc in (("contact", True), ("seasonal", True), ("log-in-to-view-price", True),
+                       ("refund-policy", False), ("open-data-changelog", False),
+                       ("about", False), ("bulk-order", False)):
+        try:
+            html = op.open(urllib.request.Request(
+                "https://reewii.com/pages/%s?vc=1" % h, headers=UA), timeout=90).read().decode("utf-8", "ignore")
+        except Exception as e:
+            iss.append("%s fetch failed: %s" % (h, str(e)[:50]))
+            continue
+        types = set()
+        for m in re.finditer(r'<script[^>]*type="application/ld\+json"[^>]*>(.*?)</script>', html, re.S):
+            try:
+                stack = [json.loads(m.group(1).strip())]
+            except Exception:
+                continue
+            while stack:
+                x = stack.pop()
+                if isinstance(x, dict):
+                    t = x.get("@type")
+                    if isinstance(t, list):
+                        types.update(t)
+                    elif t:
+                        types.add(t)
+                    stack += [v for v in x.values() if isinstance(v, (dict, list))]
+                elif isinstance(x, list):
+                    stack += x
+        if not types & {"WebPage", "AboutPage", "ContactPage", "FAQPage", "TechArticle"}:
+            iss.append("%s: no WebPage-family schema" % h)
+        if need_bc and "BreadcrumbList" not in types:
+            iss.append("%s: no BreadcrumbList" % h)
+
+    # 6) sitemap 必须可读，且带产品/集合/页面分片
+    sm_ok = False
+    for attempt in range(2):
+        try:
+            sm = op.open(urllib.request.Request(
+                "https://reewii.com/sitemap.xml?vc=%d" % attempt, headers=UA), timeout=45).read().decode("utf-8", "ignore")
+            locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+            if locs:
+                sm_ok = True
+                for kind in ("products", "collections", "pages"):
+                    if not any("/sitemap_%s_" % kind in l for l in locs):
+                        iss.append("sitemap.xml missing %s shards" % kind)
+                break
+        except Exception as e:
+            if attempt == 1:
+                iss.append("sitemap.xml unreadable: " + str(e)[:60])
+    if not sm_ok and not any("sitemap.xml" in i for i in iss):
+        iss.append("sitemap.xml unreadable")
+
+    return iss
+
+
 def _fetch(url, use_proxy):
     handler = {"http": "http://127.0.0.1:7890", "https": "http://127.0.0.1:7890"} if use_proxy else {}
     op = urllib.request.build_opener(urllib.request.ProxyHandler(handler))
@@ -309,13 +526,34 @@ def main():
             iss.append("page never states current version v%s" % ver)
 
         iss.extend(schema_issues(html, h, nt))
+        iss.extend(count_label_issues(html, nt))
 
         report.append({"page": h, "ok": not iss, "issues": iss})
         if iss:
             failed += 1
 
+    # ---- PDP 描述区图片完整性（抽样商品页） ----
+    op = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+    pdp_rows = []
+    try:
+        sm = op.open(urllib.request.Request(
+            "https://reewii.com/sitemap_products_1.xml?from=1&to=9999", headers=UA),
+            timeout=60).read().decode("utf-8", "ignore")
+        hs = list(dict.fromkeys(re.findall(r"https://reewii\.com/products/([a-z0-9\-]+)", sm)))
+    except Exception:
+        hs = []
+    if len(hs) < 2:
+        hs = ["s-9-piece-bakeware-set-nonstick-baking-pans-set-for-oven-muffin-pan-ca-b-0h69ln4y9"]
+    sample = hs[:2] + hs[len(hs) // 2:len(hs) // 2 + 1]
+    pdp_rows = pdp_issues(op, list(dict.fromkeys(sample)))
+    pdp_failed = sum(1 for r in pdp_rows if not r["ok"])
+
+    geo_iss = geo_entry_issues(op)
+
     out = {"truth": {"version": ver, "source": vsrc, "tables": nt, "rows": nr},
-           "checked": len(PAGES), "failed": failed, "pages": report}
+           "checked": len(PAGES), "failed": failed, "pages": report,
+           "pdp_images": {"checked": len(pdp_rows), "failed": pdp_failed, "products": pdp_rows},
+           "geo_entry": {"ok": not geo_iss, "issues": geo_iss}}
 
     off_rows, off_failed = [], 0
     if not args.no_offsite:
@@ -332,6 +570,14 @@ def main():
             print("    -", i)
     print("\n%d checked, %d failed" % (len(PAGES), failed))
 
+    if pdp_rows:
+        print("\n--- PDP description images (sample) ---")
+        for r in pdp_rows:
+            print("%-56s %s" % (r["product"][:56], "PASS" if r["ok"] else "FAIL"))
+            for i in r["issues"]:
+                print("    -", i)
+        print("\n%d pdp checked, %d failed" % (len(pdp_rows), pdp_failed))
+
     if off_rows:
         print("\n--- offsite copies ---")
         for r in off_rows:
@@ -343,7 +589,11 @@ def main():
         print("\n%d offsite checked, %d failed" % (len(off_rows), off_failed))
 
     print("\nreport -> %s" % args.json)
-    total_failed = failed + off_failed
+    print("\n--- GEO entry ---")
+    print("PASS" if not geo_iss else "FAIL")
+    for i in geo_iss:
+        print("    -", i)
+    total_failed = failed + off_failed + pdp_failed + (1 if geo_iss else 0)
     return 0 if not total_failed else 1
 
 

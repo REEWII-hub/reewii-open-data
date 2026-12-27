@@ -7,7 +7,7 @@ Full table on the ReeWii site: [https://reewii.com/pages/kitchen-island-aisle-wi
 | rows | - |
 | columns | - |
 | license | CC BY 4.0 |
-| DOI | 10.5281/zenodo.25448057 |
+| DOI | 10.5281/zenodo.25672388 |
 
 ## What this table covers
 

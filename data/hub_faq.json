@@ -1,0 +1,122 @@
+{
+ "shop-by-style": {
+  "heading": "Shopping by style, answered",
+  "faq": [
+   {"q": "How do I figure out which style actually fits my home?",
+    "a": "Start with what you already own, not with a mood board. Look at your floor tone, your trim color, and the wood tone of the biggest piece in the room — that combination usually points to one family of styles. Scandi and Japandi sit well with pale oak and white walls; rustic and farmhouse want warmer, heavier wood; industrial and contemporary tolerate dark metal and low-sheen finishes. Browse the style collections on the <a href=\"/pages/shop-by-style\">Shop by Style</a> page and compare the silhouettes before you compare prices."},
+   {"q": "Can I mix two styles in one room without it looking messy?",
+    "a": "Yes, and most real rooms are already mixed. The workable ratio is roughly 70/30: keep seating, casegoods and the rug in one dominant style, then let lighting, accent chairs, or a coffee table carry the second style. Keep the secondary style to one or two pieces and repeat one shared element — a wood tone, a metal finish, or a color — across both groups so the eye reads them as one room."},
+   {"q": "What if the style I like isn't listed?",
+    "a": "The style pages cover the ten looks we stock deepest: Japandi, Scandinavian, Mid-Century Modern, Farmhouse, Industrial, Minimalist, Traditional, Glam, Rustic and Contemporary. If your taste sits between two of them — say coastal or Mediterranean — the room-based pages are the better entry point, because layout and dimensions matter more than the label. Try <a href=\"/pages/inspiration-living-room\">Living Room Inspiration</a> or <a href=\"/pages/inspiration-bedroom\">Bedroom Inspiration</a>."},
+   {"q": "Do you carry the same piece in more than one style?",
+    "a": "Often yes. Several silhouettes — round dining tables, slat-back dining chairs, simple platform beds, straight-leg sofas — appear in multiple collections with different finishes or upholstery. That is usually the cheapest way to keep a room coherent: buy the same shape twice in two finishes rather than two different shapes. Always check the assembled dimensions on the product page before assuming two pieces match, since the same shape can ship in different widths."},
+   {"q": "How do I change the style of a room without replacing the furniture?",
+    "a": "Change the three things that carry the most style signal per dollar: the rug, the lighting, and the visible wood tone. A flat-weave rug and a paper-shade lamp pull a room toward Japandi; a patterned rug and a brass fixture push it toward Traditional or Glam. Then confirm the new pieces fit — rug sizing and hanging heights are in the <a href=\"/pages/rug-sizes\">rug size guide</a> and <a href=\"/pages/lighting-placement\">lighting placement guide</a>."}
+  ]
+ },
+ "inspiration": {
+  "heading": "Using the inspiration library",
+  "faq": [
+   {"q": "What is in Ideas & Inspiration?",
+    "a": "Three things: room-by-room guides for living room, bedroom, dining room, outdoor and home office; real customer room tours with the pieces, dimensions and what the owner would change; and style pages that explain how a look is actually put together. Every guide links to the size tables behind the advice, so you can check the numbers instead of guessing from a photo."},
+   {"q": "Where should I start if I am redoing one room?",
+    "a": "Start with the room page, not with products. Measure the room's clear floor area, then read the matching guide — for example <a href=\"/pages/inspiration-living-room\">Living Room Inspiration</a> — and use the linked size tables to fix your sofa, rug and walkway numbers. Only then open the collection. Doing it in that order is what keeps a room from ending up with a sofa that fits the wall but not the walkway."},
+   {"q": "Are the photos real customer rooms?",
+    "a": "The Customer Room Tours are real homes, photographed as they are, with the homeowner's own notes on what worked and what they would change. The other images are styled setups used to show a look. If a tour mentions a specific piece, the tour page links to it where it is still in stock."},
+   {"q": "Can I buy the exact pieces shown in a tour?",
+    "a": "Where the piece is still in the catalog, the tour links straight to it. Furniture assortments rotate, so a discontinued item is replaced with the closest current equivalent rather than left as a dead link — start from <a href=\"/pages/customer-room-tours\">Customer Room Tours</a> and follow the links that are live."},
+   {"q": "Can I send in my own room to be featured?",
+    "a": "Yes. Write to us through the <a href=\"/pages/contact\">contact page</a> with a few wide shots, the room's dimensions, and the pieces you used. We feature rooms that show a real constraint solved — a small footprint, a rental, a shared space, a pet-proofed living room — rather than rooms that only look expensive."}
+  ]
+ },
+ "inspiration-living-room": {
+  "heading": "Living room layout questions",
+  "faq": [
+   {"q": "How do I lay out a living room that actually fits?",
+    "a": "Fix three numbers before you buy anything: the walkway behind the sofa, the gap between sofa and coffee table, and the walkway past the far end of the sofa. A 30–36 in walkway keeps a room passable, 14–18 in between sofa and coffee table keeps the table reachable without getting up, and a sofa should not exceed about two thirds of the wall it sits against. The full set of numbers is in the <a href=\"/pages/furniture-clearance-dimensions\">furniture clearance guide</a>."},
+   {"q": "What sofa size fits my room?",
+    "a": "For a typical 12 x 14 ft living room, an 84–96 in sofa leaves room for a side table at each end and still keeps a walkway. Below 11 ft of width, go to a loveseat or a small sectional and put the extra seating in accent chairs, which can be pulled in and out. Compare exact widths in the <a href=\"/pages/sofa-sizes\">sofa size guide</a>."},
+   {"q": "What rug size do I need under a sofa?",
+    "a": "An 8 x 10 ft rug is the default for a seating group with a sofa and two chairs; 5 x 8 ft only works when the furniture is small and the room is narrow. The front legs of every seat should sit on the rug, and the rug should extend at least 6 in past each side of the coffee table. See the <a href=\"/pages/rug-sizes\">rug size guide</a> for the room-by-room table."},
+   {"q": "How high should art and lighting hang?",
+    "a": "Hang art so its center sits at 57–60 in from the floor — eye level for an average adult — and 6–8 in above the back of a sofa if it hangs over one. A floor lamp shade should sit at or just below eye level when you are seated, roughly 40–46 in to the bottom of the shade. Both tables are in the <a href=\"/pages/lighting-placement\">lighting placement guide</a> and the <a href=\"/pages/wall-art-hanging-height\">wall art guide</a>."},
+   {"q": "Where do I shop the pieces in these living rooms?",
+    "a": "The rooms are built from the <a href=\"/collections/living-room\">Living Room collection</a>, with accent seating from <a href=\"/collections/chairs\">Chairs</a> and storage from <a href=\"/collections/storage\">Storage</a>. Every product page lists assembled dimensions, so you can check a piece against the layout numbers above before you add it to the cart."}
+  ]
+ },
+ "inspiration-bedroom": {
+  "heading": "Bedroom layout questions",
+  "faq": [
+   {"q": "What bed size fits my bedroom?",
+    "a": "A queen (60 x 80 in mattress) is the default for a 10 x 12 ft bedroom; a king needs about 12 x 12 ft to keep usable walkways. Leave at least 24 in of clear floor at the foot of the bed, and 24–30 in beside it if you want to make the bed comfortably. The full table is in the <a href=\"/pages/mattress-sizes\">mattress and bed size guide</a> and <a href=\"/pages/bedroom-circulation\">bedroom circulation guide</a>."},
+   {"q": "How tall should nightstands be?",
+    "a": "The top of the nightstand should land within about 2 in of the top of the mattress, so a glass of water is reachable without sitting up. With a 24 in mattress-plus-frame height, that means a nightstand around 22–26 in tall. Depths of 15–18 in are enough for a lamp, a book and a phone. See the <a href=\"/pages/nightstand-height\">nightstand height guide</a>."},
+   {"q": "How much clearance does a dresser need?",
+    "a": "Plan 36 in of clear floor in front of the dresser for drawers to open and a person to stand — 30 in is the absolute minimum and makes the room feel tight. If the dresser faces the bed, that 36 in doubles as the walkway, so measure both at once. Numbers are in the <a href=\"/pages/dresser-clearance\">dresser clearance guide</a>."},
+   {"q": "Does bedroom lighting have a rule?",
+    "a": "Layer three: a ceiling or fan light for the room, bedside lamps for reading at 40–46 in to the bottom of the shade, and one low source — a floor lamp or a small table lamp — so the room can go dim without going dark. Avoid a single bright downlight directly over the pillow. Placement heights are in the <a href=\"/pages/lighting-placement\">lighting guide</a>."},
+   {"q": "Where do I shop these bedroom setups?",
+    "a": "Beds and casegoods come from the <a href=\"/collections/bedroom\">Bedroom collection</a>, with frames separately in <a href=\"/collections/bed-frames\">Bed Frames</a> and textiles in <a href=\"/collections/bedroom\">Bedroom</a>. Every listing carries assembled dimensions, and all US orders ship free with no minimum."}
+  ]
+ },
+ "inspiration-dining-room": {
+  "heading": "Dining room layout questions",
+  "faq": [
+   {"q": "How many people fit at a dining table?",
+    "a": "Allow 24 in of table edge per seated person. That gives 4 seats at a 36–42 in round table or a 48 in rectangle, 6 seats at a 60–72 in rectangle, and 8 seats at 84–96 in. Squeezing to 20 in per person works for occasional use but not for a family that eats together nightly. The table-by-table numbers are in the <a href=\"/pages/dining-table-sizes\">dining table size guide</a>."},
+   {"q": "How much space do I need behind the chairs?",
+    "a": "36 in from the table edge to the nearest wall or sideboard is what lets a chair push back and a person walk behind it; 30 in works if people slide out sideways. On a banquette or bench side you can drop to 24 in. See the <a href=\"/pages/dining-chair-pullout\">chair pull-out clearance guide</a>."},
+   {"q": "What rug size goes under a dining table?",
+    "a": "The rug should extend at least 24 in past the table edge on every side, so chairs stay on the rug when pulled out. A 60 x 36 in table needs roughly an 8 x 10 ft rug; a 72 in table wants 9 x 12 ft. The sizing table is in the <a href=\"/pages/rug-sizes\">rug size guide</a>."},
+   {"q": "How high should a pendant hang over the table?",
+    "a": "30–36 in from the bottom of the fixture to the tabletop for a standard 8 ft ceiling, and 6–12 in above eye level for anyone seated. Center the fixture on the table, not on the room, so it reads correctly from the doorway. Heights are in the <a href=\"/pages/lighting-placement\">lighting placement guide</a>."},
+   {"q": "Where do I shop the dining sets in these photos?",
+    "a": "Tables, chairs and sideboards are in the <a href=\"/collections/dining-and-kitchen\">Dining & Kitchen collection</a>, with storage sized by the <a href=\"/pages/sideboard-depth\">sideboard depth guide</a> and lighting from <a href=\"/collections/lighting\">Lighting</a>. Check assembled dimensions on each product page before committing to a seat count."}
+  ]
+ },
+ "inspiration-outdoor": {
+  "heading": "Outdoor layout questions",
+  "faq": [
+   {"q": "How much patio furniture fits on my deck or balcony?",
+    "a": "Measure the clear area, then subtract a 30 in walkway along every path people use. A 10 x 10 ft patio comfortably holds a sofa, two chairs and a coffee table; a 5 x 8 ft balcony realistically holds a bistro set or a two-seat lounge plus a side table. Clearance numbers by furniture type are in the <a href=\"/pages/furniture-clearance-dimensions\">clearance guide</a>."},
+   {"q": "Will this furniture survive rain and sun?",
+    "a": "Look at the frame and the fabric separately. Powder-coated aluminum and HDPE will not rust; acacia and teak weather well but want oiling once a season; steel without a coating will rust at welds. Solution-dyed acrylic cushions resist fading and mildew but should still be stored or covered when not in use, and every outdoor piece is covered by our 1-year warranty."},
+   {"q": "Can I use an indoor rug outside?",
+    "a": "No — indoor rugs absorb water and mildew. Use a polypropylene or recycled-PET outdoor rug, sized so all four chair legs stay on it when pulled out, which usually means one size up from what you would use indoors. Base sizes are in the <a href=\"/pages/rug-sizes\">rug size guide</a>."},
+   {"q": "How do I keep an outdoor room from feeling like a parking lot?",
+    "a": "Anchor it with three things: a rug, a light source at seated height — a floor lamp rated for outdoor use or a low lantern — and one vertical element such as a planter or a screen. That is what turns paving into a room. For sofa and lounge dimensions, start from the <a href=\"/pages/sofa-sizes\">sofa size guide</a>."},
+   {"q": "Where do I shop these outdoor setups?",
+    "a": "Everything shown comes from the <a href=\"/collections/outdoor\">Outdoor collection</a>. Large pieces ship by appointment with our local delivery partners, and all US orders ship free with no minimum. Assembled dimensions are on every product page."}
+  ]
+ },
+ "inspiration-home-office": {
+  "heading": "Home office layout questions",
+  "faq": [
+   {"q": "How deep should a desk be?",
+    "a": "24 in is the usable minimum for a laptop; 30 in is what you want if there is an external monitor, because the screen ends up 20–28 in from your eyes. Width matters more than most people expect: 48 in holds one monitor and papers, 60 in holds two monitors. Depth and clearance numbers are in the <a href=\"/pages/desk-chair-clearance\">desk and chair clearance guide</a>."},
+   {"q": "How much space do I need behind my chair?",
+    "a": "36 in from the desk edge to a wall lets the chair roll back and a person walk past; 30 in works if you only need to stand up. If the desk faces a doorway, keep 36 in so nobody has to squeeze past a seated person. See the <a href=\"/pages/desk-chair-clearance\">desk and chair clearance guide</a>."},
+   {"q": "How deep should a bookshelf or file case be?",
+    "a": "11–13 in holds standard binders and books without wasted depth; 15–16 in is needed for art books or storage bins. Anything deeper than 16 in in a small office eats floor space you will want for the chair. The table is in the <a href=\"/pages/bookshelf-depth-sizes\">bookshelf depth guide</a>."},
+   {"q": "What lighting works in a small office?",
+    "a": "Put the light to the side of the monitor, not behind it, so the screen has no glare source in view. A desk lamp with the shade bottom around 15–18 in above the work surface plus one ceiling or floor source for the room is enough; a single overhead downlight directly above your head casts your own shadow onto the keyboard. Heights are in the <a href=\"/pages/lighting-placement\">lighting guide</a>."},
+   {"q": "Where do I shop these office setups?",
+    "a": "Desks, chairs and storage are in the <a href=\"/collections/home-office\">Home Office collection</a>, with extra shelving under <a href=\"/collections/storage\">Storage</a>. Every product page lists assembled dimensions and all US orders ship free with no minimum."}
+  ]
+ },
+ "customer-room-tours": {
+  "heading": "About the room tours",
+  "faq": [
+   {"q": "What is a Customer Room Tour?",
+    "a": "It is a real customer's room, photographed as it is, with the pieces used, the room's dimensions, and the owner's honest note on what worked and what they would change. Six tours are live now, covering a living room, a bedroom, a dining nook, a two-desk office, a balcony lounge and a small-space sectional."},
+   {"q": "Do the tours include measurements?",
+    "a": "Yes — each tour states the room footprint and the key dimensions of the pieces that drove the layout, and links to the relevant size table where the numbers are standard. If a tour says a 96 in sofa left a 34 in walkway, that walkway number comes from the <a href=\"/pages/furniture-clearance-dimensions\">clearance guide</a>, so you can reuse it in your own room."},
+   {"q": "Can I buy the pieces shown in a tour?",
+    "a": "Where a piece is still in the catalog, the tour links to it. Assortments rotate, so a discontinued item is replaced by the closest current equivalent rather than left as a dead link. Start from the tour, then check the product page for assembled dimensions before ordering."},
+   {"q": "Can I submit my room to be featured?",
+    "a": "Yes. Send a few wide shots, the room's dimensions, and the pieces you used through the <a href=\"/pages/contact\">contact page</a>. We look for rooms that solve a real constraint — a rental, a small footprint, a shared space, a pet-proofed living room — rather than rooms that only look expensive."},
+   {"q": "Why do the tours all look different from each other?",
+    "a": "Because they are real rooms, not styled sets: different ceiling heights, different light, different budgets. That is the point. If you want the layout logic behind a tour, read the matching room guide — <a href=\"/pages/inspiration-living-room\">living room</a>, <a href=\"/pages/inspiration-bedroom\">bedroom</a>, <a href=\"/pages/inspiration-dining-room\">dining room</a>, <a href=\"/pages/inspiration-home-office\">home office</a> or <a href=\"/pages/inspiration-outdoor\">outdoor</a>."}
+  ]
+ }
+}

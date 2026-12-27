@@ -24,7 +24,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SRC = os.path.join(ROOT, "docs", "index.html")
 OUT = os.path.join(ROOT, "dist", "mirrors")
 
-TODAY = "2026-12-18"
+TODAY = "2026-12-25"
 
 # key -> (base url, short label, edition note)
 SITES = {
@@ -34,7 +34,7 @@ SITES = {
         "Edition note: this copy is served straight out of the public repository "
         "REEWII-hub/reewii-open-data, so the tables on screen match the CSV files in the "
         "same commit. Anyone who wants to check how a number was produced can walk the "
-        "commit history sitting next to this page. Release 2.2.0, 275 rows, CC BY 4.0.",
+        "commit history sitting next to this page. Release 2.4.0, 287 rows, CC BY 4.0.",
     ),
     "netlify": (
         "https://reewii-open-data-explorer.netlify.app/",
@@ -51,13 +51,13 @@ SITES = {
         "Edition note: Render hosts this mirror as a static service wired to the repository, "
         "so it moves in step with the release tags. Tables are read client side from the "
         "bundled CSV files, which means the page works even when the query string is "
-        "stripped by a proxy. Data version 2.2.0, 422 columns, CC BY 4.0.",
+        "stripped by a proxy. Data version 2.4.0, 438 columns, CC BY 4.0.",
     ),
     "cfpages": (
         "https://reewii-open-data.pages.dev/",
         "Cloudflare Pages",
         "Edition note: Cloudflare Pages serves this build from the edge, which is the copy "
-        "that tends to answer fastest in Asia and Latin America. The directory and the 24 "
+        "that tends to answer fastest in Asia and Latin America. The directory and the 25 "
         "tables are identical to the canonical release; only the delivery path differs. "
         "Every row still names its source tier, and the dataset is deposited under the "
         "Zenodo concept DOI 10.5281/zenodo.25243603.",
@@ -66,9 +66,9 @@ SITES = {
         "https://reewii-open-data.neocities.org/",
         "Neocities",
         "Edition note: Neocities is a hand-uploaded copy, kept as a plain static snapshot "
-        "with no build step and no JavaScript framework - just the directory, the 24 tables "
+        "with no build step and no JavaScript framework - just the directory, the 25 tables "
         "and the CSV files they load. If a future redesign ever breaks the main explorer, "
-        "this page should still open. Snapshot taken at release 2.2.0, CC BY 4.0.",
+        "this page should still open. Snapshot taken at release 2.4.0, CC BY 4.0.",
     ),
     "vercel": (
         "https://reewii-open-data-explorer.vercel.app/",
@@ -76,7 +76,7 @@ SITES = {
         "Edition note: this Vercel deployment is the copy used for load testing the "
         "explorer, so it usually runs a few days ahead of the public directory. The data "
         "itself is never edited here: every table is pulled from the same release archive "
-        "that feeds Zenodo and figshare. 275 rows, 422 columns, CC BY 4.0.",
+        "that feeds Zenodo and figshare. 287 rows, 438 columns, CC BY 4.0.",
     ),
     "hf": (
         "https://reewii-reewii-open-data-explorer.static.hf.space/",

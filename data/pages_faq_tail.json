@@ -1,0 +1,78 @@
+{
+  "lighting-placement": {
+    "heading": "Lighting placement questions",
+    "schema_only": false,
+    "faq": [
+      {
+        "q": "How high should a pendant hang above a kitchen island?",
+        "a": "30 to 36 in above the counter top, measured from the counter or from the lowest point of the shade — never from the floor. On a ceiling taller than 8 ft add about 3 in of drop for every extra foot, so a 10 ft ceiling puts an island pendant 36 to 42 in above the counter. Pendants are spaced 26 to 30 in centre to centre, with 12 in from the island end."
+      },
+      {
+        "q": "How high should a pendant hang over a dining table?",
+        "a": "30 in above the table top is the starting figure, with 30 to 36 in the workable range. Stay inside that band and the fixture lights the plates without sitting in the sightline across the table; if the table is served from the centre, lift it toward 36 in."
+      },
+      {
+        "q": "At what height is a wall sconce mounted?",
+        "a": "Centre the fixture 60 to 66 in above the floor for general use. Flanking a mirror it goes 64 to 70 in, above a mirror 75 to 80 in, bedside 48 to 60 in, and in an entryway 66 to 72 in at 6 to 12 in from the door casing. Sconce heights are measured to the centre of the fixture, not to its top or bottom edge."
+      },
+      {
+        "q": "How far apart should recessed downlights be?",
+        "a": "Half the ceiling height is the maximum spacing, not a target: a 9 ft ceiling gives 54 in, a 10 ft ceiling 60 in. Wall-wash rows sit closer to the wall, 18 to 24 in out, and closer together, 12 to 18 in in from the cabinet face."
+      },
+      {
+        "q": "Are these ReeWii's own measurements?",
+        "a": "No. They are installation figures published by lighting brands and home-improvement guides, reproduced with the publisher named beside each row so the number can be checked. The compiled table ships as part of ReeWii Open Data v2.5.0 (28 tables, 331 rows) under CC BY 4.0, concept DOI 10.5281/zenodo.25243603 — cite that DOI when you reuse a figure."
+      }
+    ]
+  },
+  "apartment-furniture-clearance-chart": {
+    "schema_only": true,
+    "faq": [
+      {
+        "q": "What is the minimum aisle beside a bed in an apartment?",
+        "a": "24 in to get in and out, 30 in to plan for. If the room has to be usable on an accessible route, the number is 36 in, and then a queen needs 132 × 116 in of room (row R03) — which a 10 × 10 ft room cannot give: it is 12 in short on width (R14)."
+      },
+      {
+        "q": "Can a king bed fit in a 10 × 10 ft bedroom?",
+        "a": "Not with 24 in aisles. A king is 76 × 80 in, so the bed plus both aisles needs 124 × 104 in; the room gives 120 × 120 in, a 4 in shortfall on width (R13). A full-size bed fits with 18 in to spare (R15), and a twin with 34 in (R09)."
+      },
+      {
+        "q": "How much wall does a 3-seat sofa need in an apartment?",
+        "a": "96 in. The sofa is 84 in wide and the table keeps 6 in clear at each end so neither arm is jammed into a corner (S03). Floor depth is 74 in with a 36 in walkway in front, and 110 in once a coffee table goes in."
+      },
+      {
+        "q": "What is the smallest dining table for four people?",
+        "a": "A 36 in round works for four at 24 in per person, but the room needs 108 in of length once the 36 in pull-out and the 44 in walkway are counted (D01). A 48 in round seats four comfortably and up to six, at 120 in of room (D03)."
+      },
+      {
+        "q": "Where do these numbers come from?",
+        "a": "Code rows (C01–C08) come from the 2010 ADA Standards; standard-body rows from 16 CFR 1213; guideline rows from the ReeWii editorial standard, which is published with its arithmetic in the datasets — furniture-clearances (23 rows), bedroom-circulation (15), dining-chair-pullout (14), dining-table-room (12) and sofa-seat-room (10), all v2.5.0."
+      }
+    ]
+  },
+  "ada-vs-design-guideline-clearance": {
+    "schema_only": true,
+    "faq": [
+      {
+        "q": "Does my apartment have to meet ADA?",
+        "a": "The 2010 Standards govern public accommodations and commercial facilities, and their 36 in route is the number that gets quoted for housing too. A private apartment interior is not an ADA inspection target; what you inherit is the building's accessible route and the 36 in figure your landlord or inspector will quote. Use it as the design benchmark, then check your local code, which can be stricter."
+      },
+      {
+        "q": "Why 24 in beside a bed when ADA says 36 in?",
+        "a": "Because they measure different things. 36 in is the width a wheelchair needs to travel (403.5.1); 24 in is the width a person needs to stand beside a bed and turn (R01). Where the bedroom itself is on an accessible route, the 36 in number wins and the room grows: a queen then needs 132 × 116 in (R03, R14)."
+      },
+      {
+        "q": "Which is stricter for a dining room, ADA or the guideline?",
+        "a": "Both, in different places. On seating, ADA is stricter: a 36 in route behind a seated diner against a 30 in chair pull-out (R04 vs 305.3). On service, the guideline is stricter: 44 in of aisle for carrying plates against a 36 in route (D01 walkway_behind_in). Where table edge to wall must serve both seating and passing, the published figure is 60 in (P09)."
+      },
+      {
+        "q": "Is a 36 in kitchen counter ADA compliant?",
+        "a": "No. An accessible dining or work surface is capped at 34 in (902.3, row C06), so a standard 36 in counter is 2 in over (bar-stool-height B01). That is why an accessible kitchen usually has one lowered section rather than a lower whole counter."
+      },
+      {
+        "q": "When does the 60 in turning circle actually matter?",
+        "a": "In rooms where someone has to turn a wheelchair around: a bathroom, a kitchen, the foot of a bed. A queen plus a 36 in route on both sides already consumes 132 × 116 in (R03), so in a bedroom under about 11 × 10 ft something has to give: either the aisle narrows to 24 in or the turning circle is not there."
+      }
+    ]
+  }
+}

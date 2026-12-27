@@ -1,17 +1,20 @@
 """ReeWii Open Data - US furniture dimension and clearance datasets.
 
-24 tables, 275 rows, inches. Both the closed size and the clearance each
+25 tables, 287 rows, inches. Both the closed size and the clearance each
 piece needs in use.
 
 Usage:
 
     import reewii_open_data as rod
 
-    rod.list_tables()                  # 24 names
+    rod.list_tables()                  # 25 names
     rod.table("sofa-seat-room")        # list of dicts
-    rod.load("sofa-seat-room", seats=2)
+    rod.load("sofa-seat-room", seats=3)
     rod.columns("rug-size-room")
     rod.meta()                         # version, license, DOI
+
+Data: CC BY 4.0. Version DOI 10.5281/zenodo.25448057 (v2.4.0);
+concept DOI 10.5281/zenodo.25243603 always resolves to the latest version.
 """
 
 from __future__ import annotations
@@ -20,7 +23,7 @@ import csv
 import os
 from typing import Any, Callable, Dict, List, Optional, Union
 
-__version__ = "2.2.0"
+__version__ = "2.4.0"
 __all__ = [
     "list_tables",
     "table",
@@ -30,12 +33,14 @@ __all__ = [
     "VERSION",
     "LICENSE",
     "DOI",
+    "CONCEPT_DOI",
     "HOME_URL",
 ]
 
 VERSION = __version__
 LICENSE = "CC-BY-4.0"
-DOI = "10.5281/zenodo.25290889"
+DOI = "10.5281/zenodo.25448057"
+CONCEPT_DOI = "10.5281/zenodo.25243603"
 HOME_URL = "https://reewii.com/pages/open-data"
 
 _DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
@@ -98,8 +103,8 @@ def load(
 ) -> List[Dict[str, Any]]:
     """Filtered rows.
 
-    rod.load("sofa-seat-room", seats=2)
-    rod.load("sofa-seat-room", where=lambda r: r["width_in"] >= 80)
+    rod.load("sofa-seat-room", seats=3)
+    rod.load("sofa-seat-room", where=lambda r: (r.get("width_in") or 0) >= 80)
     """
     rows = table(name)
     if callable(where):
@@ -120,6 +125,8 @@ def meta() -> Dict[str, Any]:
         "version": __version__,
         "license": LICENSE,
         "doi": DOI,
+        "concept_doi": CONCEPT_DOI,
         "home": HOME_URL,
         "tables": len(list_tables()),
+        "rows": sum(len(table(t)) for t in list_tables()),
     }
