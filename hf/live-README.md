@@ -3,7 +3,7 @@ license: cc-by-4.0
 language:
   - en
 pretty_name: ReeWii Open Data - furniture sizing and clearance
-version: 2.2.0
+version: 2.5.0
 size_categories:
   - n<1K
 task_categories:
@@ -65,9 +65,17 @@ configs:
     data_files: data/laundry-clearance.csv
   - config_name: closet-aisle
     data_files: data/closet-aisle.csv
+  - config_name: lighting-placement
+    data_files: data/lighting-placement.csv
+  - config_name: sectional-sofa-depth
+    data_files: data/sectional-sofa-depth.csv
+  - config_name: bunk-bed-clearance
+    data_files: data/bunk-bed-clearance.csv
+  - config_name: outdoor-cover-size
+    data_files: data/outdoor-cover-size.csv
 ---
 
-# ReeWii Open Data — 24 US furniture sizing and clearance datasets
+# ReeWii Open Data — 28 US furniture sizing and clearance datasets
 
 ![ReeWii Open Data](assets/reewii-cover-1128x568.jpg)
 
@@ -103,6 +111,10 @@ Each row carries a stable id (`F07`, `K03`, `A08`), the inputs it was computed f
 | 22 | Dining Chair Pull-Out | 14 | `data/dining-chair-pullout.csv` |
 | 23 | Laundry Appliance Clearance | 13 | `data/laundry-clearance.csv` |
 | 24 | Closet Aisle Width | 15 | `data/closet-aisle.csv` |
+| 25 | Lighting Placement Heights | 12 | `data/lighting-placement.csv` |
+| 26 | Sectional Sofa Depth & Room Fit | 14 | `data/sectional-sofa-depth.csv` |
+| 27 | Bunk Bed Clearance & Guardrail | 14 | `data/bunk-bed-clearance.csv` |
+| 28 | Outdoor Furniture Cover Size | 16 | `data/outdoor-cover-size.csv` |
 
 ## Each table has its own page
 
@@ -134,6 +146,10 @@ The CSV is the data; the page is the explainer, with the field dictionary, a wor
 | Dining Chair Pull-Out | <https://reewii.com/pages/dining-chair-pullout> |
 | Laundry Appliance Clearance | <https://reewii.com/pages/laundry-clearance> |
 | Closet Aisle Width | <https://reewii.com/pages/closet-aisle> |
+| Lighting Placement Heights | <https://reewii.com/pages/lighting-placement> |
+| Sectional Sofa Depth & Room Fit | <https://reewii.com/pages/sectional-sofa-depth> |
+| Bunk Bed Clearance & Guardrail | <https://reewii.com/pages/bunk-bed-clearance> |
+| Outdoor Furniture Cover Size | <https://reewii.com/pages/outdoor-cover-size> |
 
 ## How rows are sourced
 
@@ -168,7 +184,8 @@ Source repository: <https://github.com/REEWII-hub/reewii-open-data> · Landing p
 
 Same files, same row ids, elsewhere:
 
-- Archival copy with DOI **10.5281/zenodo.25243603**: <https://doi.org/10.5281/zenodo.25243603>
+- Concept DOI (always newest release) **10.5281/zenodo.25243603**: <https://doi.org/10.5281/zenodo.25243603>
+- This release, v2.5.0 (28 tables, 331 rows, 2026-12-27), version DOI **10.5281/zenodo.25672388**: <https://doi.org/10.5281/zenodo.25672388>
 - Archival copy with DOI **10.7910/DVN/QESCI5** in Harvard Dataverse — **withdrawn in December 2026** at the repository's request (content type not supported there); do not cite that DOI.
 - Kaggle mirror: <https://www.kaggle.com/datasets/reewiishop/reewii-open-data>
 - Source of truth: <https://github.com/REEWII-hub/reewii-open-data>
