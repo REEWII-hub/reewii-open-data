@@ -1040,7 +1040,6 @@
         "bunk_gap_in",
         "ceiling_gap_in",
         "guardrail_above_mattress_in",
-        "frame_opening_in",
         "ladder",
         "verdict",
         "risk_class",
